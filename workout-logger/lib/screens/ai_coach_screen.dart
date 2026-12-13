@@ -294,7 +294,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
               children: [
                 for (final s in const [
                   '¿Qué debería entrenar hoy?',
-                  'How\'s my recovery?',
+                  '¿Cómo va mi recuperación?',
                   '¿Estoy progresando en press de banca?',
                   'Sugiere una semana de descarga',
                 ])
