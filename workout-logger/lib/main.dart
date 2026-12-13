@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -288,6 +289,9 @@ class WorkoutLoggerApp extends StatelessWidget {
         theme: repforgeA2UiTheme,
         child: MaterialApp(
           title: 'RepForge',
+          locale: const Locale('es'),
+          supportedLocales: const [Locale('es')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.darkTheme,
           // Above the Navigator, so every route feeds the ambient glow.
