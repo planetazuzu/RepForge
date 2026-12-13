@@ -578,7 +578,7 @@ class _HistoryCard extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
         title: const Text('¿Eliminar entrenamiento?', style: TextStyle(color: AppColors.textPrimary)),
         content: Text(
-          'Delete workout from ${DateFormat('MMMM d, yyyy').format(session.date)}? This cannot be undone.',
+          'Delete workout from ${DateFormat('d MMMM yyyy').format(session.date)}? This cannot be undone.',
           style: const TextStyle(color: AppColors.textSoft),
         ),
         actions: [
