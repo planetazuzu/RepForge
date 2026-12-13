@@ -95,10 +95,10 @@ enum HealthGranularity { day, week, month, year }
 extension HealthGranularityX on HealthGranularity {
   /// Short toggle label.
   String get label => switch (this) {
-        HealthGranularity.day => 'Day',
-        HealthGranularity.week => 'Week',
-        HealthGranularity.month => 'Month',
-        HealthGranularity.year => 'Year',
+        HealthGranularity.day => 'Día',
+        HealthGranularity.week => 'Semana',
+        HealthGranularity.month => 'Mes',
+        HealthGranularity.year => 'Año',
       };
 }
 
