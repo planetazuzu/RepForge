@@ -44,11 +44,11 @@ class GridContainerSpec extends A2UiSpec<GridContainerProps> {
             'children': [
               {
                 'component': 'StatCard',
-                'props': {'title': 'Sessions', 'value': 14, 'trend': 'up'},
+                'props': {'title': 'Sesiones', 'value': 14, 'trend': 'up'},
               },
               {
                 'component': 'StatCard',
-                'props': {'title': 'Volume', 'value': 128000, 'unit': 'kg'},
+                'props': {'title': 'Volumen', 'value': 128000, 'unit': 'kg'},
               },
             ],
           },
