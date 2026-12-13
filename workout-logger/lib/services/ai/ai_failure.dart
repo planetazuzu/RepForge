@@ -14,7 +14,7 @@ class AiFailure {
                 text.contains('api key not valid') ||
                 text.contains('api key not configured')))) {
       return const AiFailure(
-        'Gemini cannot access your account. Check your API key and model access in Settings.',
+        'Gemini no puede acceder a tu cuenta. Comprueba tu clave de API y el acceso al modelo en Ajustes.',
         canRetry: false,
       );
     }
@@ -23,7 +23,7 @@ class AiFailure {
             (text.contains('model not found') ||
                 text.contains('model is unavailable')))) {
       return const AiFailure(
-        'This Gemini model is no longer available. Choose another model in Settings.',
+        'Este modelo de Gemini ya no está disponible. Elige otro modelo en Ajustes.',
         canRetry: false,
       );
     }
@@ -31,14 +31,14 @@ class AiFailure {
         text.contains('quota') ||
         text.contains('resource_exhausted')) {
       return const AiFailure(
-        'Your Gemini usage limit has been reached. Wait a while before trying again, or check your Google AI plan.',
+        'Has alcanzado el límite de uso de Gemini. Espera un poco antes de volver a intentarlo o consulta tu plan de Google AI.',
       );
     }
     if (statusCode == 503 ||
         text.contains('high demand') ||
         text.contains('overloaded')) {
       return const AiFailure(
-        'Gemini is busy right now. Please try again in a moment.',
+        'Gemini está ocupado ahora mismo. Vuelve a intentarlo dentro de un momento.',
       );
     }
     if (text.contains('socket') ||
@@ -46,16 +46,16 @@ class AiFailure {
         text.contains('network') ||
         text.contains('clientexception')) {
       return const AiFailure(
-        'The connection to Gemini was lost. Check your internet connection and try again.',
+        'Se ha perdido la conexión con Gemini. Comprueba tu conexión a Internet e inténtalo de nuevo.',
       );
     }
     if (text.contains('timeout') || text.contains('timed out')) {
       return const AiFailure(
-        'Gemini took too long to respond. Please try again.',
+        'Gemini ha tardado demasiado en responder. Vuelve a intentarlo.',
       );
     }
     return const AiFailure(
-      'Gemini could not finish this reply. Please try again.',
+      'Gemini no ha podido completar la respuesta. Vuelve a intentarlo.',
     );
   }
 
