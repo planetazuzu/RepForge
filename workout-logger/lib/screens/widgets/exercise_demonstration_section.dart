@@ -105,7 +105,7 @@ class _ExerciseDemonstrationSectionState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Photo reference',
+                    'Foto de referencia',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: AppSpacing.sm),
@@ -179,22 +179,22 @@ class _ExerciseDemonstrationSectionState
                             : const Icon(Icons.download_outlined),
                         label: Text(
                           _downloading
-                              ? 'Downloading…'
-                              : 'Download photo guide',
+                              ? 'Descargando…'
+                              : 'Descargar guía fotográfica',
                         ),
                       );
                     },
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   const Text(
-                    'Photo guide: Free Exercise DB · Unlicense',
+                    'Guía fotográfica: Free Exercise DB · Unlicense',
                     style: TextStyle(color: AppColors.textSoft, fontSize: 12),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   ExpansionTile(
                     tilePadding: EdgeInsets.zero,
                     childrenPadding: EdgeInsets.zero,
-                    title: const Text('Technique instructions'),
+                    title: const Text('Instrucciones de técnica'),
                     children: [
                       for (var i = 0; i < guide.instructions.length; i++)
                         Padding(
