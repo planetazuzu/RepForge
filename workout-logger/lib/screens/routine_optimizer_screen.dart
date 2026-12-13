@@ -121,7 +121,7 @@ class _OptimizerViewState extends State<_OptimizerView> {
                         if (vm.canRetry)
                           TextButton(
                             onPressed: vm.retry,
-                            child: const Text('Retry'),
+                            child: const Text('Reintentar'),
                           ),
                       ],
                     ),
