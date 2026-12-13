@@ -73,8 +73,8 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
               child: grouped.isEmpty
                   ? RFEmptyState(
                       icon: Icons.search_off_rounded,
-                      title: 'No exercises found',
-                      subtitle: 'Try a different search or filter',
+                      title: 'No se encontraron ejercicios',
+                      subtitle: 'Prueba con otra búsqueda o filtro',
                     )
                   : ListView.builder(
                       physics: const BouncingScrollPhysics(),
