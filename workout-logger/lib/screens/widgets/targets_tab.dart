@@ -126,26 +126,26 @@ class _SummaryHeader extends StatelessWidget {
     return Row(
       children: [
         _SummaryChip(
-          label: '${active.length} active',
+          label: '${active.length} activos',
           color: AppColors.primary,
         ),
         const SizedBox(width: AppSpacing.sm),
         if (onTrack > 0)
           _SummaryChip(
-            label: '$onTrack on track',
+            label: ' $onTrack en buen camino',
             color: AppColors.success,
           ),
         if (stalled > 0) ...[
           const SizedBox(width: AppSpacing.sm),
           _SummaryChip(
-            label: '$stalled stalled',
+            label: ' $stalled estancados',
             color: AppColors.warning,
           ),
         ],
         if (completed.isNotEmpty) ...[
           const SizedBox(width: AppSpacing.sm),
           _SummaryChip(
-            label: '${completed.length} done',
+            label: '${completed.length} completados',
             color: AppColors.textMuted,
           ),
         ],
