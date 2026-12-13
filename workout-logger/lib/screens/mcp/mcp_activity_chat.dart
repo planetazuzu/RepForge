@@ -22,18 +22,18 @@ class McpActivityChat extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete this activity chat?'),
+        title: const Text('¿Eliminar este chat de actividad?'),
         content: const Text(
           'This removes the saved chat and stops saving activity to it.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Delete chat'),
+            child: const Text('Eliminar chat'),
           ),
         ],
       ),
@@ -72,14 +72,14 @@ class McpActivityChat extends StatelessWidget {
         body: Column(
           children: [
             RFScreenHeader(
-              title: chat?.title ?? 'MCP activity',
-              subtitle: 'Desktop AI · Read-only',
+              title: chat?.title ?? 'Actividad MCP',
+              subtitle: 'IA de escritorio · Solo lectura',
               badgeIcon: Icons.computer_rounded,
               onBack: () => Navigator.pop(context),
               actions: [
                 if (chat != null)
                   IconButton(
-                    tooltip: 'Delete activity chat',
+                    tooltip: 'Eliminar chat de actividad',
                     onPressed: () => _delete(context),
                     icon: const Icon(Icons.delete_outline),
                   ),
