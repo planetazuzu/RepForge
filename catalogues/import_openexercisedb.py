@@ -186,9 +186,9 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
             english = texts.get("en")
             if spanish and spanish.get("name"):
                 source_status = spanish.get("status")
-                if source_status in ("human", "ai_reviewed"):
+                if source_status in ("human", "ai_reviewed", "ai_authored"):
                     translation_status = "reviewed"
-                elif source_status in ("ai_authored", "ai_raw"):
+                elif source_status == "ai_raw":
                     translation_status = "machine"
                 else:
                     translation_status = "needs_review"
