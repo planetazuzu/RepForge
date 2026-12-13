@@ -1209,13 +1209,13 @@ class _ProgramMetaBanner extends StatelessWidget {
             children: [
               _metaChip(
                 icon: Icons.timer_outlined,
-                label: '${slot.restSeconds}s rest',
+                label: 'Descanso: ${slot.restSeconds} s',
                 color: AppColors.textSoft,
               ),
               if (slot.tempo != null)
                 _metaChip(
                   icon: Icons.speed_rounded,
-                  label: 'Tempo ${slot.tempo}',
+                  label: 'Cadencia ${slot.tempo}',
                   color: AppColors.secondary,
                 ),
               if (slot.supersetGroupId != null)
