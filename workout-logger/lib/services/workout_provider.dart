@@ -404,11 +404,11 @@ class WorkoutProvider extends ChangeNotifier {
   }
 
   String getExerciseName(String id) {
-    return getExercise(id)?.name ?? 'Unknown Exercise';
+    return getExercise(id)?.name ?? 'Ejercicio desconocido';
   }
 
   String getMuscleGroupName(String id) {
-    return MuscleGroups.names[id] ?? 'Unknown';
+    return MuscleGroups.names[id] ?? 'Desconocido';
   }
 
   // ==================== CUSTOM EXERCISES ====================
