@@ -1064,7 +1064,7 @@ class _VolumeChart extends StatelessWidget {
                           : v.toStringAsFixed(0));
                 final i = spot.x.toInt();
                 final dateStr = (i >= 0 && i < n)
-                    ? DateFormat('MMM d').format(progression[i].date)
+                    ? DateFormat('d MMM').format(progression[i].date)
                     : '';
                 return LineTooltipItem(
                   isTimeBased ? volStr : '$volStr ${settings.unitLabel}',
@@ -1345,8 +1345,8 @@ class _SetProgressionChartState extends State<_SetProgressionChart> {
     final set = session.sets[setIndex];
 
     final dateLabel = _mode == _SetViewMode.weekly
-        ? 'wk of ${DateFormat('MMM d').format(session.date)}'
-        : DateFormat('MMM d').format(session.date);
+        ? 'wk of ${DateFormat('d MMM').format(session.date)}'
+        : DateFormat('d MMM').format(session.date);
     final setLabel = _mode == _SetViewMode.weekly
         ? 'Media'
         : 'Set ${setIndex + 1}';
@@ -1732,7 +1732,7 @@ class _SessionHistory extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    DateFormat('MMM d, yyyy').format(entry.date),
+                    DateFormat('d MMM yyyy').format(entry.date),
                     style: TextStyle(
                       fontFamily: 'Geist',
                       color: AppColors.textSoft,
