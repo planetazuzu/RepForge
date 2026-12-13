@@ -70,7 +70,7 @@ void main() {
     expect(textField, findsOneWidget);
     await robot.fill(textField.first, validJson);
 
-    final validateBtn = find.text('Validate');
+    final validateBtn = find.text('Validar');
     expect(validateBtn, findsOneWidget);
     await robot.tap(validateBtn);
     await tester.pumpAndSettle();
