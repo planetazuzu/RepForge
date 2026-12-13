@@ -71,7 +71,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
     return Scaffold(
       backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
-        title: Text(widget.existing == null ? 'New Program' : 'Edit Program'),
+        title: Text(widget.existing == null ? 'Nuevo programa' : 'Editar programa'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(4),
           child: LinearProgressIndicator(
@@ -106,7 +106,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
             if (_step > 0)
               OutlinedButton(
                 onPressed: () => setState(() => _step--),
-                child: const Text('Back'),
+                child: const Text('Atrás'),
               ),
             Text(
               'Step ${_step + 1} of 3',
@@ -114,7 +114,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
             ),
             ElevatedButton(
               onPressed: _saving ? null : (_step < 2 ? _nextStep : _save),
-              child: Text(_step < 2 ? 'Next' : 'Save'),
+              child: Text(_step < 2 ? 'Siguiente' : 'Guardar'),
             ),
           ],
         ),
@@ -128,16 +128,16 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
-        const _SectionHeader('Program Details'),
-        _field(_nameCtrl, 'Program Name *', hint: 'e.g. 12-Week Hypertrophy'),
+        const _SectionHeader('Detalles del programa'),
+        _field(_nameCtrl, 'Nombre del programa *', hint: 'e.g. 12-Week Hypertrophy'),
         const SizedBox(height: AppSpacing.sm),
-        _field(_descCtrl, 'Description', maxLines: 3),
+        _field(_descCtrl, 'Descripción', maxLines: 3),
         const SizedBox(height: AppSpacing.sm),
-        _field(_authorCtrl, 'Author / Coach', hint: 'Optional'),
+        _field(_authorCtrl, 'Author / Coach', hint: 'Opcional'),
         const SizedBox(height: AppSpacing.lg),
-        const _SectionHeader('Duration'),
+        const _SectionHeader('Duración'),
         _NumberStepper(
-          label: 'Total Weeks',
+          label: 'Semanas totales',
           value: _totalWeeks,
           min: 1,
           max: 52,
@@ -157,7 +157,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
           },
         ),
         const SizedBox(height: AppSpacing.lg),
-        const _SectionHeader('Phases (optional)'),
+        const _SectionHeader('Fases (opcional)'),
         ..._phases.asMap().entries.map(
           (entry) => _buildPhaseChip(entry.key, entry.value),
         ),
@@ -165,7 +165,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
         OutlinedButton.icon(
           onPressed: _addPhase,
           icon: const Icon(Icons.add, size: 16),
-          label: const Text('Add Phase'),
+          label: const Text('Añadir fase'),
         ),
       ],
     );
@@ -199,27 +199,27 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
       context: context,
       builder: (_) => StatefulBuilder(
         builder: (ctx, setDlg) => AlertDialog(
-          title: Text(existing == null ? 'Add Phase' : 'Edit Phase'),
+          title: Text(existing == null ? 'Añadir fase' : 'Editar fase'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               TextField(
                 controller: nameCtrl,
                 decoration: const InputDecoration(
-                  labelText: 'Phase Name',
+                  labelText: 'Nombre de la fase',
                   hintText: 'e.g. Foundation',
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
               _NumberStepper(
-                label: 'Start Week',
+                label: 'Semana de inicio',
                 value: start,
                 min: 1,
                 max: _totalWeeks,
                 onChanged: (v) => setDlg(() => start = v),
               ),
               _NumberStepper(
-                label: 'End Week',
+                label: 'Semana de finalización',
                 value: end,
                 min: start,
                 max: _totalWeeks,
@@ -230,13 +230,13 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
+              child: const Text('Cancelar'),
             ),
             ElevatedButton(
               onPressed: () {
                 final phase = TrainingPhase(
                   id: existing?.id ?? _uuid.v4(),
-                  name: nameCtrl.text.isEmpty ? 'Phase' : nameCtrl.text,
+                  name: nameCtrl.text.isEmpty ? 'Fase' : nameCtrl.text,
                   startWeek: start,
                   endWeek: end,
                 );
@@ -266,7 +266,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                 setState(() {});
                 Navigator.pop(ctx);
               },
-              child: const Text('Save'),
+              child: const Text('Guardar'),
             ),
           ],
         ),
@@ -282,7 +282,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
       itemCount: _weeks.length + 1,
       itemBuilder: (context, index) {
         if (index == 0) {
-          return const _SectionHeader('Weeks & Days');
+          return const _SectionHeader('Semanas y días');
         }
         final week = _weeks[index - 1];
         return _buildWeekEditor(index - 1, week);
@@ -337,7 +337,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                 SwitchListTile.adaptive(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Deload Week'),
+                  title: const Text('Semana de descarga'),
                   value: week.isDeload,
                   onChanged: (v) => setState(() {
                     _weeks[idx] = week.copyWith(isDeload: v);
@@ -345,7 +345,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                 ),
                 if (week.isDeload) ...[
                   _NumberStepper(
-                    label: 'Intensity factor (%)',
+                    label: 'Factor de intensidad (%)',
                     value: (week.deloadIntensityFactor * 100).round(),
                     min: 50,
                     max: 95,
@@ -356,7 +356,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                     }),
                   ),
                   _NumberStepper(
-                    label: 'Sets reduced by',
+                    label: 'Series reducidas en',
                     value: week.deloadSetReduction,
                     min: 0,
                     max: 3,
@@ -373,7 +373,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                 OutlinedButton.icon(
                   onPressed: () => _addDay(idx),
                   icon: const Icon(Icons.add, size: 16),
-                  label: const Text('Add Day'),
+                  label: const Text('Añadir día'),
                 ),
                 const SizedBox(height: AppSpacing.sm),
               ],
@@ -413,29 +413,29 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
         int? dow;
         return StatefulBuilder(
           builder: (ctx, setDlg) => AlertDialog(
-            title: const Text('Add Day'),
+            title: const Text('Añadir día'),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextField(
                   controller: nameCtrl,
                   decoration: const InputDecoration(
-                    labelText: 'Day Name',
+                    labelText: 'Nombre del día',
                     hintText: 'e.g. Push, Pull, Legs',
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
                 DropdownButtonFormField<int?>(
                   decoration: const InputDecoration(
-                    labelText: 'Day of Week (optional)',
+                    labelText: 'Día de la semana (opcional)',
                   ),
                   initialValue: dow,
                   items: [
-                    const DropdownMenuItem(value: null, child: Text('Unscheduled')),
+                    const DropdownMenuItem(value: null, child: Text('Sin programar')),
                     ...List.generate(7, (i) => i + 1).map((d) => DropdownMenuItem(
                           value: d,
                           child: Text(
-                            ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][d - 1],
+                            ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'][d - 1],
                           ),
                         )),
                   ],
@@ -446,13 +446,13 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel'),
+                child: const Text('Cancelar'),
               ),
               ElevatedButton(
                 onPressed: () {
                   final newDay = ProgramDay(
                     id: _uuid.v4(),
-                    name: nameCtrl.text.isEmpty ? 'Day' : nameCtrl.text,
+                    name: nameCtrl.text.isEmpty ? 'Día' : nameCtrl.text,
                     dayOfWeek: dow,
                     exercises: [],
                   );
@@ -463,7 +463,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                   });
                   Navigator.pop(ctx);
                 },
-                child: const Text('Add'),
+                child: const Text('Añadir'),
               ),
             ],
           ),
@@ -477,7 +477,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
   Widget _buildStep3() {
     final allExercises = context.read<WorkoutProvider>().allExercises;
 
-    final items = <Widget>[const _SectionHeader('Exercises per Day')];
+    final items = <Widget>[const _SectionHeader('Ejercicios por día')];
 
     for (int wi = 0; wi < _weeks.length; wi++) {
       final week = _weeks[wi];
@@ -542,7 +542,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                     allExercises,
                   ),
                   icon: const Icon(Icons.add, size: 16),
-                  label: const Text('Add Exercise'),
+                  label: const Text('Añadir ejercicio'),
                 ),
                 const SizedBox(height: AppSpacing.md),
               ],
@@ -642,7 +642,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
               .toList();
 
           return AlertDialog(
-            title: Text(existing == null ? 'Add Exercise' : 'Edit Exercise'),
+            title: Text(existing == null ? 'Añadir ejercicio' : 'Editar ejercicio'),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -650,7 +650,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                 children: [
                   TextField(
                     decoration: const InputDecoration(
-                      labelText: 'Search exercise',
+                      labelText: 'Buscar ejercicio',
                       prefixIcon: Icon(Icons.search, size: 18),
                       isDense: true,
                     ),
@@ -676,28 +676,28 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                   ),
                   const Divider(),
                   _NumberStepper(
-                    label: 'Sets',
+                    label: 'Series',
                     value: sets,
                     min: 1,
                     max: 10,
                     onChanged: (v) => setDlg(() => sets = v),
                   ),
                   _NumberStepper(
-                    label: 'Min Reps',
+                    label: 'Repeticiones mínimas',
                     value: minReps,
                     min: 1,
                     max: maxReps,
                     onChanged: (v) => setDlg(() => minReps = v),
                   ),
                   _NumberStepper(
-                    label: 'Max Reps',
+                    label: 'Repeticiones máximas',
                     value: maxReps,
                     min: minReps,
                     max: 50,
                     onChanged: (v) => setDlg(() => maxReps = v),
                   ),
                   _NumberStepper(
-                    label: 'Rest (seconds)',
+                    label: 'Descanso (segundos)',
                     value: restSec,
                     min: 15,
                     max: 300,
@@ -725,7 +725,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                   TextField(
                     controller: notesCtrl,
                     decoration: const InputDecoration(
-                      labelText: 'Notes',
+                      labelText: 'Notas',
                       isDense: true,
                     ),
                     maxLines: 2,
@@ -736,7 +736,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel'),
+                child: const Text('Cancelar'),
               ),
               ElevatedButton(
                 onPressed: () {
@@ -765,7 +765,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                   });
                   Navigator.pop(ctx);
                 },
-                child: const Text('Save'),
+                child: const Text('Guardar'),
               ),
             ],
           );
@@ -790,7 +790,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
     if (_step == 0) {
       if (_nameCtrl.text.trim().isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Enter a program name to continue')),
+          const SnackBar(content: Text('Introduce un nombre para continuar')),
         );
         return;
       }
@@ -832,7 +832,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
     if (_nameCtrl.text.trim().isEmpty) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Program name is required')));
+      ).showSnackBar(const SnackBar(content: Text('El nombre del programa es obligatorio')));
       return;
     }
 
@@ -846,7 +846,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
 
     if (_weeks.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Add at least one week before saving')),
+        const SnackBar(content: Text('Añade al menos una semana antes de guardar')),
       );
       return;
     }
@@ -858,16 +858,16 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
       final proceed = await showDialog<bool>(
         context: context,
         builder: (_) => AlertDialog(
-          title: const Text('Empty Days'),
+          title: const Text('Días vacíos'),
           content: const Text('Some days have no exercises. Save anyway?'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: const Text('Cancelar'),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Save Anyway'),
+              child: const Text('Guardar de todos modos'),
             ),
           ],
         ),
