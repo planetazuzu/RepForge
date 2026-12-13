@@ -41,8 +41,8 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView> {
     if (performed.isEmpty) {
       return RFEmptyState(
         icon: Icons.fitness_center_rounded,
-        title: 'No Exercise Data',
-        subtitle: 'Complete workouts to track exercises',
+        title: 'No hay datos de ejercicios',
+        subtitle: 'Completa entrenamientos para seguir tus ejercicios',
       );
     }
 
@@ -81,7 +81,7 @@ class _ExerciseProgressViewState extends State<ExerciseProgressView> {
           Expanded(
             child: Center(
               child: Text(
-                'Select an exercise above',
+                'Selecciona un ejercicio arriba',
                 style: TextStyle(
                   fontFamily: 'Geist',
                   color: AppColors.textMuted,
@@ -181,7 +181,7 @@ class _ExerciseDropdown extends StatelessWidget {
                 child: Text(
                   hasSelection
                       ? getExerciseName(selected!)
-                      : 'Pick an exercise…',
+                      : 'Elige un ejercicio…',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: hasSelection
@@ -287,7 +287,7 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
             child: Row(
               children: [
                 Text(
-                  'Select Exercise',
+                  'Seleccionar ejercicio',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: AppColors.textPrimary,
@@ -330,7 +330,7 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
                   fontSize: 14,
                 ),
                 decoration: InputDecoration(
-                  hintText: 'Search…',
+                  hintText: 'Buscar…',
                   hintStyle: TextStyle(
                     fontFamily: 'Geist',
                     color: AppColors.textFaint,
@@ -372,7 +372,7 @@ class _ExercisePickerSheetState extends State<_ExercisePickerSheet> {
             child: _filtered.isEmpty
                 ? Center(
                     child: Text(
-                      'No exercises match',
+                      'Ningún ejercicio coincide',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textMuted,
@@ -557,7 +557,7 @@ class _BestHoldCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Best Hold',
+                  'Mejor aguante',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: AppColors.textMuted,
@@ -581,7 +581,7 @@ class _BestHoldCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                'Personal Record',
+                'Récord personal',
                 style: TextStyle(
                   fontFamily: 'Geist',
                   color: AppColors.textMuted,
@@ -589,7 +589,7 @@ class _BestHoldCard extends StatelessWidget {
                 ),
               ),
               Text(
-                'Max duration hold',
+                'Aguante de mayor duración',
                 style: TextStyle(
                   fontFamily: 'Geist',
                   color: AppColors.textFaint,
@@ -636,7 +636,7 @@ class _OneRMCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Estimated 1RM',
+                  '1RM estimado',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: AppColors.textMuted,
@@ -668,7 +668,7 @@ class _OneRMCard extends StatelessWidget {
                 ),
               ),
               Text(
-                'Best across sets',
+                'Mejor resultado entre series',
                 style: TextStyle(
                   fontFamily: 'Geist',
                   color: AppColors.textMuted,
@@ -711,7 +711,7 @@ class _GrowthCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isGrowing ? 'Growing!' : 'Plateau',
+                  isGrowing ? '¡En progreso!' : 'Estancamiento',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: color,
@@ -722,7 +722,7 @@ class _GrowthCard extends StatelessWidget {
                 Text(
                   isGrowing
                       ? '+${settings.toDisplay(model.slope.abs() * 7).toStringAsFixed(1)} ${settings.unitLabel}/week'
-                      : 'Volume trend is flat',
+                      : 'La tendencia del volumen es estable',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: AppColors.textSoft,
@@ -793,8 +793,8 @@ class _ChartSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   chartMode == _ChartMode.volume
-                      ? (isTimeBased ? 'Hold Duration' : 'Volume Progression')
-                      : 'Set Progression',
+                      ? (isTimeBased ? 'Duración del aguante' : 'Progresión del volumen')
+                      : 'Progresión de series',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: AppColors.textPrimary,
@@ -812,7 +812,7 @@ class _ChartSection extends StatelessWidget {
           ),
           if (isTimeBased && chartMode == _ChartMode.volume) ...[
             const SizedBox(height: AppSpacing.sm),
-            const Text('Longest timed set per session',
+            const Text('Serie cronometrada más larga por sesión',
               style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
           ],
           const SizedBox(height: AppSpacing.md),
@@ -870,8 +870,8 @@ class _ChartModeToggle extends StatelessWidget {
                 ),
                 child: Text(
                   mode == _ChartMode.volume
-                      ? (isTimeBased ? 'Hold' : 'Volume')
-                      : 'Sets',
+                      ? (isTimeBased ? 'Aguante' : 'Volumen')
+                      : 'Series',
                   style: TextStyle(
                     fontFamily: 'GeistMono',
                     fontSize: 11,
@@ -1035,7 +1035,7 @@ class _VolumeChart extends StatelessWidget {
       return const Padding(
         padding: EdgeInsets.all(AppSpacing.lg),
         child: Center(
-          child: Text('No data', style: TextStyle(color: AppColors.textMuted)),
+          child: Text('Sin datos', style: TextStyle(color: AppColors.textMuted)),
         ),
       );
     }
@@ -1348,7 +1348,7 @@ class _SetProgressionChartState extends State<_SetProgressionChart> {
         ? 'wk of ${DateFormat('MMM d').format(session.date)}'
         : DateFormat('MMM d').format(session.date);
     final setLabel = _mode == _SetViewMode.weekly
-        ? 'Avg'
+        ? 'Media'
         : 'Set ${setIndex + 1}';
 
     if (isWeight) {
@@ -1412,7 +1412,7 @@ class _SetProgressionChartState extends State<_SetProgressionChart> {
       return const Padding(
         padding: EdgeInsets.all(AppSpacing.lg),
         child: Center(
-          child: Text('No data', style: TextStyle(color: AppColors.textMuted)),
+          child: Text('Sin datos', style: TextStyle(color: AppColors.textMuted)),
         ),
       );
     }
@@ -1456,14 +1456,14 @@ class _SetProgressionChartState extends State<_SetProgressionChart> {
                   children: [
                     _ToggleLegend(
                       color: _wc,
-                      label: 'Weight',
+                      label: 'Peso',
                       active: _showWeight,
                       onTap: () => setState(() => _showWeight = !_showWeight),
                     ),
                     const SizedBox(width: 14),
                     _ToggleLegend(
                       color: _rc,
-                      label: widget.isTimeBased ? 'Hold' : 'Reps',
+                      label: widget.isTimeBased ? 'Aguante' : 'Repeticiones',
                       active: _showReps,
                       onTap: () => setState(() => _showReps = !_showReps),
                     ),
@@ -1673,7 +1673,7 @@ class _SetModeToggle extends StatelessWidget {
                   borderRadius: BorderRadius.circular(5),
                 ),
                 child: Text(
-                  mode == _SetViewMode.recent ? 'Recent' : 'Weekly',
+                  mode == _SetViewMode.recent ? 'Reciente' : 'Semanal',
                   style: TextStyle(
                     fontFamily: 'GeistMono',
                     fontSize: 10,
@@ -1712,7 +1712,7 @@ class _SessionHistory extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Session History',
+            'Historial de sesiones',
             style: TextStyle(
               fontFamily: 'Geist',
               color: AppColors.textPrimary,
