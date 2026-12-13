@@ -139,7 +139,7 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
       padding: const EdgeInsets.all(AppSpacing.md),
       itemCount: _weeks.length + 1,
       itemBuilder: (context, index) {
-        if (index == 0) return const ProgramSectionHeader('Weeks & Days');
+        if (index == 0) return const ProgramSectionHeader('Semanas y días');
         return _buildWeekEditor(index - 1, _weeks[index - 1]);
       },
     );
@@ -204,7 +204,7 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
                   dense: true,
                   contentPadding: EdgeInsets.zero,
                   title: const Text(
-                    'Deload Week',
+                    'Semana de descarga',
                     style: TextStyle(color: AppColors.textPrimary, fontSize: 13),
                   ),
                   value: week.isDeload,
@@ -217,7 +217,7 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
                 ),
                 if (week.isDeload) ...[
                   ProgramNumberStepper(
-                    label: 'Intensity factor (%)',
+                    label: 'Factor de intensidad (%)',
                     value: (week.deloadIntensityFactor * 100).round(),
                     min: 50,
                     max: 95,
@@ -230,7 +230,7 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
                     },
                   ),
                   ProgramNumberStepper(
-                    label: 'Sets reduced by',
+                    label: 'Series reducidas en',
                     value: week.deloadSetReduction,
                     min: 0,
                     max: 3,
@@ -248,7 +248,7 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
                 OutlinedButton.icon(
                   onPressed: () => _addDay(idx),
                   icon: const Icon(Icons.add_rounded, size: 16),
-                  label: const Text('Add Day'),
+                  label: const Text('Añadir día'),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.primary,
                     side: const BorderSide(color: AppColors.primary),
@@ -309,17 +309,17 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
               borderRadius: BorderRadius.circular(AppRadius.lg),
             ),
             title: const Text(
-              'Add Day',
+              'Añadir día',
               style: TextStyle(color: AppColors.textPrimary),
             ),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _styledField(nameCtrl, 'Day Name', hint: 'e.g. Push, Pull, Legs'),
+                _styledField(nameCtrl, 'Nombre del día', hint: 'e.g. Push, Pull, Legs'),
                 const SizedBox(height: AppSpacing.md),
                 DropdownButtonFormField<int?>(
                   decoration: const InputDecoration(
-                    labelText: 'Day of Week (optional)',
+                    labelText: 'Día de la semana (opcional)',
                     labelStyle: TextStyle(color: AppColors.textSoft),
                   ),
                   dropdownColor: AppColors.cardHigh,
@@ -328,13 +328,13 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
                   items: [
                     const DropdownMenuItem(
                       value: null,
-                      child: Text('Unscheduled'),
+                      child: Text('Sin programar'),
                     ),
                     ...List.generate(7, (i) => i + 1).map(
                       (d) => DropdownMenuItem(
                         value: d,
                         child: Text(
-                          ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][d - 1],
+                          ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'][d - 1],
                         ),
                       ),
                     ),
@@ -347,7 +347,7 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
                 child: const Text(
-                  'Cancel',
+                  'Cancelar',
                   style: TextStyle(color: AppColors.textSoft),
                 ),
               ),
@@ -355,7 +355,7 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
                 onPressed: () {
                   final newDay = ProgramDay(
                     id: _uuid.v4(),
-                    name: nameCtrl.text.isEmpty ? 'Day' : nameCtrl.text,
+                    name: nameCtrl.text.isEmpty ? 'Día' : nameCtrl.text,
                     dayOfWeek: dow,
                     exercises: [],
                   );
@@ -367,7 +367,7 @@ class _ProgramWeekEditorStepState extends State<ProgramWeekEditorStep> {
                   Navigator.pop(ctx);
                 },
                 style: TextButton.styleFrom(foregroundColor: AppColors.primary),
-                child: const Text('Add'),
+                child: const Text('Añadir'),
               ),
             ],
           ),
