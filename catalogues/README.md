@@ -48,3 +48,8 @@ All involved muscles can be recorded, and tied top resistance scores are valid.
 Omitted datasets are preserved; an empty list clears that dataset. Stretch is
 stored independently, included in backups, and never enters resistance load.
 User/coach estimates are labelled separately from the Fitify reference scores.
+
+
+## Additional sources and translation workflow
+
+The unified multi-source import rules, per-record license/attribution requirements, Spanish-only publication policy, and translation-agent queue contract are documented in [IMPORT_AND_TRANSLATION_POLICY.md](IMPORT_AND_TRANSLATION_POLICY.md). The Fitify catalogue remains a separately declared source pending verification of redistribution permission.
