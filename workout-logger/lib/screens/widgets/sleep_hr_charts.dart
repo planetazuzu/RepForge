@@ -22,10 +22,10 @@ const Map<String, Color> kSleepStageColors = {
 
 const _stageOrder = ['awake', 'rem', 'light', 'deep'];
 const _stageLabels = {
-  'awake': 'Awake',
+  'awake': 'Despierto',
   'rem': 'REM',
-  'light': 'Light',
-  'deep': 'Deep',
+  'light': 'Ligero',
+  'deep': 'Profundo',
 };
 
 DateTime _toIst(DateTime dt) => dt.toUtc().add(const Duration(hours: 5, minutes: 30));
@@ -53,7 +53,7 @@ class SleepHrDayView extends StatelessWidget {
             if (deepAvg != null) ...[
               const SizedBox(width: 6),
               _StatPill(
-                label: 'Deep avg',
+                label: 'Media en sueño profundo',
                 value: '${deepAvg.round()} bpm',
                 color: kSleepStageColors['deep']!,
               ),
@@ -61,7 +61,7 @@ class SleepHrDayView extends StatelessWidget {
             if (remAvg != null) ...[
               const SizedBox(width: 6),
               _StatPill(
-                label: 'REM avg',
+                label: 'Media en sueño REM',
                 value: '${remAvg.round()} bpm',
                 color: kSleepStageColors['rem']!,
               ),
@@ -71,7 +71,7 @@ class SleepHrDayView extends StatelessWidget {
         const SizedBox(height: 20),
 
         Text(
-          'Heart rate during sleep · 10-min bars',
+          'Frecuencia cardíaca durante el sueño · intervalos de 10 min',
           style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 11, letterSpacing: 0.3),
         ),
         const SizedBox(height: 8),
@@ -83,7 +83,7 @@ class SleepHrDayView extends StatelessWidget {
         const SizedBox(height: 24),
 
         Text(
-          'HR range by stage',
+          'Rango de FC por fase',
           style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 11, letterSpacing: 0.3),
         ),
         const SizedBox(height: 10),
@@ -311,10 +311,10 @@ class _BarChartPainter extends CustomPainter {
       final eh = tEnd.hour == 0 ? 12 : tEnd.hour > 12 ? tEnd.hour - 12 : tEnd.hour;
       final em = tEnd.minute.toString().padLeft(2, '0');
       final stageName = const {
-        'deep': 'Deep',
+        'deep': 'Profundo',
         'rem': 'REM',
-        'light': 'Light',
-        'awake': 'Awake',
+        'light': 'Ligero',
+        'awake': 'Despierto',
       }[seg.stage] ?? seg.stage;
 
       final lines = ['$th:$tm–$eh:$em IST', '${seg.minBpm}–${seg.maxBpm} bpm', stageName];
@@ -411,10 +411,10 @@ class _Legend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      ('Deep', kSleepStageColors['deep']!),
+      ('Profundo', kSleepStageColors['deep']!),
       ('REM', kSleepStageColors['rem']!),
-      ('Light', kSleepStageColors['light']!),
-      ('Awake', kSleepStageColors['awake']!),
+      ('Ligero', kSleepStageColors['light']!),
+      ('Despierto', kSleepStageColors['awake']!),
     ];
     return Wrap(
       spacing: 12,
@@ -437,7 +437,7 @@ class _Legend extends StatelessWidget {
           children: [
             SizedBox(width: 14, height: 10, child: CustomPaint(painter: _DashLinePainter())),
             const SizedBox(width: 4),
-            Text('Avg trend', style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 10)),
+            Text('Tendencia media', style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 10)),
           ],
         ),
       ],
@@ -662,7 +662,7 @@ class _DistLegend extends StatelessWidget {
               borderRadius: BorderRadius.circular(4),
             ),
           ),
-          label: 'Min–max',
+          label: 'Mín.–máx.',
         ),
         _DistLi(
           swatch: Container(
@@ -681,7 +681,7 @@ class _DistLegend extends StatelessWidget {
             height: 8,
             decoration: const BoxDecoration(color: AppColors.textSoft, shape: BoxShape.circle),
           ),
-          label: 'Avg',
+          label: 'Media',
         ),
       ],
     );
