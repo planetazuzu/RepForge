@@ -44,7 +44,7 @@ class ActivityHeatmap extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             const Text(
-              'Less',
+              'Menos',
               style: TextStyle(
                   fontSize: 10, color: AppColors.textFaint),
             ),
@@ -65,7 +65,7 @@ class ActivityHeatmap extends StatelessWidget {
               }),
             ),
             const Text(
-              'More',
+              'Más',
               style: TextStyle(
                   fontSize: 10, color: AppColors.textFaint),
             ),
