@@ -258,7 +258,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                 Row(
                   children: [
                     Text(
-                      '${allRecords.length} PRs',
+                      '${allRecords.length} récords',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textPrimary,
@@ -281,7 +281,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                           ),
                         ),
                         child: Text(
-                          '$thisMonthCount this month',
+                          ' $thisMonthCount este mes',
                           style: TextStyle(
                             fontFamily: 'GeistMono',
                             color: AppColors.warning,
