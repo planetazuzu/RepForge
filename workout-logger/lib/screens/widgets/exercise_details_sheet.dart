@@ -160,7 +160,7 @@ class ExerciseDetailsSheet extends StatelessWidget {
           if (exercise.availableHandles != null &&
               exercise.availableHandles!.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
-            const RFSectionHeader('Available Attachments'),
+            const RFSectionHeader('Accesorios disponibles'),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: AppSpacing.xs,
@@ -204,11 +204,11 @@ class ExerciseDetailsSheet extends StatelessWidget {
 
           const SizedBox(height: AppSpacing.lg),
 
-          const RFSectionHeader('Exercise guide'),
+          const RFSectionHeader('Guía de ejercicios'),
           const SizedBox(height: AppSpacing.sm),
           ExerciseDemonstrationSection(exercise: exercise),
           const SizedBox(height: AppSpacing.lg),
-          const RFSectionHeader('Muscle focus'),
+          const RFSectionHeader('Enfoque muscular'),
           const SizedBox(height: AppSpacing.sm),
           ExerciseMuscleMap(
             exercise: exercise,
@@ -217,7 +217,7 @@ class ExerciseDetailsSheet extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
 
           if (provider.muscleProfileFor(exercise.id) == null) ...[
-            const RFSectionHeader('Muscle Activation'),
+            const RFSectionHeader('Activación muscular'),
             const SizedBox(height: AppSpacing.sm),
             const Text(
               'Estimated muscle involvement, not measured activation or growth.',
@@ -281,7 +281,7 @@ class ExerciseDetailsSheet extends StatelessWidget {
           // Last session
           if (lastSession != null) ...[
             const SizedBox(height: AppSpacing.md),
-            const RFSectionHeader('Last Session'),
+            const RFSectionHeader('Última sesión'),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
               spacing: 6,
@@ -368,7 +368,7 @@ class ExerciseDetailsSheet extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         title: const Text(
-          'Delete Exercise?',
+          '¿Eliminar ejercicio?',
           style: TextStyle(color: AppColors.textPrimary),
         ),
         content: Text(
@@ -379,14 +379,14 @@ class ExerciseDetailsSheet extends StatelessWidget {
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
             child: const Text(
-              'Cancel',
+              'Cancelar',
               style: TextStyle(color: AppColors.textSoft),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: const Text('Delete'),
+            child: const Text('Eliminar'),
           ),
         ],
       ),
