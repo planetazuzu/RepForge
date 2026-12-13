@@ -99,9 +99,9 @@ class ReadinessCard extends StatelessWidget {
       };
 
   static String _headline(ReadinessBand band) => switch (band) {
-        ReadinessBand.high => 'Primed — good day to push',
-        ReadinessBand.moderate => 'Train as planned',
-        ReadinessBand.low => 'Take it easy today',
+        ReadinessBand.high => 'Preparado: buen día para esforzarte',
+        ReadinessBand.moderate => 'Entrena según lo previsto',
+        ReadinessBand.low => 'Hoy tómatelo con calma',
       };
 
   /// One line of evidence from the weakest available component.
@@ -123,7 +123,7 @@ class ReadinessCard extends StatelessWidget {
           'HRV ${s.hrvMs!.round()}ms vs ${s.hrvBaseline!.round()}ms avg'
         ),
     ];
-    if (parts.isEmpty) return 'Ready to train';
+    if (parts.isEmpty) return 'Listo para entrenar';
     parts.sort((a, b) => a.$1.compareTo(b.$1));
     return parts.first.$2;
   }
@@ -228,21 +228,21 @@ class _ReadinessDetailsSheet extends StatelessWidget {
             const SizedBox(height: 18),
             if (snapshot.sleepScore != null)
               _ComponentRow(
-                label: 'Sleep',
+                label: 'Sueño',
                 value:
                     '${ReadinessCard._fmtSleep(snapshot.sleepMinutes!)} · avg ${ReadinessCard._fmtSleep(snapshot.sleepBaselineMinutes!.round())}',
                 score: snapshot.sleepScore!,
               ),
             if (snapshot.rhrScore != null)
               _ComponentRow(
-                label: 'Resting heart rate',
+                label: 'Frecuencia cardíaca en reposo',
                 value:
                     '${snapshot.restingHr!.round()} bpm · avg ${snapshot.rhrBaseline!.round()} bpm',
                 score: snapshot.rhrScore!,
               ),
             if (snapshot.hrvScore != null)
               _ComponentRow(
-                label: 'HRV (RMSSD)',
+                label: 'VFC (RMSSD)',
                 value:
                     '${snapshot.hrvMs!.round()} ms · avg ${snapshot.hrvBaseline!.round()} ms',
                 score: snapshot.hrvScore!,
