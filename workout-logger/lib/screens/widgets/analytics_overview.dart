@@ -63,8 +63,8 @@ enum _WorkMetric { volume, time }
 
 extension on _Range {
   String get label => switch (this) {
-        _Range.w4 => '4W',
-        _Range.w12 => '12W',
+        _Range.w4 => '4S',
+        _Range.w12 => '12S',
         _Range.all => 'Todos',
       };
   int? get weeks => switch (this) {
