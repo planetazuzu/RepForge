@@ -101,9 +101,9 @@ void main() {
       await tester.pumpAndSettle();
 
       // Overview is the first visible tab.
-      expect(find.text('Volume Trend'), findsOneWidget);
+      expect(find.text('Tendencia del volumen'), findsOneWidget);
       // Both Volume Trend and Muscle Focus cards show "No data yet" when empty.
-      expect(find.text('No data yet'), findsWidgets);
+      expect(find.text('Todavía no hay datos'), findsWidgets);
     });
 
     testWidgets('range toggle buttons 4W, 12W and All are visible',
@@ -114,9 +114,9 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.text('4W'), findsOneWidget);
-      expect(find.text('12W'), findsOneWidget);
-      expect(find.text('All'), findsOneWidget);
+      expect(find.text('4S'), findsOneWidget);
+      expect(find.text('12S'), findsOneWidget);
+      expect(find.text('Todos'), findsOneWidget);
     });
 
     testWidgets('tapping 4W does not throw and keeps 4W visible',
@@ -130,9 +130,9 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('4W'));
+      await tester.tap(find.text('4S'));
       await tester.pumpAndSettle();
-      expect(find.text('4W'), findsOneWidget);
+      expect(find.text('4S'), findsOneWidget);
     });
 
     testWidgets('tapping All does not throw', (tester) async {
@@ -145,9 +145,9 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('All'));
+      await tester.tap(find.text('Todos'));
       await tester.pumpAndSettle();
-      expect(find.text('All'), findsOneWidget);
+      expect(find.text('Todos'), findsOneWidget);
     });
 
     testWidgets('Muscle Focus card is shown on the Overview tab',
@@ -158,7 +158,7 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.text('Muscle Focus'), findsOneWidget);
+      expect(find.text('Enfoque muscular'), findsOneWidget);
     });
 
     testWidgets('Workout Frequency grid uses "This wk" label', (tester) async {
@@ -168,7 +168,7 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.text('This wk'), findsOneWidget);
+      expect(find.text('Esta sem.'), findsOneWidget);
     });
   });
 
@@ -193,7 +193,7 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Targets');
 
-      expect(find.text('No Targets Set'), findsOneWidget);
+      expect(find.text('No hay objetivos definidos'), findsOneWidget);
     });
 
     testWidgets('summary header shows "N active" count', (tester) async {
@@ -213,7 +213,7 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Targets');
 
-      expect(find.text('1 active'), findsOneWidget);
+      expect(find.text('1 activo'), findsOneWidget);
     });
 
     testWidgets('shows "stalled" chip when no ETA is set', (tester) async {
@@ -235,7 +235,7 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Targets');
 
-      expect(find.text('Stalled'), findsOneWidget);
+      expect(find.text('Estancado'), findsOneWidget);
     });
 
     testWidgets('shows "On track" chip when ETA is in the future', (tester) async {
@@ -256,7 +256,7 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Targets');
 
-      expect(find.text('On track'), findsOneWidget);
+      expect(find.text('En buen camino'), findsOneWidget);
     });
 
     testWidgets('shows "stalled" chip when ETA is in the past', (tester) async {
@@ -278,7 +278,7 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Targets');
 
-      expect(find.text('Stalled'), findsOneWidget);
+      expect(find.text('Estancado'), findsOneWidget);
     });
 
     testWidgets('completed targets show in summary', (tester) async {
@@ -300,7 +300,7 @@ void main() {
       await _switchTab(tester, 'Targets');
 
       // 1 completed → "1 done" chip; active count is 0 which shows "0 active"
-      expect(find.text('1 done'), findsOneWidget);
+      expect(find.text('1 completado'), findsOneWidget);
     });
   });
 
@@ -325,9 +325,9 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Records');
 
-      expect(find.text('No records yet'), findsOneWidget);
+      expect(find.text('Todavía no hay récords'), findsOneWidget);
       expect(
-          find.text('Finish a workout to set your first PRs'), findsOneWidget);
+          find.text('Completa un entrenamiento para conseguir tus primeros récords personales'), findsOneWidget);
     });
 
     testWidgets('summary shows total PR count after seeding records',
@@ -342,7 +342,7 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Records');
 
-      expect(find.text('1 PRs'), findsOneWidget);
+      expect(find.text('1 récord'), findsOneWidget);
     });
 
     testWidgets('newest PR hero card is shown', (tester) async {
@@ -356,7 +356,7 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Records');
 
-      expect(find.text('Latest PR'), findsOneWidget);
+      expect(find.text('Último récord personal'), findsOneWidget);
     });
 
     testWidgets('filter chips All, This month, By exercise are visible',
@@ -371,9 +371,9 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Records');
 
-      expect(find.text('All'), findsOneWidget);
-      expect(find.text('This month'), findsOneWidget);
-      expect(find.text('By exercise'), findsOneWidget);
+      expect(find.text('Todos'), findsOneWidget);
+      expect(find.text('Este mes'), findsOneWidget);
+      expect(find.text('Por ejercicio'), findsOneWidget);
     });
 
     testWidgets('tapping "This month" filter does not throw', (tester) async {
@@ -387,9 +387,9 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Records');
 
-      await tester.tap(find.text('This month'));
+      await tester.tap(find.text('Este mes'));
       await tester.pumpAndSettle();
-      expect(find.text('This month'), findsOneWidget);
+      expect(find.text('Este mes'), findsOneWidget);
     });
 
     testWidgets('tapping "By exercise" filter does not throw', (tester) async {
@@ -403,9 +403,9 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Records');
 
-      await tester.tap(find.text('By exercise'));
+      await tester.tap(find.text('Por ejercicio'));
       await tester.pumpAndSettle();
-      expect(find.text('By exercise'), findsOneWidget);
+      expect(find.text('Por ejercicio'), findsOneWidget);
     });
 
     testWidgets('sort toggle shows Recent and Heaviest labels', (tester) async {
@@ -420,7 +420,7 @@ void main() {
       await _switchTab(tester, 'Records');
 
       // Default sort label
-      expect(find.text('Recent'), findsOneWidget);
+      expect(find.text('Recientes'), findsOneWidget);
     });
 
     testWidgets('tapping sort toggle switches label to Heaviest', (tester) async {
@@ -434,9 +434,9 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Records');
 
-      await tester.tap(find.text('Recent'));
+      await tester.tap(find.text('Recientes'));
       await tester.pumpAndSettle();
-      expect(find.text('Heaviest'), findsOneWidget);
+      expect(find.text('Mayor peso'), findsOneWidget);
     });
 
     testWidgets('tapping sort toggle twice returns to Recent', (tester) async {
@@ -450,11 +450,11 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Records');
 
-      await tester.tap(find.text('Recent'));
+      await tester.tap(find.text('Recientes'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Heaviest'));
+      await tester.tap(find.text('Mayor peso'));
       await tester.pumpAndSettle();
-      expect(find.text('Recent'), findsOneWidget);
+      expect(find.text('Recientes'), findsOneWidget);
     });
 
     testWidgets('"This month" filter hides old PRs', (tester) async {
@@ -494,13 +494,13 @@ void main() {
       await _switchTab(tester, 'Records');
 
       // Both PRs shown under "All".
-      expect(find.text('2 PRs'), findsOneWidget);
+      expect(find.text('2 récords'), findsOneWidget);
 
       // Filter to This month — only the recent one remains.
-      await tester.tap(find.text('This month'));
+      await tester.tap(find.text('Este mes'));
       await tester.pumpAndSettle();
 
-      expect(find.text('1 this month'), findsOneWidget);
+      expect(find.text('1 este mes'), findsOneWidget);
     });
 
     testWidgets('time-based PR hero and card render Best Hold based on record.bestDuration without exercise type check',
@@ -527,8 +527,8 @@ void main() {
       await tester.pumpAndSettle();
       await _switchTab(tester, 'Records');
 
-      expect(find.text('Latest PR'), findsOneWidget);
-      expect(find.text('Best Hold'), findsWidgets);
+      expect(find.text('Último récord personal'), findsOneWidget);
+      expect(find.text('Mejor aguante'), findsWidgets);
       expect(find.text('1m 15s'), findsWidgets);
     });
   });
