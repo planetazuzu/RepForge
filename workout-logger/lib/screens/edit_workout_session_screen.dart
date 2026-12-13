@@ -292,7 +292,7 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
                       const SizedBox(width: AppSpacing.sm),
                       _TapField(
                         label: 'Hora',
-                        value: DateFormat('h:mm a').format(_selectedDate),
+                        value: DateFormat('HH:mm').format(_selectedDate),
                         onTap: _selectTime,
                       ),
                     ],
