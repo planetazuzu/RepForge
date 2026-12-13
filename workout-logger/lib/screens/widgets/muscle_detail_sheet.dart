@@ -529,10 +529,10 @@ List<({DateTime date, List<String> exerciseNames, double volume})>
     _stubSessions() {
   final now = DateTime.now();
   return [
-    (date: now, exerciseNames: ['Bench Press', 'Incline Dumbbell Press'], volume: 4200),
-    (date: now.subtract(const Duration(days: 3)), exerciseNames: ['Cable Fly'], volume: 1800),
-    (date: now.subtract(const Duration(days: 7)), exerciseNames: ['Bench Press', 'Push-Up'], volume: 3900),
-    (date: now.subtract(const Duration(days: 14)), exerciseNames: ['Bench Press'], volume: 3600),
+    (date: now, exerciseNames: ['Press de banca', 'Press inclinado con mancuernas'], volume: 4200),
+    (date: now.subtract(const Duration(days: 3)), exerciseNames: ['Aperturas en polea'], volume: 1800),
+    (date: now.subtract(const Duration(days: 7)), exerciseNames: ['Press de banca', 'Flexiones'], volume: 3900),
+    (date: now.subtract(const Duration(days: 14)), exerciseNames: ['Press de banca'], volume: 3600),
   ];
 }
 
