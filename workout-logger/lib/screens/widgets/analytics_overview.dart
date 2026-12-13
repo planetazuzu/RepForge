@@ -484,7 +484,7 @@ class _MuscleFocusCard extends StatelessWidget {
 
     return _ChartCard(
       title: 'Enfoque muscular',
-      subtitle: 'This week · since ${DateFormat('EEE d MMM').format(weekStart)} · ${exposure ? 'weighted sets' : settings.unitLabel}',
+      subtitle: 'Esta semana · desde ${DateFormat('EEE d MMM').format(weekStart)} · ${exposure ? 'series ponderadas' : settings.unitLabel}',
       child: Column(
         children: [
           MuscleBodyMap(
