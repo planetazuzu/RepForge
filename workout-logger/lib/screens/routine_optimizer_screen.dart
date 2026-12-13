@@ -573,7 +573,7 @@ class _ConversationsSheet extends StatelessWidget {
                       vertical: AppSpacing.lg,
                     ),
                     child: Text(
-                      'No saved optimization sessions yet.',
+                      'Todavía no hay sesiones de optimización guardadas.',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textMuted,
