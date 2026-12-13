@@ -33,63 +33,63 @@ class MuscleGroups {
   static const neckBack = 'neck_back';
 
   static List<MuscleGroup> getAll() => [
-    MuscleGroup(id: chest, name: 'Chest'),
-    MuscleGroup(id: upperChest, name: 'Upper Chest'),
-    MuscleGroup(id: back, name: 'Back'),
-    MuscleGroup(id: lats, name: 'Lats'),
-    MuscleGroup(id: lowerBack, name: 'Lower Back'),
-    MuscleGroup(id: shoulders, name: 'Shoulders'),
-    MuscleGroup(id: frontDelts, name: 'Front Delts'),
-    MuscleGroup(id: sideDelts, name: 'Side Delts'),
-    MuscleGroup(id: rearDelts, name: 'Rear Delts'),
-    MuscleGroup(id: biceps, name: 'Biceps'),
-    MuscleGroup(id: triceps, name: 'Triceps'),
-    MuscleGroup(id: forearms, name: 'Forearms'),
-    MuscleGroup(id: quads, name: 'Quadriceps'),
-    MuscleGroup(id: hamstrings, name: 'Hamstrings'),
-    MuscleGroup(id: glutes, name: 'Glutes'),
-    MuscleGroup(id: calves, name: 'Calves'),
-    MuscleGroup(id: core, name: 'Core'),
-    MuscleGroup(id: traps, name: 'Traps'),
-    MuscleGroup(id: abs, name: 'Abdominals'),
-    MuscleGroup(id: obliques, name: 'Obliques'),
-    MuscleGroup(id: abductors, name: 'Hip Abductors'),
-    MuscleGroup(id: adductors, name: 'Hip Adductors'),
-    MuscleGroup(id: forearmAnterior, name: 'Forearm Flexors'),
-    MuscleGroup(id: forearmPosterior, name: 'Forearm Extensors'),
-    MuscleGroup(id: neckFront, name: 'Front Neck'),
-    MuscleGroup(id: neckSide, name: 'Side Neck'),
-    MuscleGroup(id: neckBack, name: 'Back Neck'),
+    MuscleGroup(id: chest, name: 'Pecho'),
+    MuscleGroup(id: upperChest, name: 'Pecho superior'),
+    MuscleGroup(id: back, name: 'Espalda'),
+    MuscleGroup(id: lats, name: 'Dorsales'),
+    MuscleGroup(id: lowerBack, name: 'Espalda baja'),
+    MuscleGroup(id: shoulders, name: 'Hombros'),
+    MuscleGroup(id: frontDelts, name: 'Deltoides anteriores'),
+    MuscleGroup(id: sideDelts, name: 'Deltoides laterales'),
+    MuscleGroup(id: rearDelts, name: 'Deltoides posteriores'),
+    MuscleGroup(id: biceps, name: 'Bíceps'),
+    MuscleGroup(id: triceps, name: 'Tríceps'),
+    MuscleGroup(id: forearms, name: 'Antebrazos'),
+    MuscleGroup(id: quads, name: 'Cuádriceps'),
+    MuscleGroup(id: hamstrings, name: 'Isquiotibiales'),
+    MuscleGroup(id: glutes, name: 'Glúteos'),
+    MuscleGroup(id: calves, name: 'Gemelos'),
+    MuscleGroup(id: core, name: 'Zona media'),
+    MuscleGroup(id: traps, name: 'Trapecios'),
+    MuscleGroup(id: abs, name: 'Abdominales'),
+    MuscleGroup(id: obliques, name: 'Oblicuos'),
+    MuscleGroup(id: abductors, name: 'Abductores de cadera'),
+    MuscleGroup(id: adductors, name: 'Aductores de cadera'),
+    MuscleGroup(id: forearmAnterior, name: 'Flexores del antebrazo'),
+    MuscleGroup(id: forearmPosterior, name: 'Extensores del antebrazo'),
+    MuscleGroup(id: neckFront, name: 'Cuello anterior'),
+    MuscleGroup(id: neckSide, name: 'Cuello lateral'),
+    MuscleGroup(id: neckBack, name: 'Cuello posterior'),
   ];
 
   static Map<String, String> get names => {
-    chest: 'Chest',
-    upperChest: 'Upper Chest',
-    back: 'Back',
-    lats: 'Lats',
-    lowerBack: 'Lower Back',
-    shoulders: 'Shoulders',
-    frontDelts: 'Front Delts',
-    sideDelts: 'Side Delts',
-    rearDelts: 'Rear Delts',
-    biceps: 'Biceps',
-    triceps: 'Triceps',
-    forearms: 'Forearms',
-    quads: 'Quadriceps',
-    hamstrings: 'Hamstrings',
-    glutes: 'Glutes',
-    calves: 'Calves',
-    core: 'Core',
-    traps: 'Traps',
-    abs: 'Abdominals',
-    obliques: 'Obliques',
-    abductors: 'Hip Abductors',
-    adductors: 'Hip Adductors',
-    forearmAnterior: 'Forearm Flexors',
-    forearmPosterior: 'Forearm Extensors',
-    neckFront: 'Front Neck',
-    neckSide: 'Side Neck',
-    neckBack: 'Back Neck',
+    chest: 'Pecho',
+    upperChest: 'Pecho superior',
+    back: 'Espalda',
+    lats: 'Dorsales',
+    lowerBack: 'Espalda baja',
+    shoulders: 'Hombros',
+    frontDelts: 'Deltoides anteriores',
+    sideDelts: 'Deltoides laterales',
+    rearDelts: 'Deltoides posteriores',
+    biceps: 'Bíceps',
+    triceps: 'Tríceps',
+    forearms: 'Antebrazos',
+    quads: 'Cuádriceps',
+    hamstrings: 'Isquiotibiales',
+    glutes: 'Glúteos',
+    calves: 'Gemelos',
+    core: 'Zona media',
+    traps: 'Trapecios',
+    abs: 'Abdominales',
+    obliques: 'Oblicuos',
+    abductors: 'Abductores de cadera',
+    adductors: 'Aductores de cadera',
+    forearmAnterior: 'Flexores del antebrazo',
+    forearmPosterior: 'Extensores del antebrazo',
+    neckFront: 'Cuello anterior',
+    neckSide: 'Cuello lateral',
+    neckBack: 'Cuello posterior',
   };
 }
 
@@ -99,7 +99,7 @@ class ExerciseDatabase {
     // ==================== CHEST ====================
     Exercise(
       id: 'bench_press',
-      name: 'Bench Press',
+      name: 'Press de banca',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.chest, activationPercentage: 70),
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 30),
@@ -109,7 +109,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'incline_bench_press',
-      name: 'Incline Bench Press',
+      name: 'Press de banca inclinado',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.upperChest, activationPercentage: 65),
         MuscleActivation(muscleGroupId: MuscleGroups.frontDelts, activationPercentage: 30),
@@ -119,7 +119,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'dumbbell_bench_press',
-      name: 'Dumbbell Bench Press',
+      name: 'Press de banca con mancuernas',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.chest, activationPercentage: 75),
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 25),
@@ -128,7 +128,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'incline_dumbbell_press',
-      name: 'Incline Dumbbell Press',
+      name: 'Press inclinado con mancuernas',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.upperChest, activationPercentage: 70),
         MuscleActivation(muscleGroupId: MuscleGroups.frontDelts, activationPercentage: 25),
@@ -138,16 +138,16 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'cable_fly',
-      name: 'Cable Fly',
+      name: 'Aperturas en polea',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.chest, activationPercentage: 85),
       ],
       category: 'isolation',
-      availableHandles: ['D-Handles', 'Single Arm'],
+      availableHandles: ['Agarres en D', 'Unilateral'],
     ),
     Exercise(
       id: 'pec_deck',
-      name: 'Pec Deck / Machine Fly',
+      name: 'Aperturas en máquina (peck deck)',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.chest, activationPercentage: 90),
       ],
@@ -155,7 +155,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'push_ups',
-      name: 'Push-ups',
+      name: 'Flexiones',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.chest, activationPercentage: 60),
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 35),
@@ -165,7 +165,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'dips',
-      name: 'Dips',
+      name: 'Fondos',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.chest, activationPercentage: 55),
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 45),
@@ -177,18 +177,18 @@ class ExerciseDatabase {
     // ==================== BACK ====================
     Exercise(
       id: 'lat_pulldown',
-      name: 'Lat Pulldown',
+      name: 'Jalón al pecho',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.lats, activationPercentage: 75),
         MuscleActivation(muscleGroupId: MuscleGroups.biceps, activationPercentage: 35),
         MuscleActivation(muscleGroupId: MuscleGroups.rearDelts, activationPercentage: 15),
       ],
       category: 'compound',
-      availableHandles: ['Wide Bar', 'Close Grip V-Bar', 'Neutral Handles'],
+      availableHandles: ['Barra ancha', 'Barra en V de agarre cerrado', 'Agarres neutros'],
     ),
     Exercise(
       id: 'pull_ups',
-      name: 'Pull-ups',
+      name: 'Dominadas',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.lats, activationPercentage: 80),
         MuscleActivation(muscleGroupId: MuscleGroups.biceps, activationPercentage: 40),
@@ -198,7 +198,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'chin_ups',
-      name: 'Chin-ups',
+      name: 'Dominadas supinas',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.lats, activationPercentage: 70),
         MuscleActivation(muscleGroupId: MuscleGroups.biceps, activationPercentage: 50),
@@ -207,7 +207,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'barbell_row',
-      name: 'Barbell Row',
+      name: 'Remo con barra',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.back, activationPercentage: 70),
         MuscleActivation(muscleGroupId: MuscleGroups.lats, activationPercentage: 50),
@@ -218,7 +218,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'dumbbell_row',
-      name: 'Dumbbell Row',
+      name: 'Remo con mancuerna',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.back, activationPercentage: 70),
         MuscleActivation(muscleGroupId: MuscleGroups.lats, activationPercentage: 55),
@@ -228,18 +228,18 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'seated_cable_row',
-      name: 'Seated Cable Row',
+      name: 'Remo sentado en polea',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.back, activationPercentage: 70),
         MuscleActivation(muscleGroupId: MuscleGroups.lats, activationPercentage: 50),
         MuscleActivation(muscleGroupId: MuscleGroups.biceps, activationPercentage: 25),
       ],
       category: 'compound',
-      availableHandles: ['V-Bar', 'Straight Bar', 'D-Handles'],
+      availableHandles: ['Barra en V', 'Barra recta', 'Agarres en D'],
     ),
     Exercise(
       id: 't_bar_row',
-      name: 'T-Bar Row',
+      name: 'Remo en T',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.back, activationPercentage: 75),
         MuscleActivation(muscleGroupId: MuscleGroups.lats, activationPercentage: 45),
@@ -249,7 +249,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'deadlift',
-      name: 'Deadlift',
+      name: 'Peso muerto',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.lowerBack, activationPercentage: 50),
         MuscleActivation(muscleGroupId: MuscleGroups.glutes, activationPercentage: 50),
@@ -261,20 +261,20 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'face_pull',
-      name: 'Face Pull',
+      name: 'Tirón a la cara',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.rearDelts, activationPercentage: 80),
         MuscleActivation(muscleGroupId: MuscleGroups.traps, activationPercentage: 30),
         MuscleActivation(muscleGroupId: MuscleGroups.back, activationPercentage: 20),
       ],
       category: 'isolation',
-      availableHandles: ['Rope', 'V-Bar'],
+      availableHandles: ['Cuerda', 'Barra en V'],
     ),
 
     // ==================== SHOULDERS ====================
     Exercise(
       id: 'overhead_press',
-      name: 'Overhead Press',
+      name: 'Press militar',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.shoulders, activationPercentage: 75),
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 30),
@@ -284,7 +284,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'dumbbell_shoulder_press',
-      name: 'Dumbbell Shoulder Press',
+      name: 'Press de hombros con mancuernas',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.shoulders, activationPercentage: 80),
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 25),
@@ -293,7 +293,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'lateral_raise',
-      name: 'Lateral Raise',
+      name: 'Elevación lateral',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.sideDelts, activationPercentage: 90),
       ],
@@ -301,7 +301,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'front_raise',
-      name: 'Front Raise',
+      name: 'Elevación frontal',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.frontDelts, activationPercentage: 90),
       ],
@@ -309,7 +309,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'rear_delt_fly',
-      name: 'Rear Delt Fly',
+      name: 'Aperturas para deltoides posteriores',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.rearDelts, activationPercentage: 85),
         MuscleActivation(muscleGroupId: MuscleGroups.traps, activationPercentage: 20),
@@ -318,7 +318,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'shrugs',
-      name: 'Shrugs',
+      name: 'Encogimientos de hombros',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.traps, activationPercentage: 95),
       ],
@@ -328,7 +328,7 @@ class ExerciseDatabase {
     // ==================== LEGS ====================
     Exercise(
       id: 'squat',
-      name: 'Squat',
+      name: 'Sentadilla',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.quads, activationPercentage: 65),
         MuscleActivation(muscleGroupId: MuscleGroups.glutes, activationPercentage: 50),
@@ -339,7 +339,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'leg_press',
-      name: 'Leg Press',
+      name: 'Prensa de piernas',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.quads, activationPercentage: 80),
         MuscleActivation(muscleGroupId: MuscleGroups.glutes, activationPercentage: 35),
@@ -349,7 +349,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'leg_extension',
-      name: 'Leg Extension',
+      name: 'Extensión de piernas',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.quads, activationPercentage: 95),
       ],
@@ -357,7 +357,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'leg_curl',
-      name: 'Leg Curl',
+      name: 'Curl femoral',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.hamstrings, activationPercentage: 90),
       ],
@@ -365,7 +365,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'romanian_deadlift',
-      name: 'Romanian Deadlift',
+      name: 'Peso muerto rumano',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.hamstrings, activationPercentage: 75),
         MuscleActivation(muscleGroupId: MuscleGroups.glutes, activationPercentage: 50),
@@ -375,7 +375,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'lunges',
-      name: 'Lunges',
+      name: 'Zancadas',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.quads, activationPercentage: 60),
         MuscleActivation(muscleGroupId: MuscleGroups.glutes, activationPercentage: 55),
@@ -385,7 +385,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'hip_thrust',
-      name: 'Hip Thrust',
+      name: 'Empuje de cadera (hip thrust)',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.glutes, activationPercentage: 90),
         MuscleActivation(muscleGroupId: MuscleGroups.hamstrings, activationPercentage: 25),
@@ -394,7 +394,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'calf_raise',
-      name: 'Calf Raise',
+      name: 'Elevación de gemelos',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.calves, activationPercentage: 95),
       ],
@@ -404,16 +404,16 @@ class ExerciseDatabase {
     // ==================== ARMS ====================
     Exercise(
       id: 'bicep_curl',
-      name: 'Bicep Curl',
+      name: 'Curl de bíceps',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.biceps, activationPercentage: 95),
       ],
       category: 'isolation',
-      availableHandles: ['Barbell', 'Dumbbell', 'EZ-Bar', 'Cable Rope'],
+      availableHandles: ['Barra', 'Mancuerna', 'Barra Z', 'Cuerda de polea'],
     ),
     Exercise(
       id: 'hammer_curl',
-      name: 'Hammer Curl',
+      name: 'Curl martillo',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.biceps, activationPercentage: 80),
         MuscleActivation(muscleGroupId: MuscleGroups.forearms, activationPercentage: 40),
@@ -422,7 +422,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'preacher_curl',
-      name: 'Preacher Curl',
+      name: 'Curl predicador',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.biceps, activationPercentage: 95),
       ],
@@ -430,7 +430,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'concentration_curl',
-      name: 'Concentration Curl',
+      name: 'Curl de concentración',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.biceps, activationPercentage: 95),
       ],
@@ -438,16 +438,16 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'tricep_pushdown',
-      name: 'Tricep Pushdown',
+      name: 'Extensión de tríceps en polea',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 90),
       ],
       category: 'isolation',
-      availableHandles: ['Rope', 'Bar', 'V-Bar'],
+      availableHandles: ['Cuerda', 'Barra', 'Barra en V'],
     ),
     Exercise(
       id: 'skull_crushers',
-      name: 'Skull Crushers',
+      name: 'Extensión de tríceps tumbado',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 90),
       ],
@@ -455,16 +455,16 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'overhead_tricep_extension',
-      name: 'Overhead Tricep Extension',
+      name: 'Extensión de tríceps por encima de la cabeza',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 90),
       ],
       category: 'isolation',
-      availableHandles: ['Rope', 'Bar', 'Dumbbell'],
+      availableHandles: ['Cuerda', 'Barra', 'Mancuerna'],
     ),
     Exercise(
       id: 'close_grip_bench',
-      name: 'Close Grip Bench Press',
+      name: 'Press de banca con agarre cerrado',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.triceps, activationPercentage: 60),
         MuscleActivation(muscleGroupId: MuscleGroups.chest, activationPercentage: 40),
@@ -475,7 +475,7 @@ class ExerciseDatabase {
     // ==================== CORE ====================
     Exercise(
       id: 'plank',
-      name: 'Plank',
+      name: 'Plancha',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.core, activationPercentage: 90),
       ],
@@ -484,7 +484,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'crunches',
-      name: 'Crunches',
+      name: 'Abdominales (crunch)',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.core, activationPercentage: 85),
       ],
@@ -492,7 +492,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'leg_raises',
-      name: 'Leg Raises',
+      name: 'Elevación de piernas',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.core, activationPercentage: 80),
       ],
@@ -500,7 +500,7 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'russian_twist',
-      name: 'Russian Twist',
+      name: 'Giros rusos',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.core, activationPercentage: 85),
       ],
@@ -508,12 +508,12 @@ class ExerciseDatabase {
     ),
     Exercise(
       id: 'cable_crunch',
-      name: 'Cable Crunch',
+      name: 'Crunch en polea',
       muscleActivations: [
         MuscleActivation(muscleGroupId: MuscleGroups.core, activationPercentage: 90),
       ],
       category: 'isolation',
-      availableHandles: ['Rope', 'Bar'],
+      availableHandles: ['Cuerda', 'Barra'],
     ),
   ];
 
