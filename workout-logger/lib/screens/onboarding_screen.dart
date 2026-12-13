@@ -104,7 +104,7 @@ class _WelcomePageState extends State<WelcomePage> {
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   Text(
-                    'Te damos la bienvenida a\\nRepForge',
+                    'Te damos la bienvenida a\nRepForge',
                     style: TextStyle(
                       fontFamily: 'Geist',
                       fontSize: 36,
@@ -116,7 +116,7 @@ class _WelcomePageState extends State<WelcomePage> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Registra cada repetición. Supera tus marcas.\\nConstruye tu mejor versión.',
+                    'Registra cada repetición. Supera tus marcas.\nConstruye tu mejor versión.',
                     style: TextStyle(
                       fontFamily: 'Geist',
                       fontSize: 15,
