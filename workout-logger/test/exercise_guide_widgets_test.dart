@@ -30,7 +30,7 @@ class _GuideCache extends ExerciseGuideCache {
 void main() {
   const bench = Exercise(
     id: 'bench_press',
-    name: 'Bench Press',
+    name: 'Press de banca',
     muscleActivations: [],
     category: 'compound',
   );
@@ -51,13 +51,13 @@ void main() {
     );
     await tester.pump();
     expect(
-      find.textContaining('Reference variant: Barbell Bench Press'),
+      find.textContaining('Variante de referencia: Press de banca con barra y agarre medio'),
       findsOneWidget,
     );
-    expect(find.text('Download photo guide'), findsOneWidget);
+    expect(find.text('Descargar guía fotográfica'), findsOneWidget);
     expect(cache.downloads, 0);
-    await tester.ensureVisible(find.text('Download photo guide'));
-    await tester.tap(find.text('Download photo guide'));
+    await tester.ensureVisible(find.text('Descargar guía fotográfica'));
+    await tester.tap(find.text('Descargar guía fotográfica'));
     await tester.pumpAndSettle();
     expect(cache.downloads, 1);
   });
@@ -77,10 +77,10 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.ensureVisible(find.text('Download photo guide'));
-    await tester.tap(find.text('Download photo guide'));
+    await tester.ensureVisible(find.text('Descargar guía fotográfica'));
+    await tester.tap(find.text('Descargar guía fotográfica'));
     await tester.pump();
-    expect(find.textContaining('Could not download the guide'), findsOneWidget);
+    expect(find.textContaining('No se pudo descargar la guía'), findsOneWidget);
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -91,6 +91,6 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Download photo guide'), findsNothing);
+    expect(find.text('Descargar guía fotográfica'), findsNothing);
   });
 }
