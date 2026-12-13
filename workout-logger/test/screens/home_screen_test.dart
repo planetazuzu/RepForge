@@ -29,7 +29,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Inicio'), findsOneWidget);
     expect(find.byIcon(Icons.layers_rounded), findsOneWidget);
     expect(find.byIcon(Icons.history_rounded), findsOneWidget);
     expect(find.byIcon(Icons.bar_chart_rounded), findsOneWidget);
