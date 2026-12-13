@@ -22,6 +22,7 @@ ATTRIBUTION = f"{SOURCE_REPO}/blob/main/ATTRIBUTION.md"
 LICENSE = "CC-BY-SA-4.0"
 LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/"
 PINNED_CONTENT_VERSION = "202612021235"
+PINNED_DATABASE_SHA256 = "dbd074a1b21c35e082cad74c4d56ccb97b18890b5130e4f3a6dc0a4ce0d46a52"
 DATABASE_URL = (
     "https://github.com/rfivesix/OpenExerciseDB/releases/download/"
     "catalog-stable/openexercisedb.db"
@@ -61,7 +62,14 @@ def download_database(destination: Path) -> None:
                     raise RuntimeError("OpenExerciseDB database exceeds 64 MiB.")
                 digest.update(chunk)
                 output.write(chunk)
-    print(f"Downloaded {total:,} bytes (SHA-256 {digest.hexdigest()})", file=sys.stderr)
+    actual_digest = digest.hexdigest()
+    if actual_digest != PINNED_DATABASE_SHA256:
+        destination.unlink(missing_ok=True)
+        raise RuntimeError(
+            "OpenExerciseDB checksum mismatch: "
+            f"expected {PINNED_DATABASE_SHA256}, got {actual_digest}"
+        )
+    print(f"Downloaded {total:,} bytes (SHA-256 {actual_digest})", file=sys.stderr)
 
 
 def rows(connection: sqlite3.Connection, query: str, params: tuple = ()) -> list[sqlite3.Row]:
