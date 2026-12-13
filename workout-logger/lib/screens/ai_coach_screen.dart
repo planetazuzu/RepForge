@@ -150,7 +150,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
                       if (vm.canRetry)
                         TextButton(
                           onPressed: vm.retry,
-                          child: const Text('Retry'),
+                          child: const Text('Reintentar'),
                         ),
                     ],
                   ),
@@ -174,7 +174,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
 
   Widget _buildHeader(BuildContext context, AiCoachViewModel vm) {
     return RFScreenHeader(
-      title: 'AI Coach',
+      title: 'Entrenador IA',
       subtitle:
           '${context.watch<GeminiAiService>().backend == GeminiBackend.vertexExpress ? 'Vertex AI' : 'AI Studio'} · ${context.watch<GeminiAiService>().currentModel}',
       badgeIcon: Icons.auto_awesome_rounded,
@@ -183,13 +183,13 @@ class _AiCoachViewState extends State<_AiCoachView> {
         if (vm.isConfigured || context.read<McpBetaController?>() != null)
           RFIconButton(
             icon: Icons.history_rounded,
-            tooltip: 'Past conversations',
+            tooltip: 'Conversaciones anteriores',
             onTap: () => _openHistory(context, vm),
           ),
         if (vm.isConfigured)
           RFIconButton(
             icon: Icons.add_rounded,
-            tooltip: 'New chat',
+            tooltip: 'Nueva conversación',
             onTap: vm.newConversation,
           ),
       ],
@@ -204,7 +204,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not load saved MCP activity.')),
+          const SnackBar(content: Text('No se ha podido cargar la actividad guardada.')),
         );
       }
     }
@@ -265,8 +265,8 @@ class _AiCoachViewState extends State<_AiCoachView> {
             const SizedBox(height: AppSpacing.lg),
             Text(
               name != null && name.isNotEmpty
-                  ? 'Hey $name 👋'
-                  : 'Your AI Coach',
+                  ? 'Hola, $name'
+                  : 'Tu entrenador IA',
               style: TextStyle(
                 fontFamily: 'Geist',
                 color: AppColors.textPrimary,
@@ -277,7 +277,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Ask me anything — what to train today, how to break a plateau, reading your progress, anything.',
+              'Pregúntame lo que quieras: qué entrenar hoy, cómo superar un estancamiento, cómo interpretar tu progreso y mucho más.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Geist',
@@ -293,10 +293,10 @@ class _AiCoachViewState extends State<_AiCoachView> {
               alignment: WrapAlignment.center,
               children: [
                 for (final s in const [
-                  'What should I train today?',
+                  '¿Qué debería entrenar hoy?',
                   'How\'s my recovery?',
-                  'Am I progressing on bench?',
-                  'Suggest a deload week',
+                  '¿Estoy progresando en press de banca?',
+                  'Sugiere una semana de descarga',
                 ])
                   RFOptionChip(
                     label: s,
@@ -322,13 +322,13 @@ class _AiCoachViewState extends State<_AiCoachView> {
           children: [
             const RFEmptyState(
               icon: Icons.key_rounded,
-              title: 'API Key Required',
+              title: 'Se necesita una clave de API',
               subtitle:
-                  'Choose a provider and add its API key in\nProfile → AI Features to start chatting',
+                  'Elige un proveedor y añade su clave de API en\nPerfil → Funciones de IA para empezar a chatear',
             ),
             const SizedBox(height: AppSpacing.lg),
             GlowButton(
-              label: 'Go to Profile',
+              label: 'Ir al perfil',
               icon: Icons.person_rounded,
               fullWidth: false,
               onPressed: () => Navigator.push(
@@ -375,7 +375,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Image attached',
+                          'Imagen adjunta',
                           style: TextStyle(
                             fontFamily: 'Geist',
                             color: AppColors.textPrimary,
@@ -385,7 +385,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
                         ),
                         SizedBox(height: 2),
                         Text(
-                          'Form check, equipment setup, or progress',
+                          'Revisión de técnica, configuración del equipo o progreso',
                           style: TextStyle(
                             fontFamily: 'Geist',
                             color: AppColors.textMuted,
@@ -401,7 +401,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
                       size: 18,
                       color: AppColors.textMuted,
                     ),
-                    tooltip: 'Remove image',
+                    tooltip: 'Quitar imagen',
                     onPressed: () {
                       HapticFeedback.lightImpact();
                       vm.clearPendingImage();
@@ -418,7 +418,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
                 margin: const EdgeInsets.only(right: AppSpacing.xs),
                 child: RFIconButton(
                   icon: Icons.add_photo_alternate_rounded,
-                  tooltip: 'Attach image (form check / equipment)',
+                  tooltip: 'Adjuntar imagen (técnica / equipo)',
                   onTap: () {
                     HapticFeedback.lightImpact();
                     vm.pickImage();
@@ -447,7 +447,7 @@ class _AiCoachViewState extends State<_AiCoachView> {
                     textCapitalization: TextCapitalization.sentences,
                     cursorColor: AppColors.primary,
                     decoration: const InputDecoration(
-                      hintText: 'Ask your coach…',
+                      hintText: 'Pregunta a tu entrenador…',
                       hintStyle: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textFaint,
@@ -505,7 +505,7 @@ class _SendButton extends StatelessWidget {
     return Semantics(
       button: true,
       enabled: active,
-      label: loading ? 'Sending' : 'Send message',
+      label: loading ? 'Enviando' : 'Enviar mensaje',
       // InkWell, not a bare GestureDetector: the button needs to sit in the
       // focus traversal order and activate from the keyboard. Enter already
       // sends from the text field, so this is about reaching the control
@@ -584,7 +584,7 @@ class _ConversationsSheet extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'Conversations',
+                      'Conversaciones',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textPrimary,
@@ -608,7 +608,7 @@ class _ConversationsSheet extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              'New chat',
+                              'Nueva conversación',
                               style: TextStyle(
                                 fontFamily: 'Geist',
                                 color: AppColors.primary,
@@ -628,7 +628,7 @@ class _ConversationsSheet extends StatelessWidget {
                       vertical: AppSpacing.lg,
                     ),
                     child: Text(
-                      'No saved conversations yet.',
+                      'Todavía no hay conversaciones guardadas.',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textMuted,
@@ -740,7 +740,7 @@ class _ConversationTile extends StatelessWidget {
                 children: [
                   Text(
                     conversation.title.isEmpty
-                        ? 'New chat'
+                        ? 'Nueva conversación'
                         : conversation.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
