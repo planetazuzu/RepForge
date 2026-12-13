@@ -284,7 +284,7 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
                       Expanded(
                         child: _TapField(
                           label: 'Fecha',
-                          value: DateFormat('EEE, MMM d, yyyy')
+                          value: DateFormat('EEE, d MMM yyyy')
                               .format(_selectedDate),
                           onTap: _selectDate,
                         ),
