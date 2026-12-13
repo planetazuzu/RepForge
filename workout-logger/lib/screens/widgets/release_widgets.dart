@@ -49,7 +49,7 @@ class _ReleaseNotesState extends State<ReleaseNotes> {
                   widget.current,
                 );
               }),
-              child: const Text('Retry'),
+              child: const Text('Reintentar'),
             ),
           ],
         );
@@ -158,17 +158,17 @@ class _UpdateNoticeState extends State<UpdateNotice> {
         ),
         title: Text(
           release == null
-              ? 'Check for updates'
+              ? 'Buscar actualizaciones'
               : 'Update available: v${release.version}',
         ),
         subtitle: Text(
           snapshot.hasError
               ? 'Could not check. Tap to retry.'
               : release == null
-              ? 'Checks published stable GitHub releases'
-              : 'Install through your usual distribution channel',
+              ? 'Comprueba las versiones estables publicadas en GitHub'
+              : 'Instala mediante tu canal de distribución habitual',
         ),
-        trailing: release == null ? null : const Badge(label: Text('New')),
+        trailing: release == null ? null : const Badge(label: Text('Nuevo')),
         onTap: () async {
           if (release == null) {
             setState(() => _check(refresh: true));
@@ -201,11 +201,11 @@ class _UpdateNoticeState extends State<UpdateNotice> {
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(text: release.url));
                   },
-                  child: const Text('Copy release link'),
+                  child: const Text('Copiar enlace de la versión'),
                 ),
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Close'),
+                  child: const Text('Cerrar'),
                 ),
               ],
             ),
