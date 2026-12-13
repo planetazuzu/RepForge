@@ -12,7 +12,7 @@ class ExerciseGuideScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Exercise guide')),
+    appBar: AppBar(title: const Text('Guía de ejercicios')),
     body: SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.md),
