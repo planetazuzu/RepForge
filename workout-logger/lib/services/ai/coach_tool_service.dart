@@ -778,9 +778,9 @@ class CoachToolService {
       // prompt's decision, not the data layer's.
       'labels': labels,
       'series': [
-        {'name': 'P5 Sleeping HR', 'values': p5List},
-        {'name': 'P25 HR', 'values': p25List},
-        {'name': 'Mean HR', 'values': meanList},
+        {'name': 'FC nocturna P5', 'values': p5List},
+        {'name': 'FC P25', 'values': p25List},
+        {'name': 'FC media', 'values': meanList},
       ],
     };
   }
@@ -956,7 +956,7 @@ class CoachToolService {
     }
 
     return {
-      'pipeline': 'Health & Workout Statistical Correlation',
+      'pipeline': 'Correlación estadística entre salud y entrenamiento',
       'sample_count': n,
       'x_metric': xMetric,
       'x_mean': _round(xMean),
@@ -986,16 +986,16 @@ class CoachToolService {
     final groups = requested.isNotEmpty
         ? requested
         : [
-            'Chest',
-            'Back',
-            'Shoulders',
-            'Biceps',
-            'Triceps',
-            'Quadriceps',
-            'Hamstrings',
-            'Glutes',
-            'Calves',
-            'Core',
+            'Pecho',
+            'Espalda',
+            'Hombros',
+            'Bíceps',
+            'Tríceps',
+            'Cuádriceps',
+            'Isquiotibiales',
+            'Glúteos',
+            'Gemelos',
+            'Zona media',
           ];
     final coverage = <Map<String, Object?>>[];
     for (final name in groups.take(20).toSet()) {
@@ -1169,9 +1169,9 @@ class CoachToolService {
       try {
         group = _resolveMuscleGroup(name);
       } on AmbiguousMatchException catch (error) {
-        return {'error': 'Ambiguous muscle group', 'matches': error.candidates};
+        return {'error': 'Grupo muscular ambiguo', 'matches': error.candidates};
       }
-      if (group == null) return {'error': 'Unknown muscle group'};
+      if (group == null) return {'error': 'Grupo muscular desconocido'};
     }
     final result = <Map<String, Object?>>[];
     for (final exercise in _wp.allExercises) {
