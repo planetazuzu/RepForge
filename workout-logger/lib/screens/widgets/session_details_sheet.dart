@@ -95,7 +95,7 @@ class SessionDetailsSheet extends StatelessWidget {
                         const SizedBox(width: 6),
                         Tooltip(
                           message:
-                              'Synced ${DateFormat('MMM d, h:mm a').format(session.hcSyncedAt!)}',
+                              'Synced ${DateFormat('d MMM, h:mm a').format(session.hcSyncedAt!)}',
                           child: const Icon(
                             Icons.favorite_rounded,
                             size: 13,
