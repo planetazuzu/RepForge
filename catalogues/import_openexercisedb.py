@@ -79,6 +79,44 @@ def optional_json(value: Any) -> Any:
     return value
 
 
+EXPECTED_EXERCISE_COUNT = 909
+EXPECTED_ACTIVE_COUNT = 868
+
+REQUIRED_COLUMNS = {
+    "metadata": {"key", "value"},
+    "exercises": {
+        "id", "slug", "status", "modality", "mechanic", "movement_pattern",
+        "laterality", "difficulty", "tracking_type", "load_mode",
+        "supports_added_weight", "primary_equipment", "body_region",
+        "upstream_source", "upstream_id", "upstream_license",
+        "upstream_license_author",
+    },
+    "exercise_translations": {
+        "exercise_id", "language_code", "name", "description", "instructions",
+        "cues", "common_mistakes", "search_terms", "status", "source_lang",
+        "license", "license_author",
+    },
+    "exercise_muscles": {"exercise_id", "muscle_id", "role", "contribution"},
+    "exercise_equipment": {"exercise_id", "equipment_id", "kind"},
+    "exercise_tags": {"exercise_id", "tag"},
+}
+
+
+def validate_schema(connection: sqlite3.Connection) -> None:
+    tables = {
+        row["name"]
+        for row in rows(connection, "SELECT name FROM sqlite_master WHERE type = 'table'")
+    }
+    missing_tables = set(REQUIRED_COLUMNS) - tables
+    if missing_tables:
+        raise ValueError(f"Database is missing required tables: {sorted(missing_tables)}")
+    for table, required in REQUIRED_COLUMNS.items():
+        actual = {row["name"] for row in rows(connection, f"PRAGMA table_info({table})")}
+        missing = required - actual
+        if missing:
+            raise ValueError(f"Table {table} is missing columns: {sorted(missing)}")
+
+
 def export_catalog(database: Path, output: Path, allow_version_change: bool = False) -> dict:
     connection = sqlite3.connect(f"file:{database.resolve()}?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
@@ -86,6 +124,7 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
         integrity = connection.execute("PRAGMA quick_check").fetchone()[0]
         if integrity != "ok":
             raise ValueError(f"SQLite integrity check failed: {integrity}")
+        validate_schema(connection)
         metadata = {
             row["key"]: row["value"]
             for row in rows(connection, "SELECT key, value FROM metadata")
@@ -103,8 +142,17 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
             raise ValueError(f"Unsupported OpenExerciseDB schema version: {schema_version}")
 
         exercises = rows(connection, "SELECT * FROM exercises ORDER BY id")
-        if len(exercises) < 500:
-            raise ValueError(f"Unexpectedly small exercise catalogue: {len(exercises)}")
+        if len(exercises) != EXPECTED_EXERCISE_COUNT and not allow_version_change:
+            raise ValueError(
+                f"Unexpected exercise count {len(exercises)}; expected "
+                f"{EXPECTED_EXERCISE_COUNT} for pinned release."
+            )
+        active_count = sum(1 for item in exercises if item["status"] == "active")
+        if active_count != EXPECTED_ACTIVE_COUNT and not allow_version_change:
+            raise ValueError(
+                f"Unexpected active exercise count {active_count}; expected "
+                f"{EXPECTED_ACTIVE_COUNT} for pinned release."
+            )
         records: list[dict] = []
         translation_queue: list[dict] = []
         for exercise in exercises:
@@ -174,6 +222,9 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
                 )
             ]
             upstream_license = exercise["upstream_license"]
+            spanish_license_missing = bool(
+                spanish and spanish.get("name") and not spanish.get("license")
+            )
             record = {
                 "id": f"openexercisedb:{exercise_id}",
                 "source": {
@@ -211,6 +262,7 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
                 "equipment": equipment,
                 "license": {
                     "reviewRequired": not bool(upstream_license),
+                    "translationReviewRequired": spanish_license_missing,
                     "dataset": LICENSE,
                     "datasetUrl": LICENSE_URL,
                     "recordLicense": upstream_license,
@@ -221,7 +273,11 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
                 },
             }
             records.append(record)
-            if translation_status in ("pending", "needs_review", "machine") or not upstream_license:
+            if (
+                translation_status in ("pending", "needs_review", "machine")
+                or not upstream_license
+                or spanish_license_missing
+            ):
                 translation_queue.append({
                     "id": record["id"],
                     "sourceRecordId": exercise_id,
@@ -236,6 +292,7 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
                     "equipment": equipment,
                     "license": record["license"],
                     "licenseReviewRequired": record["license"]["reviewRequired"],
+                    "translationLicenseReviewRequired": spanish_license_missing,
                 })
 
         catalog = {
@@ -255,6 +312,9 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
                 "needsReview": sum(1 for item in translation_queue if item["translationStatus"] == "needs_review"),
                 "machine": sum(1 for item in translation_queue if item["translationStatus"] == "machine"),
                 "licenseReview": sum(1 for item in records if item["license"]["reviewRequired"]),
+                "translationLicenseReview": sum(
+                    1 for item in records if item["license"]["translationReviewRequired"]
+                ),
                 "items": translation_queue,
             },
         }
