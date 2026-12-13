@@ -153,7 +153,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            _query.isNotEmpty ? 'Try a different search term' : 'Complete a workout to see it here',
+                            _query.isNotEmpty ? 'Prueba con otro término de búsqueda' : 'Completa un entrenamiento para verlo aquí',
                             style: TextStyle(fontFamily: 'Geist', fontSize: 13, color: AppColors.textFaint),
                           ),
                         ],
@@ -224,7 +224,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               onTap: () {
                 historyManager.syncAllUnsynced();
                 ScaffoldMessenger.of(context).showSnackBar(
-                  _snackBar('Syncing all unsynced workouts…'),
+                  _snackBar('Sincronizando entrenamientos pendientes…'),
                 );
               },
               child: Container(
@@ -240,7 +240,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   children: [
                     Icon(Icons.favorite_rounded, size: 13, color: _hcColor),
                     SizedBox(width: 5),
-                    Text('Sync', style: TextStyle(color: _hcColor, fontSize: 12, fontWeight: FontWeight.w600)),
+                    Text('Sincronizar', style: TextStyle(color: _hcColor, fontSize: 12, fontWeight: FontWeight.w600)),
                   ],
                 ),
               ),
@@ -584,7 +584,7 @@ class _HistoryCard extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textSoft)),
+            child: const Text('Cancelar', style: TextStyle(color: AppColors.textSoft)),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
@@ -619,7 +619,7 @@ class _HistoryCard extends StatelessWidget {
       );
     } else if (value == 'sync') {
       historyManager.syncSession(session);
-      ScaffoldMessenger.of(context).showSnackBar(_snackBar('Syncing to Health Connect…'));
+      ScaffoldMessenger.of(context).showSnackBar(_snackBar('Sincronizando con Health Connect…'));
     } else if (value == 'delete') {
       _confirmDelete(context);
     }
@@ -719,7 +719,7 @@ class _HistoryCard extends StatelessWidget {
                 itemBuilder: (_) => [
                   _menuItem(value: 'edit', icon: Icons.edit_outlined, label: 'Editar', color: AppColors.primary),
                   if (showSync)
-                    _menuItem(value: 'sync', icon: Icons.favorite_outlined, label: 'Sync to Health Connect', color: _hcColor),
+                    _menuItem(value: 'sync', icon: Icons.favorite_outlined, label: 'Sincronizar con Health Connect', color: _hcColor),
                   _menuItem(value: 'delete', icon: Icons.delete_outline, label: 'Eliminar', color: AppColors.error),
                 ],
               ),
