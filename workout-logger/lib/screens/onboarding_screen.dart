@@ -340,7 +340,7 @@ class _VersionUpdateSheet extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'RepForge is better than ever',
+                        'RepForge es mejor que nunca',
                         style: TextStyle(
                           fontFamily: 'Geist',
                           color: AppColors.textMuted,
