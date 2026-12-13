@@ -196,7 +196,7 @@ class _RecordsTabState extends State<_RecordsTab> {
             ),
             const SizedBox(height: 4),
             Text(
-              'Finish a workout to set your first PRs',
+              'Completa un entrenamiento para conseguir tus primeros récords personales',
               style: TextStyle(
                 fontFamily: 'Geist',
                 color: AppColors.textFaint,
@@ -321,7 +321,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                             ),
                             const SizedBox(width: 6),
                             _FilterChip(
-                              label: 'This month',
+                              label: 'Este mes',
                               selected: _filter == _RecordsFilter.thisMonth,
                               onTap: () => setState(
                                 () => _filter = _RecordsFilter.thisMonth,
@@ -368,8 +368,8 @@ class _RecordsTabState extends State<_RecordsTab> {
                             const SizedBox(width: 4),
                             Text(
                               _sort == _RecordsSort.recent
-                                  ? 'Recent'
-                                  : 'Heaviest',
+                                  ? 'Recientes'
+                                  : 'Mayor peso',
                               style: TextStyle(
                                 fontFamily: 'GeistMono',
                                 color: AppColors.textMuted,
@@ -512,7 +512,7 @@ class _NewestPRHero extends StatelessWidget {
                 isTimeBased
                     ? (record.bestWeight > 0
                           ? '+${w % 1 == 0 ? w.toStringAsFixed(0) : w.toStringAsFixed(1)} ${settings.unitLabel}'
-                          : 'Best Hold')
+                          : 'Mejor aguante')
                     : '${record.bestReps} reps',
                 style: TextStyle(
                   fontFamily: 'GeistMono',
@@ -678,7 +678,7 @@ class _PRCard extends StatelessWidget {
           Row(
             children: [
               _PRStat(
-                label: isTimeBased ? 'Best Hold' : 'Mejor peso',
+                label: isTimeBased ? 'Mejor aguante' : 'Mejor peso',
                 value: isTimeBased
                     ? formatHoldDuration(record.bestDuration ?? 0)
                     : '${displayWeight.toStringAsFixed(displayWeight % 1 == 0 ? 0 : 1)} $unit',
@@ -686,7 +686,7 @@ class _PRCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               _PRStat(
-                label: isTimeBased ? 'Added Load' : 'Mejores repeticiones',
+                label: isTimeBased ? 'Carga añadida' : 'Mejores repeticiones',
                 value: isTimeBased
                     ? (record.bestWeight > 0
                           ? '${displayWeight.toStringAsFixed(displayWeight % 1 == 0 ? 0 : 1)} $unit'
@@ -696,9 +696,9 @@ class _PRCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               _PRStat(
-                label: isTimeBased ? 'Hold Type' : 'Best Vol.',
+                label: isTimeBased ? 'Tipo de aguante' : 'Best Vol.',
                 value: isTimeBased
-                    ? 'Timed'
+                    ? 'Por tiempo'
                     : '${displayVol.toStringAsFixed(0)} $unit',
                 color: AppColors.success,
               ),
