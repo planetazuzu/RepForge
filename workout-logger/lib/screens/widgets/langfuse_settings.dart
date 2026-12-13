@@ -15,7 +15,7 @@ class DeveloperFeaturesSection extends StatelessWidget {
       child: ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.developer_mode, color: AppColors.primary),
-        title: const Text('Developer features'),
+        title: const Text('Funciones para desarrolladores'),
         subtitle: Text('Langfuse · ${tracing.status}'),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => showDialog<void>(
@@ -65,7 +65,7 @@ class _LangfuseSettingsDialogState extends State<LangfuseSettingsDialog> {
     try {
       if (test) {
         await widget.service.testConnection(_config);
-        if (mounted) setState(() => _message = 'Connection successful');
+        if (mounted) setState(() => _message = 'Conexión correcta');
       } else {
         await widget.service.save(_config);
         if (mounted) Navigator.pop(context);
@@ -112,13 +112,13 @@ class _LangfuseSettingsDialogState extends State<LangfuseSettingsDialog> {
     children: [
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('Enable Langfuse tracing'),
+        title: const Text('Activar trazabilidad de Langfuse'),
         value: _enabled,
         onChanged: _busy ? null : (value) => setState(() => _enabled = value),
       ),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('Include conversation and tool content'),
+        title: const Text('Incluir contenido de conversaciones y herramientas'),
         subtitle: const Text(
           'Sends prompts, replies, SQL and tool results to your Langfuse project. These may contain workout or health data. Keys and images are excluded.',
         ),
@@ -141,9 +141,9 @@ class _LangfuseSettingsDialogState extends State<LangfuseSettingsDialog> {
               'Use your own developer project credentials. Saved securely on this device, outside workout backups.',
             ),
             const SizedBox(height: 16),
-            _field('Host URL', _host),
-            _field('Public key', _public),
-            _field('Secret key', _secret, secret: true),
+            _field('URL del servidor', _host),
+            _field('Clave pública', _public),
+            _field('Clave secreta', _secret, secret: true),
             _switches(),
             if (_message != null)
               Text(_message!, key: const ValueKey('langfuse-message')),
@@ -154,15 +154,15 @@ class _LangfuseSettingsDialogState extends State<LangfuseSettingsDialog> {
     actions: [
       TextButton(
         onPressed: _busy ? null : () => Navigator.pop(context),
-        child: const Text('Cancel'),
+        child: const Text('Cancelar'),
       ),
       TextButton(
         onPressed: _busy ? null : () => _act(true),
-        child: const Text('Test connection'),
+        child: const Text('Probar conexión'),
       ),
       FilledButton(
         onPressed: _busy ? null : () => _act(false),
-        child: const Text('Save'),
+        child: const Text('Guardar'),
       ),
     ],
   );
