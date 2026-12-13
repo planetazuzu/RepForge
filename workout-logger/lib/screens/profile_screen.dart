@@ -327,7 +327,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
-              'Cancel',
+              'Cancelar',
               style: TextStyle(fontFamily: 'Geist', color: AppColors.textMuted),
             ),
           ),
