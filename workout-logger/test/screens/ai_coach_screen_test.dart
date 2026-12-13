@@ -27,9 +27,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
-    expect(find.text('AI Coach'), findsOneWidget);
+    expect(find.text('Entrenador IA'), findsOneWidget);
     // When no API key is configured, the screen renders _buildNoKeyState
-    // which contains an RFEmptyState with title 'API Key Required'.
-    expect(find.text('API Key Required'), findsOneWidget);
+    // which contains an RFEmptyState with title 'Se necesita una clave de API'.
+    expect(find.text('Se necesita una clave de API'), findsOneWidget);
   });
 }
