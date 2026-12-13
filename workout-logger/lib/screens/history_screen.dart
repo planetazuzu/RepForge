@@ -20,12 +20,12 @@ String _sessionTitle(WorkoutSession session, WorkoutProvider provider) {
   if (session.routineId != null) {
     return provider.routines.cast<Routine?>().firstWhere(
           (r) => r?.id == session.routineId, orElse: () => null)?.name ??
-        'Workout';
+        'Entrenamiento';
   }
   final importedTitle =
       (session.importSource?['rawRecord']?['title'] as String?)?.trim();
   if (importedTitle != null && importedTitle.isNotEmpty) return importedTitle;
-  return session.importSource != null ? 'Saved workout' : 'Quick Workout';
+  return session.importSource != null ? 'Entrenamiento guardado' : 'Entrenamiento rápido';
 }
 
 class HistoryScreen extends StatefulWidget {
@@ -148,7 +148,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           const Icon(Icons.history_rounded, size: 48, color: AppColors.textFaint),
                           const SizedBox(height: 12),
                           Text(
-                            _query.isNotEmpty ? 'No results' : 'No Workout History',
+                            _query.isNotEmpty ? 'Sin resultados' : 'Sin historial de entrenamientos',
                             style: TextStyle(fontFamily: 'Geist', fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textMuted),
                           ),
                           const SizedBox(height: 4),
@@ -198,7 +198,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'LOG',
+                  'REGISTRO',
                   style: TextStyle(fontFamily: 'Geist', 
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -208,7 +208,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'History',
+                  'Historial',
                   style: TextStyle(fontFamily: 'Geist', 
                     fontSize: 28,
                     fontWeight: FontWeight.w700,
@@ -290,11 +290,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
         child: IntrinsicHeight(
           child: Row(
             children: [
-              _SummaryCell(label: 'WORKOUTS', value: '${all.length}', unit: 'total'),
+              _SummaryCell(label: 'ENTRENAMIENTOS', value: '${all.length}', unit: 'total'),
               const _VertDivider(),
-              _SummaryCell(label: 'VOLUME', value: volStr, unit: settings.unitLabel),
+              _SummaryCell(label: 'VOLUMEN', value: volStr, unit: settings.unitLabel),
               const _VertDivider(),
-              _SummaryCell(label: 'THIS MONTH', value: '${all.where((s) => s.date.month == DateTime.now().month && s.date.year == DateTime.now().year).length}', unit: 'sessions'),
+              _SummaryCell(label: 'ESTE MES', value: '${all.where((s) => s.date.month == DateTime.now().month && s.date.year == DateTime.now().year).length}', unit: 'sessions'),
             ],
           ),
         ),
@@ -456,7 +456,7 @@ class _SearchBar extends StatelessWidget {
         autofocus: true,
         style: TextStyle(fontFamily: 'Geist', color: AppColors.textPrimary, fontSize: 14),
         decoration: InputDecoration(
-          hintText: 'Search by date, title or exercise…',
+          hintText: 'Buscar por fecha, título o ejercicio…',
           hintStyle: TextStyle(fontFamily: 'Geist', color: AppColors.textMuted, fontSize: 14),
           prefixIcon: const Icon(Icons.search_rounded, color: AppColors.textMuted, size: 18),
           border: InputBorder.none,
@@ -576,7 +576,7 @@ class _HistoryCard extends StatelessWidget {
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.cardHigh,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
-        title: const Text('Delete Workout?', style: TextStyle(color: AppColors.textPrimary)),
+        title: const Text('¿Eliminar entrenamiento?', style: TextStyle(color: AppColors.textPrimary)),
         content: Text(
           'Delete workout from ${DateFormat('MMMM d, yyyy').format(session.date)}? This cannot be undone.',
           style: const TextStyle(color: AppColors.textSoft),
@@ -589,7 +589,7 @@ class _HistoryCard extends StatelessWidget {
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: const Text('Delete'),
+            child: const Text('Eliminar'),
           ),
         ],
       ),
@@ -600,12 +600,12 @@ class _HistoryCard extends StatelessWidget {
       try {
         await provider.deleteWorkoutSession(session.id);
         if (context.mounted) {
-          messenger.showSnackBar(_snackBar('Workout deleted'));
+          messenger.showSnackBar(_snackBar('Entrenamiento eliminado'));
         }
         return true;
       } catch (e) {
         if (context.mounted) {
-          messenger.showSnackBar(_snackBar('Failed to delete workout', isError: true));
+          messenger.showSnackBar(_snackBar('No se pudo eliminar el entrenamiento', isError: true));
         }
       }
     }
@@ -717,10 +717,10 @@ class _HistoryCard extends StatelessWidget {
                 icon: const Icon(Icons.more_vert_rounded, color: AppColors.textMuted, size: 18),
                 onSelected: (v) => _handleMenu(context, v),
                 itemBuilder: (_) => [
-                  _menuItem(value: 'edit', icon: Icons.edit_outlined, label: 'Edit', color: AppColors.primary),
+                  _menuItem(value: 'edit', icon: Icons.edit_outlined, label: 'Editar', color: AppColors.primary),
                   if (showSync)
                     _menuItem(value: 'sync', icon: Icons.favorite_outlined, label: 'Sync to Health Connect', color: _hcColor),
-                  _menuItem(value: 'delete', icon: Icons.delete_outline, label: 'Delete', color: AppColors.error),
+                  _menuItem(value: 'delete', icon: Icons.delete_outline, label: 'Eliminar', color: AppColors.error),
                 ],
               ),
             ],
