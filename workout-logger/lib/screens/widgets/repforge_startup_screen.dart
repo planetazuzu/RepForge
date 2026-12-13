@@ -89,7 +89,7 @@ class _StartupLoading extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       Text(
-        'Preparing your training',
+        'Preparando tu entrenamiento',
         textAlign: TextAlign.center,
         style: TextStyle(color: AppColors.textSoft, fontSize: 14),
       ),
@@ -100,7 +100,7 @@ class _StartupLoading extends StatelessWidget {
           minHeight: 3,
           color: AppColors.primary,
           backgroundColor: AppColors.glass3,
-          semanticsLabel: 'Loading RepForge',
+          semanticsLabel: 'Cargando RepForge',
         ),
       ),
     ],
@@ -117,7 +117,7 @@ class _StartupError extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       Text(
-        'Could not start RepForge',
+        'No se pudo iniciar RepForge',
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.titleMedium,
       ),
@@ -131,7 +131,7 @@ class _StartupError extends StatelessWidget {
       FilledButton.icon(
         onPressed: onRetry,
         icon: const Icon(Icons.refresh_rounded),
-        label: const Text('Retry'),
+        label: const Text('Reintentar'),
       ),
     ],
   );
