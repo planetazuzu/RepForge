@@ -58,7 +58,7 @@ class _ExerciseDemonstrationSectionState
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'Could not download the guide. Check your connection and try again.',
+              'No se pudo descargar la guía. Comprueba tu conexión e inténtalo de nuevo.',
             ),
           ),
         );
@@ -110,7 +110,7 @@ class _ExerciseDemonstrationSectionState
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
-                    'Reference variant: ${guide.title}',
+                    'Variante de referencia: ${guide.title}',
                     style: const TextStyle(color: AppColors.textSoft),
                   ),
                   const SizedBox(height: AppSpacing.md),
