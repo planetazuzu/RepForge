@@ -1037,7 +1037,7 @@ void main() {
       });
 
       test('returns fallback for unknown exercise id', () {
-        expect(provider.getExerciseName('no_such_exercise'), 'Unknown Exercise');
+        expect(provider.getExerciseName('no_such_exercise'), 'Ejercicio desconocido');
       });
     });
 
