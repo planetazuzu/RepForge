@@ -22,7 +22,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
-    expect(find.text('AI Program Generator'), findsOneWidget);
+    expect(find.text('Generador de programas con IA'), findsOneWidget);
 
     final suggestionChip = find.text('12-week hypertrophy, 4 days/week, push-pull-legs-upper');
     expect(suggestionChip, findsWidgets);
