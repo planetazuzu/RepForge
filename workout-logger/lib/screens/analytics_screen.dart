@@ -258,7 +258,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                 Row(
                   children: [
                     Text(
-                      '${allRecords.length} récords',
+                      allRecords.length == 1 ? '1 récord' : '${allRecords.length} récords',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textPrimary,
