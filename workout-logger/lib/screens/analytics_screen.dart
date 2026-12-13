@@ -281,7 +281,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                           ),
                         ),
                         child: Text(
-                          ' $thisMonthCount este mes',
+                          '$thisMonthCount este mes',
                           style: TextStyle(
                             fontFamily: 'GeistMono',
                             color: AppColors.warning,
