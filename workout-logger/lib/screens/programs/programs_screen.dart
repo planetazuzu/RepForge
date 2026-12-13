@@ -44,7 +44,7 @@ class ProgramsScreen extends StatelessWidget {
                   _FollowedProgramPanel(program: followed, provider: provider)
                 else if (programs.isNotEmpty) ...[
                   Text(
-                    'Choose a program to follow',
+                    'Elige un programa para seguir',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: AppSpacing.sm),
@@ -80,7 +80,7 @@ class ProgramsScreen extends StatelessWidget {
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     icon: const Icon(Icons.add_rounded),
-                    label: const Text('New program'),
+                    label: const Text('Nuevo programa'),
                   ),
                 ),
         );
@@ -91,17 +91,17 @@ class ProgramsScreen extends StatelessWidget {
   static Future<void> showCreationOptions(BuildContext context) async {
     final action = await showRFActionSheet<String>(
       context,
-      title: 'New program',
+      title: 'Nuevo programa',
       actions: const [
         RFAction(
-          label: 'Create from scratch',
+          label: 'Crear desde cero',
           description: 'Build your own plan offline.',
           value: 'create',
           icon: Icons.edit_rounded,
         ),
         RFAction(
-          label: 'Import JSON',
-          description: 'Use a program you already have.',
+          label: 'Importar JSON',
+          description: 'Usa un programa que ya tengas.',
           value: 'import',
           icon: Icons.download_rounded,
         ),
@@ -153,7 +153,7 @@ class ProgramsScreen extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text(
-            'AI program added!',
+            '¡Programa de IA añadido!',
             style: TextStyle(color: AppColors.textPrimary),
           ),
           backgroundColor: AppColors.cardHigh,
@@ -175,7 +175,7 @@ class ProgramsScreen extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text(
-            'Program imported successfully!',
+            '¡Programa importado correctamente!',
             style: TextStyle(color: AppColors.textPrimary),
           ),
           backgroundColor: AppColors.cardHigh,
@@ -419,7 +419,7 @@ class _FollowedProgramPanel extends StatelessWidget {
                 builder: (_) => ProgramDetailScreen(program: program),
               ),
             ),
-            child: const Text('View program'),
+            child: const Text('Ver programa'),
           ),
         ],
       ),
@@ -476,7 +476,7 @@ class _NextWorkout extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.md),
           ),
           label: Text(
-            resume ? 'Resume workout' : 'Start next workout',
+            resume ? 'Reanudar entrenamiento' : 'Start next workout',
             textAlign: TextAlign.center,
           ),
           icon: const Icon(Icons.play_arrow_rounded),
@@ -504,7 +504,7 @@ class _ProgramsHeading extends StatelessWidget {
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       const Text(
-        'Your programs',
+        'Tus programas',
         style: TextStyle(
           color: AppColors.textPrimary,
           fontSize: 18,
@@ -515,7 +515,7 @@ class _ProgramsHeading extends StatelessWidget {
         TextButton.icon(
           onPressed: onNew,
           icon: const Icon(Icons.add_rounded),
-          label: const Text('New program'),
+          label: const Text('Nuevo programa'),
         ),
     ],
   );
