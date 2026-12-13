@@ -249,9 +249,9 @@ class _ReadinessDetailsSheet extends StatelessWidget {
               ),
             const SizedBox(height: 14),
             Text(
-              'Each factor compares last night and this morning to your own '
-              '14-day average — only dips below your normal lower the score. '
-              'Accuracy improves after about 5 nights of watch data.',
+              'Cada factor compara los datos de anoche y de esta mañana con tu propia '
+              'media de 14 días: solo las bajadas respecto a tus valores habituales reducen la puntuación. '
+              'La precisión mejora tras unas 5 noches de datos del reloj.',
               style: TextStyle(fontFamily: 'Geist', 
                 color: AppColors.textFaint,
                 fontSize: 11,
