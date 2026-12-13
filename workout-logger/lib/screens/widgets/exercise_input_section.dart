@@ -130,11 +130,11 @@ class ExerciseInputSection extends StatelessWidget {
               segments: const [
                 ButtonSegment(
                   value: WorkoutLoadMode.assisted,
-                  label: Text('Assisted'),
+                  label: Text('Asistido'),
                 ),
                 ButtonSegment(
                   value: WorkoutLoadMode.weighted,
-                  label: Text('Weighted'),
+                  label: Text('Con peso'),
                 ),
               ],
               selected: {mode},
@@ -284,7 +284,7 @@ class _HandleSelector extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const RFLabel('Attachment'),
+        const RFLabel('Accesorio'),
         const SizedBox(height: AppSpacing.sm),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -383,7 +383,7 @@ class _RecommendationCard extends StatelessWidget {
                   children: [
                     const Flexible(
                       child: Text(
-                        'AI Suggestion',
+                        'Sugerencia de IA',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -440,7 +440,7 @@ class _RecommendationCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             ),
             child: const Text(
-              'Apply',
+              'Aplicar',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
@@ -496,7 +496,7 @@ class _InputRow extends StatelessWidget {
     );
     final repsCard = _NumberInputCard(
       cardWidth: cardWidth,
-      label: 'Reps',
+      label: 'Repeticiones',
       value: currentReps.toDouble(),
       step: 1,
       decimals: 0,
@@ -803,7 +803,7 @@ class _DropsetSection extends StatelessWidget {
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
-                  'Dropset',
+                  'Serie descendente',
                   style: TextStyle(
                     color: AppColors.textPrimary,
                     fontSize: 14,
@@ -822,7 +822,7 @@ class _DropsetSection extends StatelessWidget {
           if (isDropset) ...[
             const SizedBox(height: AppSpacing.md),
             _DropRow(
-              label: 'Start',
+              label: 'Iniciar',
               weightController: mainWeightController,
               repsController: mainRepsController,
               unitLabel: settings.unitLabel,
@@ -859,7 +859,7 @@ class _DropsetSection extends StatelessWidget {
             TextButton.icon(
               onPressed: onDropAdded,
               icon: const Icon(Icons.add_rounded, size: 16),
-              label: const Text('Add Drop'),
+              label: const Text('Añadir serie descendente'),
               style: TextButton.styleFrom(foregroundColor: AppColors.warning),
             ),
           ],
@@ -979,7 +979,7 @@ class _PreviousSetsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const RFLabel('This session', dim: true),
+        const RFLabel('Esta sesión', dim: true),
         const SizedBox(height: AppSpacing.sm),
         Wrap(
           spacing: 6,
@@ -1106,7 +1106,7 @@ class _LastSessionSection extends StatelessWidget {
             SizedBox(width: 8),
             Expanded(
               child: Text(
-                'First time doing this exercise!',
+                '¡Primera vez que haces este ejercicio!',
                 style: TextStyle(color: AppColors.textMuted, fontSize: 13),
               ),
             ),
@@ -1118,7 +1118,7 @@ class _LastSessionSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const RFLabel('Last session', dim: true),
+        const RFLabel('Última sesión', dim: true),
         const SizedBox(height: AppSpacing.sm),
         Wrap(
           spacing: 6,
@@ -1221,7 +1221,7 @@ class _ProgramMetaBanner extends StatelessWidget {
               if (slot.supersetGroupId != null)
                 _metaChip(
                   icon: Icons.link_rounded,
-                  label: 'Superset',
+                  label: 'Superserie',
                   color: AppColors.secondary,
                 ),
             ],
