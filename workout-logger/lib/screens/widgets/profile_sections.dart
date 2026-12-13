@@ -467,7 +467,7 @@ class HealthConnectSection extends StatelessWidget {
               iconColor: _hcColor,
               title: 'Sincronizar datos del entrenador',
               subtitle:
-                  "Pull recent sleep & heart data into the coach's database",
+                  "Importa los datos recientes de sueño y frecuencia cardíaca en la base de datos del entrenador.",
               loading: isHealthSyncLoading,
               onTap: isHealthSyncLoading ? null : onHealthSyncNow,
             ),
@@ -909,7 +909,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
   void _reportSaveFailed(String what) {
     if (!mounted) return;
     context.showRFSnackBar(
-      "Couldn't save $what — the change wasn't applied.",
+      "No se pudo guardar $what; no se aplicaron los cambios.",
       type: RFSnackBarType.error,
     );
   }
