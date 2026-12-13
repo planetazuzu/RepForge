@@ -122,12 +122,12 @@ class _IntensitySelector extends StatelessWidget {
     segments: [
       ButtonSegment(
         value: _IntensityKind.resistance,
-        label: const Text('Resistance'),
+        label: const Text('Resistencia'),
         enabled: profile.resistance.isNotEmpty,
       ),
       ButtonSegment(
         value: _IntensityKind.stretch,
-        label: const Text('Stretch'),
+        label: const Text('Estiramiento'),
         enabled: profile.stretch.isNotEmpty,
       ),
     ],
