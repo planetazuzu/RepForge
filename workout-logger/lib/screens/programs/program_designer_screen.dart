@@ -109,7 +109,7 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
                 child: const Text('Atrás'),
               ),
             Text(
-              'Step ${_step + 1} of 3',
+              'Paso ${_step + 1} de 3',
               style: const TextStyle(color: AppTheme.textMuted, fontSize: 12),
             ),
             ElevatedButton(
@@ -129,11 +129,11 @@ class _ProgramDesignerScreenState extends State<ProgramDesignerScreen> {
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
         const _SectionHeader('Detalles del programa'),
-        _field(_nameCtrl, 'Nombre del programa *', hint: 'e.g. 12-Week Hypertrophy'),
+        _field(_nameCtrl, 'Nombre del programa *', hint: 'p. ej., hipertrofia de 12 semanas'),
         const SizedBox(height: AppSpacing.sm),
         _field(_descCtrl, 'Descripción', maxLines: 3),
         const SizedBox(height: AppSpacing.sm),
-        _field(_authorCtrl, 'Author / Coach', hint: 'Opcional'),
+        _field(_authorCtrl, 'Autor / entrenador', hint: 'Opcional'),
         const SizedBox(height: AppSpacing.lg),
         const _SectionHeader('Duración'),
         _NumberStepper(
