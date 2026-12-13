@@ -153,7 +153,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.md),
         Text(
-          'Workout Complete!',
+          '¡Entrenamiento completado!',
           style: Theme.of(context).textTheme.headlineMedium,
           textAlign: TextAlign.center,
         ),
@@ -203,7 +203,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
               child: StatGridCard(
                 icon: Icons.repeat_rounded,
                 value: '$sets',
-                label: 'Sets Logged',
+                label: 'Series registradas',
                 color: AppColors.primary,
               ),
             ),
@@ -212,7 +212,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
               child: StatGridCard(
                 icon: Icons.fitness_center_rounded,
                 value: '$exercises',
-                label: 'Exercises',
+                label: 'Ejercicios',
                 color: AppColors.warning,
               ),
             ),
@@ -232,10 +232,10 @@ class WorkoutSummaryScreen extends StatelessWidget {
           final name = provider.getExerciseName(pr.exerciseId);
           final badges = pr.types.map((t) {
             final (label, color) = switch (t) {
-              'weight' => ('Best Weight', AppColors.warning),
-              'reps' => ('Best Reps', AppColors.secondary),
+              'weight' => ('Mejor peso', AppColors.warning),
+              'reps' => ('Mejores repeticiones', AppColors.secondary),
               'duration' => ('Best Hold', AppColors.cyan),
-              _ => ('Best Volume', AppColors.success),
+              _ => ('Mejor volumen', AppColors.success),
             };
             return RFChip(label: label, color: color);
           }).toList();
@@ -415,9 +415,9 @@ class _EffortChipRow extends StatefulWidget {
 
 class _EffortChipRowState extends State<_EffortChipRow> {
   static const _options = [
-    (value: 1, label: 'Easy', color: AppColors.success),
-    (value: 2, label: 'Solid', color: AppColors.secondary),
-    (value: 3, label: 'Brutal', color: AppColors.accent),
+    (value: 1, label: 'Fácil', color: AppColors.success),
+    (value: 2, label: 'Bien', color: AppColors.secondary),
+    (value: 3, label: 'Durísimo', color: AppColors.accent),
   ];
 
   late int? _selected = widget.session.sessionEffort;
@@ -442,7 +442,7 @@ class _EffortChipRowState extends State<_EffortChipRow> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const RFSectionHeader('How did that feel?'),
+        const RFSectionHeader('¿Cómo te has sentido?'),
         const SizedBox(height: AppSpacing.sm),
         Row(
           children: [
