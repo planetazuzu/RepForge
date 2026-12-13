@@ -30,7 +30,7 @@ class ExerciseGuideCache {
   Future<File> fileFor(String exerciseId, int index) async {
     final guide = exerciseDemonstrations[exerciseId];
     if (guide == null || index < 0 || index >= guide.images.length) {
-      throw ArgumentError('Unknown guide image');
+      throw ArgumentError('Imagen de guía desconocida');
     }
     final root = await _directory();
     return File('${root.path}/exercise_guides/${exerciseId}_$index.jpg');
@@ -47,7 +47,7 @@ class ExerciseGuideCache {
 
   Future<void> download(String exerciseId) async {
     final guide = exerciseDemonstrations[exerciseId];
-    if (guide == null) throw ArgumentError('Unknown guide');
+    if (guide == null) throw ArgumentError('Guía desconocida');
     for (var i = 0; i < guide.images.length; i++) {
       final file = await fileFor(exerciseId, i);
       if (await file.exists()) continue;
@@ -65,7 +65,7 @@ class ExerciseGuideCache {
       await for (final chunk in response.stream.timeout(timeout)) {
         bytes.addAll(chunk);
         if (bytes.length > maxImageBytes) {
-          throw const FormatException('Guide image is too large');
+          throw const FormatException('La imagen de la guía es demasiado grande');
         }
       }
       if (bytes.length < 4 ||
@@ -73,7 +73,7 @@ class ExerciseGuideCache {
           bytes[1] != 0xd8 ||
           bytes[bytes.length - 2] != 0xff ||
           bytes.last != 0xd9) {
-        throw const FormatException('Guide image is not a JPEG');
+        throw const FormatException('La imagen de la guía no está en formato JPEG');
       }
       await file.parent.create(recursive: true);
       final temporary = File('${file.path}.part');
