@@ -112,8 +112,8 @@ class PreferencesSection extends StatelessWidget {
     return _ProfileSection(
       icon: Icons.tune_rounded,
       iconColor: AppColors.primary,
-      title: 'Preferences',
-      subtitle: 'Customize weight display and input steps',
+      title: 'Preferencias',
+      subtitle: 'Personaliza las unidades de peso y los incrementos',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -126,7 +126,7 @@ class PreferencesSection extends StatelessWidget {
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Could not save gender. Try again.'),
+                      content: Text('No se ha podido guardar el género. Inténtalo de nuevo.'),
                     ),
                   );
                 }
@@ -135,16 +135,16 @@ class PreferencesSection extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           const Text(
-            'Your gender selects muscle diagrams throughout the app.',
+            'Tu género determina los diagramas musculares de la aplicación.',
             style: TextStyle(color: AppColors.textMuted, fontSize: 12),
           ),
           const SizedBox(height: AppSpacing.md),
-          const _SectionLabel('REST ALERT'),
+          const _SectionLabel('AVISO DE DESCANSO'),
           SwitchListTile.adaptive(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Alert when rest ends'),
+            title: const Text('Avisar al terminar el descanso'),
             subtitle: const Text(
-              'Show a notification when your next set is due',
+              'Mostrar una notificación cuando toque la siguiente serie',
             ),
             value: settings.restAlertEnabled,
             onChanged: (enabled) async {
@@ -154,7 +154,7 @@ class PreferencesSection extends StatelessWidget {
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
-                      content: Text('Could not save rest alert setting.'),
+                      content: Text('No se ha podido guardar el ajuste del aviso de descanso.'),
                     ),
                   );
                 }
@@ -164,7 +164,7 @@ class PreferencesSection extends StatelessWidget {
           if (settings.restAlertEnabled) ...[
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Sound'),
+              title: const Text('Sonido'),
               value: settings.restAlertSound,
               onChanged: (enabled) async {
                 try {
@@ -173,7 +173,7 @@ class PreferencesSection extends StatelessWidget {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Could not save rest alert setting.'),
+                        content: Text('No se ha podido guardar el ajuste del aviso de descanso.'),
                       ),
                     );
                   }
@@ -182,7 +182,7 @@ class PreferencesSection extends StatelessWidget {
             ),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Vibration'),
+              title: const Text('Vibración'),
               value: settings.restAlertVibration,
               onChanged: (enabled) async {
                 try {
@@ -191,7 +191,7 @@ class PreferencesSection extends StatelessWidget {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Could not save rest alert setting.'),
+                        content: Text('No se ha podido guardar el ajuste del aviso de descanso.'),
                       ),
                     );
                   }
@@ -200,11 +200,11 @@ class PreferencesSection extends StatelessWidget {
             ),
           ],
           const Text(
-            'Android may ask for notification permission when rest starts.',
+            'Android puede solicitar permiso para las notificaciones al iniciar un descanso.',
             style: TextStyle(color: AppColors.textMuted, fontSize: 12),
           ),
           const SizedBox(height: AppSpacing.md),
-          const _SectionLabel('WEIGHT UNIT'),
+          const _SectionLabel('UNIDAD DE PESO'),
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
@@ -232,7 +232,7 @@ class PreferencesSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.md),
-          const _SectionLabel('WEIGHT INCREMENT'),
+          const _SectionLabel('INCREMENTO DE PESO'),
           const SizedBox(height: AppSpacing.sm),
           Wrap(
             spacing: 8,
@@ -281,7 +281,7 @@ class PreferencesSection extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           const Divider(color: AppColors.glassBorder, height: 1),
           const SizedBox(height: AppSpacing.md),
-          const _SectionLabel('ADVANCED METRICS'),
+          const _SectionLabel('MÉTRICAS AVANZADAS'),
           const SizedBox(height: AppSpacing.sm),
           Row(
             children: [
@@ -290,7 +290,7 @@ class PreferencesSection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Show estimated 1RM',
+                      'Mostrar 1RM estimado',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textPrimary,
@@ -300,7 +300,7 @@ class PreferencesSection extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Display 1-rep max badge on completed sets',
+                      'Mostrar la marca de máximo de una repetición en las series completadas',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textMuted,
@@ -357,7 +357,7 @@ class HealthConnectSection extends StatelessWidget {
       icon: Icons.monitor_heart_outlined,
       iconColor: _hcColor,
       title: 'Health Connect',
-      subtitle: 'Sync workouts to Android Health Connect',
+      subtitle: 'Sincronizar entrenamientos con Android Health Connect',
       child: Column(
         children: [
           Row(
@@ -367,7 +367,7 @@ class HealthConnectSection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sync workouts after finishing',
+                      'Sincronizar entrenamientos al terminarlos',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textPrimary,
@@ -377,7 +377,7 @@ class HealthConnectSection extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Writes session + per-set reps to Health Connect',
+                      'Envía la sesión y las repeticiones de cada serie a Health Connect',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textMuted,
@@ -408,7 +408,7 @@ class HealthConnectSection extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Connected — syncing after each workout',
+                  'Conectado: sincronización tras cada entrenamiento',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: _hcColor,
@@ -428,7 +428,7 @@ class HealthConnectSection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Readiness insights',
+                      'Información sobre recuperación',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textPrimary,
@@ -438,7 +438,7 @@ class HealthConnectSection extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Reads sleep & heart data for recovery',
+                      'Lee datos de sueño y frecuencia cardíaca para estimar la recuperación',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textMuted,
@@ -465,7 +465,7 @@ class HealthConnectSection extends StatelessWidget {
             _ActionTile(
               icon: Icons.sync_rounded,
               iconColor: _hcColor,
-              title: 'Sync coach data now',
+              title: 'Sincronizar datos del entrenador',
               subtitle:
                   "Pull recent sleep & heart data into the coach's database",
               loading: isHealthSyncLoading,
@@ -498,15 +498,15 @@ class DataManagementSection extends StatelessWidget {
     return _ProfileSection(
       icon: Icons.storage_rounded,
       iconColor: AppColors.secondary,
-      title: 'Data Management',
-      subtitle: 'Export or import your workout data',
+      title: 'Gestión de datos',
+      subtitle: 'Exporta o importa tus datos de entrenamiento',
       child: Column(
         children: [
           _ActionTile(
             icon: Icons.upload_file_rounded,
             iconColor: AppColors.secondary,
-            title: 'Export Backup',
-            subtitle: 'Save a local .json backup file',
+            title: 'Exportar copia de seguridad',
+            subtitle: 'Guardar una copia de seguridad local en formato .json',
             loading: isExporting,
             onTap: onExport,
           ),
@@ -514,8 +514,8 @@ class DataManagementSection extends StatelessWidget {
           _ActionTile(
             icon: Icons.download_rounded,
             iconColor: AppColors.secondary,
-            title: 'Import Backup',
-            subtitle: 'Merge data from a .json backup',
+            title: 'Importar copia de seguridad',
+            subtitle: 'Combinar datos desde una copia .json',
             loading: isImporting,
             onTap: onImport,
           ),
@@ -562,14 +562,14 @@ class _AboutSectionState extends State<AboutSection> {
     return _ProfileSection(
       icon: Icons.info_outline_rounded,
       iconColor: AppColors.textSoft,
-      title: 'About',
-      subtitle: 'RepForge Workout Logger',
+      title: 'Acerca de',
+      subtitle: 'Registro de entrenamientos RepForge',
       child: Column(
         children: [
           GestureDetector(
             onTap: _onVersionTap,
             child: _InfoTile(
-              label: 'Version',
+              label: 'Versión',
               value: widget.appVersion,
               icon: Icons.tag_rounded,
             ),
@@ -579,17 +579,17 @@ class _AboutSectionState extends State<AboutSection> {
             TextButton(
               onPressed: () =>
                   showVersionUpdateSheet(context, widget.appVersion),
-              child: const Text('Release history'),
+              child: const Text('Historial de versiones'),
             ),
           ],
           TextButton.icon(
             onPressed: () => _showDebugLogs(context),
             icon: const Icon(Icons.bug_report_outlined),
-            label: const Text('Debug logs'),
+            label: const Text('Registros de depuración'),
           ),
           const _SectionDivider(),
           _InfoTile(
-            label: 'Created by',
+            label: 'Creado por',
             value: _createdBy,
             icon: Icons.person_rounded,
           ),
@@ -1035,8 +1035,8 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
     return _ProfileSection(
       icon: Icons.auto_awesome_rounded,
       iconColor: AppColors.primary,
-      title: 'AI Features',
-      subtitle: 'Gemini-powered coach, program builder & insights',
+      title: 'Funciones de IA',
+      subtitle: 'Entrenador, creador de programas e información con Gemini',
       trailing: gemini.isConfigured
           ? Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -1048,7 +1048,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
                 ),
               ),
               child: Text(
-                'Active',
+                'Activo',
                 style: TextStyle(
                   fontFamily: 'Geist',
                   color: AppColors.success,
@@ -1071,8 +1071,8 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
           const SizedBox(height: AppSpacing.sm),
           _SectionLabel(
             settings.geminiBackend == GeminiBackend.vertexExpress
-                ? 'VERTEX API KEY'
-                : 'GEMINI API KEY',
+                ? 'CLAVE DE API DE VERTEX'
+                : 'CLAVE DE API DE GEMINI',
           ),
           const SizedBox(height: AppSpacing.sm),
           Container(
@@ -1131,8 +1131,8 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
           const SizedBox(height: AppSpacing.sm),
           Text(
             settings.geminiBackend == GeminiBackend.vertexExpress
-                ? 'Use a Vertex AI Express API key. Models listed are presets; availability depends on your account.'
-                : 'Get a free key at aistudio.google.com. Stored locally on-device.',
+                ? 'Usa una clave de API de Vertex AI Express. Los modelos son opciones predefinidas; su disponibilidad depende de tu cuenta.'
+                : 'Consigue una clave gratuita en aistudio.google.com. Se guarda localmente en el dispositivo.',
             style: TextStyle(
               fontFamily: 'Geist',
               color: AppColors.textFaint,
@@ -1143,7 +1143,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
           const SizedBox(height: AppSpacing.md),
           Row(
             children: [
-              const Expanded(child: _SectionLabel('GEMINI MODEL')),
+              const Expanded(child: _SectionLabel('MODELO DE GEMINI')),
               TextButton(
                 onPressed:
                     _discoveringModels ||
@@ -1151,7 +1151,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
                     ? null
                     : _refreshModels,
                 child: Text(
-                  _discoveringModels ? 'Refreshing…' : 'Refresh models',
+                  _discoveringModels ? 'Actualizando…' : 'Actualizar modelos',
                 ),
               ),
             ],
@@ -1210,7 +1210,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
           ),
           if (supportedThinkingLevels(settings.geminiModel).isNotEmpty) ...[
             const SizedBox(height: AppSpacing.md),
-            const _SectionLabel('THINKING LEVEL'),
+            const _SectionLabel('NIVEL DE RAZONAMIENTO'),
             const SizedBox(height: AppSpacing.sm),
             Text(
               'How much the model reasons before replying. Lower is faster and cheaper; higher is more capable on hard problems.',
@@ -1302,7 +1302,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
             ),
           ],
           const SizedBox(height: AppSpacing.md),
-          const _SectionLabel('MAX TOOL-CALL STEPS'),
+          const _SectionLabel('MÁXIMO DE PASOS DE HERRAMIENTAS'),
           const SizedBox(height: AppSpacing.sm),
           Text(
             'How many tool rounds the coach can take per message before it must reply. Raise this if it stops mid-task; lower it to limit token usage.',
@@ -1403,7 +1403,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
                         ),
                       )
                     : Text(
-                        'Save API Key',
+                        'Guardar clave de API',
                         style: TextStyle(
                           fontFamily: 'Geist',
                           color: AppColors.primary,
@@ -1417,13 +1417,13 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
           const SizedBox(height: AppSpacing.md),
           Row(
             children: [
-              const _SectionLabel('TOKEN USAGE'),
+              const _SectionLabel('USO DE TOKENS'),
               const Spacer(),
               if (gemini.aiRequestCount > 0)
                 GestureDetector(
                   onTap: () => context.read<GeminiAiService>().resetUsage(),
                   child: Text(
-                    'Reset',
+                    'Restablecer',
                     style: TextStyle(
                       fontFamily: 'Geist',
                       color: AppColors.accent,
@@ -1445,22 +1445,22 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
             child: Column(
               children: [
                 _UsageRow(
-                  label: 'Total tokens',
+                  label: 'Tokens totales',
                   value: _formatInt(gemini.totalTokensUsed),
                 ),
                 const SizedBox(height: 6),
                 _UsageRow(
-                  label: 'Input (prompt)',
+                  label: 'Entrada (prompt)',
                   value: _formatInt(gemini.promptTokensUsed),
                 ),
                 const SizedBox(height: 6),
                 _UsageRow(
-                  label: 'Output (response)',
+                  label: 'Salida (respuesta)',
                   value: _formatInt(gemini.responseTokensUsed),
                 ),
                 const SizedBox(height: 6),
                 _UsageRow(
-                  label: 'Requests',
+                  label: 'Solicitudes',
                   value: _formatInt(gemini.aiRequestCount),
                 ),
               ],
@@ -1468,7 +1468,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Cumulative billable tokens across coach, program builder & insights.',
+            'Tokens facturables acumulados del entrenador, el creador de programas y las recomendaciones.',
             style: TextStyle(
               fontFamily: 'Geist',
               color: AppColors.textFaint,
@@ -1540,7 +1540,7 @@ class _BackendPicker extends StatelessWidget {
   Widget build(BuildContext context) => DropdownButtonFormField<GeminiBackend>(
     key: ValueKey('${backend.name}-$saving'),
     initialValue: backend,
-    decoration: const InputDecoration(labelText: 'Model provider'),
+    decoration: const InputDecoration(labelText: 'Proveedor del modelo'),
     items: const [
       DropdownMenuItem(
         value: GeminiBackend.aiStudio,
@@ -1568,9 +1568,9 @@ class _FallbackSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SwitchListTile.adaptive(
     contentPadding: EdgeInsets.zero,
-    title: const Text('Allow automatic model fallback'),
+    title: const Text('Permitir el cambio automático de modelo'),
     subtitle: const Text(
-      'If off, retries use the same model and failures are reported instead of switching models.',
+      'Si está desactivado, los reintentos usarán el mismo modelo y se mostrarán los errores en lugar de cambiar de modelo.',
     ),
     value: enabled,
     onChanged: saving ? null : onChanged,
