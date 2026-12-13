@@ -922,11 +922,11 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
     try {
       await settings.setActiveAiApiKey(key);
       gemini.updateApiKey(key);
-      _reportSaved(key.isEmpty ? 'API key cleared' : 'API key saved');
+      _reportSaved(key.isEmpty ? 'Clave de API eliminada' : 'Clave de API guardada');
       if (mounted && key.isNotEmpty) await _refreshModels();
     } catch (e, st) {
       debugPrint('Failed to save Gemini API key: $e\n$st');
-      _reportSaveFailed('your API key');
+      _reportSaveFailed('tu clave de API');
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -946,7 +946,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
       _ctrl.text = settings.activeAiApiKey;
       setState(() => _models = kGeminiModels);
     } catch (_) {
-      _reportSaveFailed('the provider');
+      _reportSaveFailed('el proveedor');
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -961,7 +961,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
       gemini.updateAllowModelFallbacks(enabled);
       if (!enabled) gemini.updateModel(settings.geminiModel);
     } catch (_) {
-      _reportSaveFailed('the fallback preference');
+      _reportSaveFailed('la preferencia de respaldo');
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -977,10 +977,10 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
     try {
       await settings.setGeminiModel(modelId);
       gemini.updateModel(modelId);
-      _reportSaved('Model saved');
+      _reportSaved('Modelo guardado');
     } catch (e, st) {
       debugPrint('Failed to save Gemini model: $e\n$st');
-      _reportSaveFailed('the model');
+      _reportSaveFailed('el modelo');
     }
   }
 
@@ -998,7 +998,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
       // service, so put it back to what was actually stored — otherwise
       // requests keep using a limit the user was just told wasn't saved.
       gemini.updateMaxToolRounds(settings.geminiMaxToolRounds);
-      _reportSaveFailed('the tool-round limit');
+      _reportSaveFailed('el límite de rondas de herramientas');
     } finally {
       if (mounted) {
         setState(() => _draggingMaxToolRounds = null);
@@ -1020,7 +1020,7 @@ class _AiSettingsSectionState extends State<AiSettingsSection> {
       // service on every tick, so restore the stored level rather than
       // leaving the service on one that was never written.
       gemini.updateThinkingLevel(settings.geminiThinkingLevel);
-      _reportSaveFailed('the thinking level');
+      _reportSaveFailed('el nivel de razonamiento');
     } finally {
       if (mounted) {
         setState(() => _draggingThinkingLevelIndex = null);
