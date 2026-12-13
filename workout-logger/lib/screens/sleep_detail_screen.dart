@@ -77,10 +77,10 @@ class _SleepDetailScreenState extends State<SleepDetailScreen> {
     switch (_g) {
       case HealthGranularity.day:
         final prev = _anchor.subtract(const Duration(days: 1));
-        return '${DateFormat('MMM d').format(prev)} → ${DateFormat('d').format(_anchor)}';
+        return '${DateFormat('d MMM').format(prev)} → ${DateFormat('d').format(_anchor)}';
       case HealthGranularity.week:
         final start = _anchor.subtract(const Duration(days: 6));
-        return '${DateFormat('MMM d').format(start)} – ${DateFormat('MMM d').format(_anchor)}';
+        return '${DateFormat('d MMM').format(start)} – ${DateFormat('d MMM').format(_anchor)}';
       case HealthGranularity.month:
         return DateFormat('MMMM yyyy').format(_anchor);
       case HealthGranularity.year:
