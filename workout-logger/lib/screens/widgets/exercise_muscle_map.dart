@@ -62,11 +62,11 @@ class _ExerciseMuscleMapState extends State<ExerciseMuscleMap> {
                 segments: const [
                   ButtonSegment(
                     value: MusclePhase.stretched,
-                    label: Text('Stretched'),
+                    label: Text('Estirado'),
                   ),
                   ButtonSegment(
                     value: MusclePhase.contracted,
-                    label: Text('Contracted'),
+                    label: Text('Contraído'),
                   ),
                 ],
                 selected: {_phase},
@@ -79,8 +79,8 @@ class _ExerciseMuscleMapState extends State<ExerciseMuscleMap> {
               liveRegion: true,
               child: Text(
                 stretched
-                    ? 'Stretched · lengthening under load'
-                    : 'Contracted · shortening under load',
+                    ? 'Estirado · alargándose bajo carga'
+                    : 'Contraído · acortándose bajo carga',
                 style: TextStyle(color: color, fontWeight: FontWeight.w700),
               ),
             ),
@@ -91,7 +91,7 @@ class _ExerciseMuscleMapState extends State<ExerciseMuscleMap> {
             ),
           ] else
             const Text(
-              'Target muscle involvement',
+              'Participación del músculo objetivo',
               style: TextStyle(
                 color: AppColors.textSoft,
                 fontWeight: FontWeight.w700,
@@ -124,7 +124,7 @@ class _ExerciseMuscleMapState extends State<ExerciseMuscleMap> {
           Row(
             children: [
               const Text(
-                'Less',
+                'Menos',
                 style: TextStyle(color: AppColors.textMuted, fontSize: 11),
               ),
               for (final intensity in [.25, .5, .75, 1.0])
@@ -135,7 +135,7 @@ class _ExerciseMuscleMapState extends State<ExerciseMuscleMap> {
                   color: color.withValues(alpha: .25 + .75 * intensity),
                 ),
               const Text(
-                'More involvement',
+                'Mayor participación',
                 style: TextStyle(color: AppColors.textMuted, fontSize: 11),
               ),
             ],
