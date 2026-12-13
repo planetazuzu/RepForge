@@ -54,7 +54,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (_query.isEmpty) return sessions;
     final q = _query.toLowerCase();
     return sessions.where((s) {
-      final dateStr = DateFormat('EEEE MMM d yyyy').format(s.date).toLowerCase();
+      final dateStr = DateFormat('EEEE d MMM yyyy').format(s.date).toLowerCase();
       if (dateStr.contains(q)) return true;
       if (_sessionTitle(s, provider).toLowerCase().contains(q)) return true;
       return s.exercises.any((e) {
