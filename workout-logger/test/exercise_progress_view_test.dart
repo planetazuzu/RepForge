@@ -99,8 +99,8 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.text('No Exercise Data'), findsOneWidget);
-      expect(find.text('Complete workouts to track exercises'), findsOneWidget);
+      expect(find.text('No hay datos de ejercicios'), findsOneWidget);
+      expect(find.text('Completa entrenamientos para seguir tus ejercicios'), findsOneWidget);
     });
   });
 
@@ -122,7 +122,7 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.text('Pick an exercise…'), findsOneWidget);
+      expect(find.text('Elige un ejercicio…'), findsOneWidget);
       // Chevron icon for the trigger
       expect(find.byIcon(Icons.keyboard_arrow_down_rounded), findsOneWidget);
     });
@@ -141,11 +141,11 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
 
       // Sheet title and search field
-      expect(find.text('Select Exercise'), findsOneWidget);
+      expect(find.text('Seleccionar ejercicio'), findsOneWidget);
       expect(find.byType(TextField), findsOneWidget);
     });
 
@@ -163,7 +163,7 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
 
       expect(find.text('1 logged'), findsOneWidget);
@@ -203,14 +203,14 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
 
       // Both exercises visible before filtering.
       expect(find.text('Leg Press Custom'), findsOneWidget);
 
       // Type to filter — only the custom exercise should remain.
-      await tester.enterText(find.byType(TextField), 'Leg Press');
+      await tester.enterText(find.byType(TextField), 'Prensa de piernas');
       await tester.pumpAndSettle();
 
       expect(find.text('Leg Press Custom'), findsOneWidget);
@@ -231,13 +231,13 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
 
       await tester.enterText(find.byType(TextField), 'xyznonexistent');
       await tester.pumpAndSettle();
 
-      expect(find.text('No exercises match'), findsOneWidget);
+      expect(find.text('Ningún ejercicio coincide'), findsOneWidget);
     });
   });
 
@@ -260,15 +260,15 @@ void main() {
       await tester.pumpAndSettle();
 
       // Open picker and select the exercise.
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
       // The built-in Bench Press appears somewhere in the list; tap it.
-      await tester.tap(find.text('Bench Press').first);
+      await tester.tap(find.text('Press de banca').first);
       await tester.pumpAndSettle();
 
       // Chart mode toggle should now be visible.
       expect(find.text('Volume'), findsOneWidget);
-      expect(find.text('Sets'), findsOneWidget);
+      expect(find.text('Series'), findsOneWidget);
     });
 
     testWidgets('tapping Sets shows Weight and Reps legend', (tester) async {
@@ -285,17 +285,17 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Bench Press').first);
+      await tester.tap(find.text('Press de banca').first);
       await tester.pumpAndSettle();
 
       // Switch to Sets mode.
-      await tester.tap(find.text('Sets'));
+      await tester.tap(find.text('Series'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Weight'), findsOneWidget);
-      expect(find.text('Reps'), findsOneWidget);
+      expect(find.text('Peso'), findsOneWidget);
+      expect(find.text('Repeticiones'), findsOneWidget);
     });
 
     testWidgets('tapping Volume restores volume chart header', (tester) async {
@@ -312,20 +312,20 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Bench Press').first);
+      await tester.tap(find.text('Press de banca').first);
       await tester.pumpAndSettle();
 
       // Go to Sets then back to Volume.
-      await tester.tap(find.text('Sets'));
+      await tester.tap(find.text('Series'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Volume'));
       await tester.pumpAndSettle();
 
       // Volume chart header visible, legend gone.
-      expect(find.text('Volume Progression'), findsOneWidget);
-      expect(find.text('Weight'), findsNothing);
+      expect(find.text('Progresión del volumen'), findsOneWidget);
+      expect(find.text('Peso'), findsNothing);
     });
   });
 
@@ -346,18 +346,18 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Bench Press').first);
+      await tester.tap(find.text('Press de banca').first);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Sets'));
+      await tester.tap(find.text('Series'));
       await tester.pumpAndSettle();
     }
 
     testWidgets('Weight and Reps legend items render', (tester) async {
       await openSetsChart(tester);
-      expect(find.text('Weight'), findsOneWidget);
-      expect(find.text('Reps'), findsOneWidget);
+      expect(find.text('Peso'), findsOneWidget);
+      expect(find.text('Repeticiones'), findsOneWidget);
     });
 
     testWidgets('tapping Weight legend does not throw and toggles opacity',
@@ -372,7 +372,7 @@ void main() {
       expect(weightOpacityBefore.every((o) => o == 1.0), isTrue);
 
       // Tap Weight to toggle it off.
-      await tester.tap(find.text('Weight'));
+      await tester.tap(find.text('Peso'));
       await tester.pumpAndSettle();
 
       // One AnimatedOpacity should now be at 0.32 (the dimmed state).
@@ -386,7 +386,7 @@ void main() {
     testWidgets('tapping Reps legend dims it', (tester) async {
       await openSetsChart(tester);
 
-      await tester.tap(find.text('Reps'));
+      await tester.tap(find.text('Repeticiones'));
       await tester.pumpAndSettle();
 
       final opacities = tester
@@ -399,9 +399,9 @@ void main() {
     testWidgets('tapping legend twice restores full opacity', (tester) async {
       await openSetsChart(tester);
 
-      await tester.tap(find.text('Weight'));
+      await tester.tap(find.text('Peso'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Weight'));
+      await tester.tap(find.text('Peso'));
       await tester.pumpAndSettle();
 
       final opacities = tester
@@ -428,18 +428,18 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Bench Press').first);
+      await tester.tap(find.text('Press de banca').first);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Sets'));
+      await tester.tap(find.text('Series'));
       await tester.pumpAndSettle();
 
       // Unit label appears as left axis name before toggle.
       expect(find.text(sp.unitLabel), findsWidgets);
 
       // Toggle Weight off — the axis name widget is hidden via showTitles:false.
-      await tester.tap(find.text('Weight'));
+      await tester.tap(find.text('Peso'));
       await tester.pumpAndSettle();
 
       // After toggle, the axis name widget for weight is suppressed.
@@ -447,7 +447,7 @@ void main() {
       // text "Weight" (now dimmed) remains — still findable by text.
       // What disappears is the fl_chart axis tick labels, verified indirectly
       // by checking that showTitles propagates without throwing.
-      expect(find.text('Weight'), findsOneWidget); // legend still visible
+      expect(find.text('Peso'), findsOneWidget); // legend still visible
     });
   });
 
@@ -474,38 +474,38 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Bench Press').first);
+      await tester.tap(find.text('Press de banca').first);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Sets'));
+      await tester.tap(find.text('Series'));
       await tester.pumpAndSettle();
     }
 
     testWidgets('Recent and Weekly mode buttons are visible', (tester) async {
       await openSetsMode(tester);
-      expect(find.text('Recent'), findsOneWidget);
-      expect(find.text('Weekly'), findsOneWidget);
+      expect(find.text('Reciente'), findsOneWidget);
+      expect(find.text('Semanal'), findsOneWidget);
     });
 
     testWidgets('tapping Weekly does not throw', (tester) async {
       await openSetsMode(tester);
-      await tester.tap(find.text('Weekly'));
+      await tester.tap(find.text('Semanal'));
       await tester.pumpAndSettle();
       // No exception → Weekly aggregation rendered without error.
-      expect(find.text('Weekly'), findsOneWidget);
+      expect(find.text('Semanal'), findsOneWidget);
     });
 
     testWidgets('tapping Weekly then Recent returns to recent view',
         (tester) async {
       await openSetsMode(tester);
 
-      await tester.tap(find.text('Weekly'));
+      await tester.tap(find.text('Semanal'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Recent'));
+      await tester.tap(find.text('Reciente'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Recent'), findsOneWidget);
+      expect(find.text('Reciente'), findsOneWidget);
     });
   });
 
@@ -543,27 +543,27 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Pick an exercise…'));
+      await tester.tap(find.text('Elige un ejercicio…'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Plank').first);
       await tester.pumpAndSettle();
 
-      expect(find.text('Best Hold'), findsOneWidget);
+      expect(find.text('Mejor aguante'), findsOneWidget);
       expect(find.text('1m'), findsWidgets);
-      expect(find.text('Hold Duration'), findsOneWidget);
-      expect(find.text('Longest timed set per session'), findsOneWidget);
+      expect(find.text('Duración del aguante'), findsOneWidget);
+      expect(find.text('Serie cronometrada más larga por sesión'), findsOneWidget);
       final holdChart = tester.widget<LineChart>(find.byType(LineChart).first);
       expect(holdChart.data.lineBarsData.first.spots.first.y, 60);
-      expect(find.text('Hold'), findsOneWidget);
-      expect(find.text('Sets'), findsOneWidget);
+      expect(find.text('Aguante'), findsOneWidget);
+      expect(find.text('Series'), findsOneWidget);
 
       // Switch to Sets mode
-      await tester.tap(find.text('Sets'));
+      await tester.tap(find.text('Series'));
       await tester.pumpAndSettle();
 
-      // Mode toggle still has 'Hold' and legend in Sets mode now shows 'Hold' instead of 'Reps'
-      expect(find.text('Hold'), findsNWidgets(2));
-      expect(find.text('Reps'), findsNothing);
+      // Mode toggle still has 'Aguante' and legend in Sets mode now shows 'Aguante' instead of 'Repeticiones'
+      expect(find.text('Aguante'), findsNWidgets(2));
+      expect(find.text('Repeticiones'), findsNothing);
     });
   });
 }
