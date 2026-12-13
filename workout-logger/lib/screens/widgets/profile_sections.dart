@@ -595,13 +595,13 @@ class _AboutSectionState extends State<AboutSection> {
           ),
           const _SectionDivider(),
           _InfoTile(
-            label: 'Platform',
+            label: 'Plataforma',
             value: 'Android',
             icon: Icons.phone_android_rounded,
           ),
           const _SectionDivider(),
           _InfoTile(
-            label: 'Package',
+            label: 'Paquete',
             value: 'com.devasy.repforge',
             icon: Icons.inventory_2_outlined,
           ),
