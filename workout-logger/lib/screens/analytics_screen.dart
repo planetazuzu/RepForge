@@ -430,7 +430,7 @@ class _NewestPRHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsProvider>();
-    final dateStr = DateFormat('MMM d, yyyy').format(record.achievedAt);
+    final dateStr = DateFormat('d MMM yyyy').format(record.achievedAt);
     final w = settings.toDisplay(record.bestWeight);
     final isTimeBased = record.bestDuration != null && record.bestDuration! > 0;
 
@@ -617,7 +617,7 @@ class _PRCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsProvider>();
-    final dateStr = DateFormat('MMM d, yyyy').format(record.achievedAt);
+    final dateStr = DateFormat('d MMM yyyy').format(record.achievedAt);
     final displayWeight = settings.toDisplay(record.bestWeight);
     final displayVol = settings.toDisplay(record.bestVolume);
     final unit = settings.unitLabel;
