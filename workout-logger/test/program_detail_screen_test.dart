@@ -104,9 +104,9 @@ void main() {
       await tester.tap(startButton);
       await tester.pumpAndSettle();
 
-      expect(find.text('Workout already in progress'), findsOneWidget);
+      expect(find.text('Ya hay un entrenamiento en curso'), findsOneWidget);
 
-      await tester.tap(find.text('Resume'));
+      await tester.tap(find.text('Reanudar'));
       await tester.pumpAndSettle();
 
       expect(find.byType(WorkoutFlowScreen), findsOneWidget);
