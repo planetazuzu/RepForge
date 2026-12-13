@@ -46,7 +46,7 @@ class SleepHrCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sleep heart rate',
+                      'Frecuencia cardíaca durante el sueño',
                       style: TextStyle(fontFamily: 'Geist', 
                         color: AppColors.textPrimary,
                         fontSize: 13,
@@ -89,14 +89,14 @@ class SleepHrCard extends StatelessWidget {
                 ),
                 if (deepAvg != null)
                   _MiniStat(
-                    label: 'Deep avg',
+                    label: 'Media en sueño profundo',
                     value: deepAvg.round().toString(),
                     unit: 'bpm',
                     color: kSleepStageColors['deep']!,
                   ),
                 if (remAvg != null)
                   _MiniStat(
-                    label: 'REM avg',
+                    label: 'Media en sueño REM',
                     value: remAvg.round().toString(),
                     unit: 'bpm',
                     color: kSleepStageColors['rem']!,
