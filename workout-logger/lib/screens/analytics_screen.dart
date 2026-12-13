@@ -24,7 +24,7 @@ class AnalyticsScreen extends StatefulWidget {
 class _AnalyticsScreenState extends State<AnalyticsScreen> {
   int _tab = 0;
 
-  static const _tabs = ['Overview', 'Exercises', 'Targets', 'Records'];
+  static const _tabs = ['Resumen', 'Ejercicios', 'Objetivos', 'Récords'];
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +56,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'INSIGHTS',
+                  'ESTADÍSTICAS',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     fontSize: 11,
@@ -67,7 +67,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Analytics',
+                  'Análisis',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     fontSize: 28,
@@ -186,7 +186,7 @@ class _RecordsTabState extends State<_RecordsTab> {
             ),
             const SizedBox(height: 12),
             Text(
-              'No records yet',
+              'Todavía no hay récords',
               style: TextStyle(
                 fontFamily: 'Geist',
                 color: AppColors.textMuted,
@@ -314,7 +314,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                         child: Row(
                           children: [
                             _FilterChip(
-                              label: 'All',
+                              label: 'Todos',
                               selected: _filter == _RecordsFilter.all,
                               onTap: () =>
                                   setState(() => _filter = _RecordsFilter.all),
@@ -329,7 +329,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                             ),
                             const SizedBox(width: 6),
                             _FilterChip(
-                              label: 'By exercise',
+                              label: 'Por ejercicio',
                               selected: _filter == _RecordsFilter.byExercise,
                               onTap: () => setState(
                                 () => _filter = _RecordsFilter.byExercise,
@@ -464,7 +464,7 @@ class _NewestPRHero extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Latest PR',
+                  'Último récord personal',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: isTimeBased ? AppColors.cyan : AppColors.warning,
@@ -678,7 +678,7 @@ class _PRCard extends StatelessWidget {
           Row(
             children: [
               _PRStat(
-                label: isTimeBased ? 'Best Hold' : 'Best Weight',
+                label: isTimeBased ? 'Best Hold' : 'Mejor peso',
                 value: isTimeBased
                     ? formatHoldDuration(record.bestDuration ?? 0)
                     : '${displayWeight.toStringAsFixed(displayWeight % 1 == 0 ? 0 : 1)} $unit',
@@ -686,7 +686,7 @@ class _PRCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               _PRStat(
-                label: isTimeBased ? 'Added Load' : 'Best Reps',
+                label: isTimeBased ? 'Added Load' : 'Mejores repeticiones',
                 value: isTimeBased
                     ? (record.bestWeight > 0
                           ? '${displayWeight.toStringAsFixed(displayWeight % 1 == 0 ? 0 : 1)} $unit'
