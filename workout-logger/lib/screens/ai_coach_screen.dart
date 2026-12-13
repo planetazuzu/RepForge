@@ -1101,7 +1101,7 @@ class _CoachMessageContentState extends State<CoachMessageContent> {
           ),
           const SizedBox(width: AppSpacing.sm),
           const Text(
-            'Building dashboard…',
+            'Preparando el panel…',
             style: TextStyle(
               fontFamily: 'Geist',
               color: AppColors.textMuted,
