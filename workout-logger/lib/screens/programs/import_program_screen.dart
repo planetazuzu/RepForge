@@ -51,17 +51,17 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
     return Scaffold(
       backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
-        title: const Text('Import Program'),
+        title: const Text('Importar programa'),
         actions: [
           IconButton(
             icon: const Icon(Icons.folder_open),
-            tooltip: 'Pick JSON file',
+            tooltip: 'Seleccionar archivo JSON',
             onPressed: _pickFile,
           ),
           if (_ctrl.text.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.clear),
-              tooltip: 'Clear',
+              tooltip: 'Limpiar',
               onPressed: _clearField,
             ),
         ],
@@ -198,7 +198,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
                 Icon(Icons.check_circle, size: 14, color: AppTheme.success),
                 SizedBox(width: 4),
                 Text(
-                  'Valid JSON',
+                  'JSON válido',
                   style: TextStyle(
                     fontSize: 11,
                     color: AppTheme.success,
@@ -245,7 +245,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
             Expanded(
               child: OutlinedButton(
                 onPressed: canValidate ? _validate : null,
-                child: const Text('Validate'),
+                child: const Text('Validar'),
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -257,7 +257,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
                     : ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.surfaceColor,
                       ),
-                child: const Text('Import'),
+                child: const Text('Importar'),
               ),
             ),
           ],
@@ -313,7 +313,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
     try {
       final decoded = jsonDecode(text);
       if (decoded is! Map<String, dynamic>) {
-        throw const FormatException('Top-level value must be a JSON object {}');
+        throw const FormatException('El valor principal debe ser un objeto JSON {}');
       }
 
       // Required field checks
