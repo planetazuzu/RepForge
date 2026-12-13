@@ -70,10 +70,10 @@ class _HeartRateDetailScreenState extends State<HeartRateDetailScreen> {
   String get _dateLabel {
     switch (_g) {
       case HealthGranularity.day:
-        return DateFormat('EEE · MMM d').format(_anchor);
+        return DateFormat('EEE · d MMM').format(_anchor);
       case HealthGranularity.week:
         final start = _anchor.subtract(const Duration(days: 6));
-        return '${DateFormat('MMM d').format(start)} – ${DateFormat('MMM d').format(_anchor)}';
+        return '${DateFormat('d MMM').format(start)} – ${DateFormat('d MMM').format(_anchor)}';
       case HealthGranularity.month:
         return DateFormat('MMMM yyyy').format(_anchor);
       case HealthGranularity.year:
