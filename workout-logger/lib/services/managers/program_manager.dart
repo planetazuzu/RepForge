@@ -26,7 +26,7 @@ class ProgramManager extends ChangeNotifier {
 
   Future<void> followProgram(String? id) async {
     if (id != null && getProgramById(id) == null) {
-      throw ArgumentError('Program is no longer available');
+      throw ArgumentError('El programa ya no está disponible');
     }
     await _storage.saveSetting(_followedKey, id ?? '');
     _followedProgramId = id;
