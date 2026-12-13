@@ -660,7 +660,7 @@ class _OneRMCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                'Epley formula',
+                'Fórmula de Epley',
                 style: TextStyle(
                   fontFamily: 'Geist',
                   color: AppColors.textMuted,
