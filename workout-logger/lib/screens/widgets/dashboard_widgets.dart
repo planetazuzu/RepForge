@@ -114,7 +114,7 @@ class StatGrid extends StatelessWidget {
               child: StatGridCard(
                 icon: Icons.fitness_center_rounded,
                 value: '$weeklyWorkouts',
-                label: 'This Week',
+                label: 'Esta semana',
                 color: AppColors.primary,
               ),
             ),
@@ -136,7 +136,7 @@ class StatGrid extends StatelessWidget {
               child: StatGridCard(
                 icon: Icons.bar_chart_rounded,
                 value: '$exercisesThisWeek',
-                label: 'Exercises',
+                label: 'Ejercicios',
                 color: AppColors.secondary,
               ),
             ),
@@ -145,7 +145,7 @@ class StatGrid extends StatelessWidget {
               child: StatGridCard(
                 icon: Icons.emoji_events_rounded,
                 value: '$totalWorkouts',
-                label: 'All Time',
+                label: 'Desde el inicio',
                 color: AppColors.warning,
               ),
             ),
@@ -234,8 +234,8 @@ class RecentWorkoutsSection extends StatelessWidget {
     if (sessions.isEmpty) {
       return RFEmptyState(
         icon: Icons.fitness_center_outlined,
-        title: 'No workouts yet',
-        subtitle: 'Start your first workout to see it here',
+        title: 'Todavía no hay entrenamientos',
+        subtitle: 'Empieza tu primer entrenamiento para verlo aquí',
       );
     }
 
@@ -243,11 +243,11 @@ class RecentWorkoutsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         RFSectionHeader(
-          'Recent Workouts',
+          'Entrenamientos recientes',
           trailing: TextButton(
             onPressed: onSeeAll,
             child: const Text(
-              'See All',
+              'Ver todos',
               style: TextStyle(color: AppColors.primary, fontSize: 13),
             ),
           ),
