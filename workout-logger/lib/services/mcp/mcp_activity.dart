@@ -95,7 +95,7 @@ class McpActivityStore extends ChangeNotifier {
     required bool applied,
   }) => _record(
     sessionId,
-    title: applied ? 'Applied' : 'Failed',
+    title: applied ? 'Aplicado' : 'Fallido',
     tool: tool,
     details: {'operation_id': operationId},
     allowClosed: true,
@@ -170,7 +170,7 @@ class McpActivityStore extends ChangeNotifier {
   Future<void> _append(String sessionId, ChatMessage message) async {
     final current =
         _chats[sessionId] ??
-        Conversation(id: sessionId, kind: kind, title: 'MCP activity');
+        Conversation(id: sessionId, kind: kind, title: 'Actividad MCP');
     final updated = current.copyWith(
       updatedAt: message.timestamp,
       messages: [
