@@ -281,13 +281,13 @@ class _ProfileScreenState extends State<ProfileScreen>
       // ignore: deprecated_member_use
       final result = await Share.shareXFiles([
         XFile(file.path),
-      ], subject: 'RepForge Backup');
+      ], subject: 'Copia de seguridad de RepForge');
       debugPrint(
         '[Backup] share finished: status=${result.status.name} elapsedMs=${watch.elapsedMilliseconds}',
       );
       if (!mounted) return;
       if (result.status == ShareResultStatus.success) {
-        _showSnack('Backup exported successfully!', AppColors.success);
+        _showSnack('¡Copia de seguridad exportada correctamente!', AppColors.success);
       }
     } catch (e, stack) {
       debugPrint(
@@ -311,7 +311,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         title: Text(
-          'Import Backup',
+          'Importar copia de seguridad',
           style: TextStyle(
             fontFamily: 'Geist',
             color: AppColors.textPrimary,
@@ -335,7 +335,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(foregroundColor: AppColors.primary),
             child: Text(
-              'Choose File',
+              'Elegir archivo',
               style: TextStyle(
                 fontFamily: 'Geist',
                 fontWeight: FontWeight.w600,
@@ -506,7 +506,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.link),
-                      title: const Text('Desktop AI access (beta)'),
+                      title: const Text('Acceso a IA de escritorio (beta)'),
                       subtitle: Text(
                         mcp.pendingApprovals.isNotEmpty
                             ? 'A desktop change is ready for review'
