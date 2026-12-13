@@ -278,7 +278,7 @@ void main() {
       await tester.pumpWidget(_wrap(vm));
       await tester.pump();
 
-      expect(find.text('Optimize Routine'), findsOneWidget);
+      expect(find.text('Optimizar rutina'), findsOneWidget);
       expect(find.text('Push Day'), findsOneWidget);
     });
 
@@ -429,8 +429,8 @@ void main() {
       await tester.tap(find.byIcon(Icons.history_rounded));
       await tester.pumpAndSettle();
 
-      expect(find.text('Optimization History'), findsOneWidget);
-      expect(find.text('No saved optimization sessions yet.'), findsOneWidget);
+      expect(find.text('Historial de optimizaciones'), findsOneWidget);
+      expect(find.text('Todavía no hay sesiones de optimización guardadas.'), findsOneWidget);
     });
   });
 }
