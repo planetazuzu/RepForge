@@ -2161,6 +2161,42 @@ class CoachToolService {
     final groups = _wp.muscleGroups.isNotEmpty
         ? _wp.muscleGroups
         : MuscleGroups.getAll();
+    // Accept legacy English muscle names as aliases while displaying Spanish.
+    const englishAliases = <String, String>{
+      'chest': 'chest',
+      'upper chest': 'upper_chest',
+      'back': 'back',
+      'lats': 'lats',
+      'lower back': 'lower_back',
+      'shoulders': 'shoulders',
+      'front delts': 'front_delts',
+      'side delts': 'side_delts',
+      'rear delts': 'rear_delts',
+      'biceps': 'biceps',
+      'triceps': 'triceps',
+      'forearms': 'forearms',
+      'quadriceps': 'quads',
+      'hamstrings': 'hamstrings',
+      'glutes': 'glutes',
+      'calves': 'calves',
+      'core': 'core',
+      'traps': 'traps',
+      'abdominals': 'abs',
+      'obliques': 'obliques',
+      'hip abductors': 'abductors',
+      'hip adductors': 'adductors',
+      'forearm flexors': 'forearm_anterior',
+      'forearm extensors': 'forearm_posterior',
+      'front neck': 'neck_front',
+      'side neck': 'neck_side',
+      'back neck': 'neck_back',
+    };
+    final aliasId = englishAliases[q];
+    if (aliasId != null) {
+      for (final muscle in groups) {
+        if (muscle.id == aliasId) return muscle;
+      }
+    }
     for (final m in groups) {
       if (m.name.toLowerCase() == q || m.id.toLowerCase() == q) return m;
     }
