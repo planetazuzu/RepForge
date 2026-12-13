@@ -221,7 +221,7 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
                 },
             }
             records.append(record)
-            if translation_status in ("pending", "needs_review", "machine"):
+            if translation_status in ("pending", "needs_review", "machine") or not upstream_license:
                 translation_queue.append({
                     "id": record["id"],
                     "sourceRecordId": exercise_id,
