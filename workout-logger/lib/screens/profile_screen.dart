@@ -58,14 +58,14 @@ class _ProfileScreenState extends State<ProfileScreen>
       );
       if (mounted) {
         _showSnack(
-          'All exercise photo guides are available offline.',
+          'Todas las guías fotográficas de ejercicios están disponibles sin conexión.',
           AppColors.success,
         );
       }
     } catch (_) {
       if (mounted) {
         _showSnack(
-          'Download stopped. $_guidesDownloaded guides saved; tap to retry.',
+          'Descarga interrumpida. Se han guardado $_guidesDownloaded guías; toca para reintentar.',
           AppColors.error,
         );
       }
