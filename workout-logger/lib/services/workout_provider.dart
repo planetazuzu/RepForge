@@ -425,7 +425,7 @@ class WorkoutProvider extends ChangeNotifier {
     List<MuscleActivation> proposed,
   ) {
     if (proposed.isEmpty) {
-      throw ArgumentError('At least one muscle activation is required');
+      throw ArgumentError('Se requiere al menos una activación muscular');
     }
     final knownIds = {
       for (final muscle in MuscleGroups.getAll()) muscle.id,
@@ -446,7 +446,7 @@ class WorkoutProvider extends ChangeNotifier {
       if (activation.activationPercentage < 1 ||
           activation.activationPercentage > 100) {
         throw ArgumentError(
-          'Muscle activation weights must be integers from 1 to 100',
+          'Los valores de activación muscular deben ser números enteros del 1 al 100',
         );
       }
     }
@@ -455,7 +455,7 @@ class WorkoutProvider extends ChangeNotifier {
         .firstOrNull;
     if (primary == null) {
       throw ArgumentError(
-        'The activation list must include the primary muscle',
+        'La lista de activaciones debe incluir el músculo principal',
       );
     }
     if (proposed.any(
@@ -464,7 +464,7 @@ class WorkoutProvider extends ChangeNotifier {
           a.activationPercentage >= primary.activationPercentage,
     )) {
       throw ArgumentError(
-        'The primary muscle must have the highest activation weight',
+        'El músculo principal debe tener el mayor valor de activación',
       );
     }
     // Independent involvement weights, matching the built-in catalogue. They
@@ -491,12 +491,12 @@ class WorkoutProvider extends ChangeNotifier {
     // Validate and normalize name (trim and collapse whitespace)
     final normalizedName = name.trim().replaceAll(RegExp(r'\s+'), ' ');
     if (normalizedName.isEmpty) {
-      throw ArgumentError('Exercise name cannot be empty');
+      throw ArgumentError('El nombre del ejercicio no puede estar vacío');
     }
 
     // Validate primaryMuscleGroupId
     if (primaryMuscleGroupId.isEmpty) {
-      throw ArgumentError('Primary muscle group is required');
+      throw ArgumentError('Se requiere un grupo muscular principal');
     }
 
     // Normalize and validate category
@@ -579,7 +579,7 @@ class WorkoutProvider extends ChangeNotifier {
         ? name.trim().replaceAll(RegExp(r'\s+'), ' ')
         : existing.name;
     if (normalizedName.isEmpty) {
-      throw ArgumentError('Exercise name cannot be empty');
+      throw ArgumentError('El nombre del ejercicio no puede estar vacío');
     }
 
     final normalizedCategory = category != null
@@ -609,7 +609,7 @@ class WorkoutProvider extends ChangeNotifier {
         primaryMuscleGroupId != existing.primaryMuscle) {
       if (activations.length > 1) {
         throw ArgumentError(
-          'Provide the full muscle activation list when changing the primary muscle',
+          'Al cambiar el músculo principal, proporciona la lista completa de activaciones musculares',
         );
       }
       activations = _validateMuscleActivations(primaryMuscleGroupId, [
