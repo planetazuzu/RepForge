@@ -126,7 +126,7 @@ class _SummaryHeader extends StatelessWidget {
     return Row(
       children: [
         _SummaryChip(
-          label: '${active.length} activos',
+          label: active.length == 1 ? '1 activo' : '${active.length} activos',
           color: AppColors.primary,
         ),
         const SizedBox(width: AppSpacing.sm),
@@ -138,14 +138,14 @@ class _SummaryHeader extends StatelessWidget {
         if (stalled > 0) ...[
           const SizedBox(width: AppSpacing.sm),
           _SummaryChip(
-            label: '$stalled estancados',
+            label: stalled == 1 ? '1 estancado' : '$stalled estancados',
             color: AppColors.warning,
           ),
         ],
         if (completed.isNotEmpty) ...[
           const SizedBox(width: AppSpacing.sm),
           _SummaryChip(
-            label: '${completed.length} completados',
+            label: completed.length == 1 ? '1 completado' : '${completed.length} completados',
             color: AppColors.textMuted,
           ),
         ],
