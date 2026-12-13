@@ -76,15 +76,14 @@ class RoutineOptimizerViewModel extends ChangeNotifier {
     await loadConversations();
     if (_disposed) return;
     final seed = 'Optimiza mi rutina "${routine.name}" según mi rendimiento anterior.';
-    const legacySeedPrefix = 'Optimize my "';
+    final legacySeed =
+        'Optimize my "${routine.name}" routine based on my past performance.';
     final previous = conversations
-        .where((conversation) {
-          final firstMessage = conversation.messages.firstOrNull?.text;
-          return firstMessage == seed ||
-              (firstMessage != null &&
-                  firstMessage.startsWith(legacySeedPrefix) &&
-                  firstMessage.endsWith('" routine based on my past performance.'));
-        })
+        .where(
+          (conversation) =>
+              conversation.messages.firstOrNull?.text == seed ||
+              conversation.messages.firstOrNull?.text == legacySeed,
+        )
         .firstOrNull;
     if (previous != null) {
       _busy = true;
