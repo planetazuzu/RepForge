@@ -745,7 +745,7 @@ class _GrowthCard extends StatelessWidget {
                 ),
               ),
               Text(
-                'model fit',
+                'ajuste del modelo',
                 style: TextStyle(
                   fontFamily: 'Geist',
                   color: AppColors.textMuted,
