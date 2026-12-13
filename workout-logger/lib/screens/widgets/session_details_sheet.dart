@@ -382,7 +382,7 @@ class _ExerciseDetailCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                  log.isTimeBased ? 'Total Hold ' : 'Total ',
+                  log.isTimeBased ? 'Aguante total ' : 'Total ',
                   style: const TextStyle(
                     color: AppColors.textMuted,
                     fontSize: 12,
