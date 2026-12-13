@@ -132,13 +132,13 @@ class _SummaryHeader extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         if (onTrack > 0)
           _SummaryChip(
-            label: ' $onTrack en buen camino',
+            label: '$onTrack en buen camino',
             color: AppColors.success,
           ),
         if (stalled > 0) ...[
           const SizedBox(width: AppSpacing.sm),
           _SummaryChip(
-            label: ' $stalled estancados',
+            label: '$stalled estancados',
             color: AppColors.warning,
           ),
         ],
