@@ -150,7 +150,7 @@ class _ProgramWeekTileState extends State<ProgramWeekTile> {
                         ),
                         const SizedBox(width: 4),
                         const Text(
-                          'DELOAD  ',
+                          'DESCARGA  ',
                           style: TextStyle(
                             fontSize: 11,
                             color: Colors.amber,
@@ -268,7 +268,7 @@ class _ProgramWeekTileState extends State<ProgramWeekTile> {
               ),
               if (completed)
                 const Text(
-                  'Completed',
+                  'Completado',
                   style: TextStyle(color: AppColors.secondary),
                 ),
               if (day.dayOfWeek != null) ...[
@@ -335,7 +335,7 @@ class _ProgramWeekTileState extends State<ProgramWeekTile> {
           const Padding(
             padding: EdgeInsets.only(left: AppSpacing.sm, bottom: 2),
             child: Text(
-              'SUPERSET',
+              'SUPERSERIE',
               style: TextStyle(
                 fontSize: 10,
                 color: AppColors.secondary,
