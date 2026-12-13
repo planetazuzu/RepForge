@@ -276,7 +276,7 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
   Widget _buildExerciseSelector() {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Select Exercises'),
+        title: const Text('Seleccionar ejercicios'),
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
           onPressed: _showCancelDialog,
@@ -300,7 +300,7 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
           ),
           icon: const Icon(Icons.add_rounded, color: AppColors.primary),
           label: const Text(
-            'New exercise',
+            'Nuevo ejercicio',
             style: TextStyle(
               color: AppColors.textSoft,
               fontWeight: FontWeight.w600,
@@ -353,7 +353,7 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
     return Column(
       children: [
         WorkoutHeader(
-          exerciseName: exercise?.name ?? 'Workout',
+          exerciseName: exercise?.name ?? 'Entrenamiento',
           currentExerciseIndex: idx,
           totalExercises: totalExercises,
           setNumber: (log?.sets.length ?? 0) + 1,
@@ -373,7 +373,7 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
             alignment: Alignment.centerRight,
             child: TextButton.icon(
               icon: const Icon(Icons.play_circle_outline_rounded),
-              label: const Text('Exercise guide'),
+              label: const Text('Guía del ejercicio'),
               onPressed: () => Navigator.of(context).push<void>(
                 MaterialPageRoute(
                   builder: (_) => ExerciseGuideScreen(exercise: exercise),
@@ -520,7 +520,7 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
         children: [
           RFIconButton(
             icon: Icons.arrow_back_rounded,
-            tooltip: 'Previous exercise',
+            tooltip: 'Ejercicio anterior',
             onTap: isFirst
                 ? null
                 : () {
@@ -532,7 +532,7 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: GlowButton(
-              label: 'Log set',
+              label: 'Registrar serie',
               icon: Icons.check_rounded,
               onPressed: _completeSet,
             ),
@@ -540,7 +540,7 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
           const SizedBox(width: AppSpacing.sm),
           RFIconButton(
             icon: isLast ? Icons.flag_rounded : Icons.arrow_forward_rounded,
-            tooltip: isLast ? 'Finish workout' : 'Next exercise',
+            tooltip: isLast ? 'Finalizar entrenamiento' : 'Siguiente ejercicio',
             color: isLast ? AppColors.success : AppColors.textSoft,
             onTap: isLast
                 ? _finishWorkout
@@ -775,7 +775,7 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
         }
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Rest complete — time for your next set'),
+            content: Text('Descanso terminado: toca la siguiente serie'),
           ),
         );
       }
@@ -806,10 +806,10 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
   Future<void> _showCancelDialog() async {
     final discard = await showRFConfirmDialog(
       context,
-      title: 'Discard this workout?',
-      content: 'Nothing from this session will be saved.',
-      cancelText: 'Keep going',
-      confirmText: 'Discard',
+      title: '¿Descartar este entrenamiento?',
+      content: 'No se guardará nada de esta sesión.',
+      cancelText: 'Seguir entrenando',
+      confirmText: 'Descartar',
       isDanger: true,
     );
     if (discard != true || !mounted) return;
@@ -822,10 +822,10 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
   Future<void> _finishWorkout() async {
     final confirmed = await showRFConfirmDialog(
       context,
-      title: 'Finish workout?',
-      content: 'This session will be saved to your history.',
-      cancelText: 'Keep going',
-      confirmText: 'Save & finish',
+      title: '¿Finalizar el entrenamiento?',
+      content: 'Esta sesión se guardará en tu historial.',
+      cancelText: 'Seguir entrenando',
+      confirmText: 'Guardar y finalizar',
     );
     if (confirmed != true || !mounted) return;
 
@@ -845,25 +845,25 @@ class _WorkoutFlowScreenState extends State<WorkoutFlowScreen>
     // A sheet, not a dialog: three dialog actions wrap into a ragged column.
     final action = await showRFActionSheet<_LeaveAction>(
       context,
-      title: 'Leave this workout?',
-      message: 'Your sets so far are already saved.',
+      title: '¿Salir de este entrenamiento?',
+      message: 'Las series registradas hasta ahora ya están guardadas.',
       actions: const [
         RFAction(
-          label: 'Keep & exit',
+          label: 'Guardar y salir',
           value: _LeaveAction.keep,
-          description: 'Resume where you left off next time',
+          description: 'Podrás continuar donde lo dejaste la próxima vez.',
           icon: Icons.bookmark_outline_rounded,
           isPrimary: true,
         ),
         RFAction(
-          label: 'Stay here',
+          label: 'Quedarme aquí',
           value: _LeaveAction.cancel,
           icon: Icons.arrow_back_rounded,
         ),
         RFAction(
-          label: 'Discard workout',
+          label: 'Descartar entrenamiento',
           value: _LeaveAction.discard,
-          description: 'Delete this session for good',
+          description: 'Eliminar esta sesión definitivamente',
           icon: Icons.delete_outline_rounded,
           isDanger: true,
         ),
