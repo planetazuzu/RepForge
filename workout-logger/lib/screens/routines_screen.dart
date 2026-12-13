@@ -73,7 +73,7 @@ class RoutinesScreen extends StatelessWidget {
       runSpacing: 8,
       children: [
         const Text(
-          'Training',
+          'Entrenamiento',
           style: TextStyle(
             fontFamily: 'Geist',
             fontSize: 28,
@@ -83,7 +83,7 @@ class RoutinesScreen extends StatelessWidget {
           ),
         ),
         PopupMenuButton<String>(
-          tooltip: 'New training plan',
+          tooltip: 'Nuevo plan de entrenamiento',
           onSelected: (value) {
             if (value == 'routine') {
               Navigator.push(
@@ -95,8 +95,8 @@ class RoutinesScreen extends StatelessWidget {
             }
           },
           itemBuilder: (_) => const [
-            PopupMenuItem(value: 'routine', child: Text('New routine')),
-            PopupMenuItem(value: 'program', child: Text('New program')),
+            PopupMenuItem(value: 'routine', child: Text('Nueva rutina')),
+            PopupMenuItem(value: 'program', child: Text('Nuevo programa')),
           ],
           child: const Padding(
             padding: EdgeInsets.all(12),
@@ -106,7 +106,7 @@ class RoutinesScreen extends StatelessWidget {
                 Icon(Icons.add_rounded, color: AppColors.primary),
                 SizedBox(width: 4),
                 Text(
-                  'New',
+                  'Nuevo',
                   style: TextStyle(
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w600,
@@ -144,21 +144,21 @@ class RoutinesScreen extends StatelessWidget {
     return _TrainingCard(
       key: ValueKey('training-program-${program.id}'),
       title: program.name,
-      kind: followed ? 'Program · Following' : 'Program',
+      kind: followed ? 'Programa · En curso' : 'Programa',
       icon: Icons.calendar_month_rounded,
       highlighted: followed,
       subtitle:
-          '${program.totalWeeks} weeks · ${progress.completed}/${progress.total} workouts',
+          '${program.totalWeeks} semanas · ${progress.completed}/${progress.total} entrenamientos',
       detail: day != null && week != null
-          ? 'Week ${week.weekNumber} · ${day.name}'
+          ? 'Semana ${week.weekNumber} · ${day.name}'
           : progress.total == 0
-          ? 'Add exercises to get started.'
-          : 'All workouts completed.',
+          ? 'Añade ejercicios para empezar.'
+          : 'Todos los entrenamientos completados.',
       action: canStart
           ? resume
-                ? 'Resume workout'
-                : 'Start next workout'
-          : 'View program',
+                ? 'Reanudar entrenamiento'
+                : 'Iniciar siguiente entrenamiento'
+          : 'Ver programa',
       onStart: canStart
           ? () => startProgramWorkout(
               context,
@@ -184,14 +184,14 @@ class RoutinesScreen extends StatelessWidget {
   }) => _TrainingCard(
     key: ValueKey('training-routine-${routine.id}'),
     title: routine.name,
-    kind: 'Routine',
+    kind: 'Rutina',
     icon: Icons.fitness_center_rounded,
     subtitle:
         '${routine.exerciseIds.length} exercise${routine.exerciseIds.length == 1 ? '' : 's'}',
     detail: routine.exerciseIds.isEmpty
-        ? 'Add exercises to get started.'
+        ? 'Añade ejercicios para empezar.'
         : routine.exerciseIds.take(2).map(provider.getExerciseName).join(', '),
-    action: routine.exerciseIds.isEmpty ? 'Edit routine' : 'Start workout',
+    action: routine.exerciseIds.isEmpty ? 'Editar rutina' : 'Iniciar entrenamiento',
     onStart: routine.exerciseIds.isEmpty
         ? () => Navigator.push(
             context,
@@ -216,7 +216,7 @@ class RoutinesScreen extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Log "${routine.name}" at least 3 times so the optimizer has enough data to work with.',
+              'Registra «${routine.name}» al menos 3 veces para que el optimizador tenga suficientes datos.',
             ),
             behavior: SnackBarBehavior.floating,
           ),
@@ -254,8 +254,8 @@ class _TrainingGrid extends StatelessWidget {
                 padding: EdgeInsets.all(24),
                 child: RFEmptyState(
                   icon: Icons.fitness_center_rounded,
-                  title: 'No training plans yet',
-                  subtitle: 'Add a routine or program to get started.',
+                  title: 'Todavía no hay planes de entrenamiento',
+                  subtitle: 'Añade una rutina o un programa para empezar.',
                 ),
               ),
             )
@@ -404,7 +404,7 @@ class _TrainingOptions extends StatelessWidget {
   final VoidCallback? onOptimize;
   @override
   Widget build(BuildContext context) => PopupMenuButton<String>(
-    tooltip: 'Options for $title',
+    tooltip: 'Opciones de $title',
     icon: const Icon(Icons.more_horiz_rounded, color: AppColors.textSoft),
     onSelected: (value) {
       switch (value) {
@@ -417,10 +417,10 @@ class _TrainingOptions extends StatelessWidget {
       }
     },
     itemBuilder: (_) => [
-      const PopupMenuItem(value: 'view', child: Text('View details')),
-      const PopupMenuItem(value: 'edit', child: Text('Edit')),
+      const PopupMenuItem(value: 'view', child: Text('Ver detalles')),
+      const PopupMenuItem(value: 'edit', child: Text('Editar')),
       if (onOptimize != null)
-        const PopupMenuItem(value: 'optimize', child: Text('Optimize')),
+        const PopupMenuItem(value: 'optimize', child: Text('Optimizar')),
     ],
   );
 }
