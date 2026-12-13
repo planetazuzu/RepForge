@@ -2,7 +2,7 @@
 const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   'bench_press': {
     'code': 'bb008_bench_press',
-    'name': 'Bench Press',
+    'name': 'Press de banca',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'triceps': 6,
@@ -19,7 +19,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'incline_bench_press': {
     'code': 'bb010_incline_bench_press',
-    'name': 'Incline Bench Press',
+    'name': 'Press de banca inclinado',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'triceps': 6,
@@ -32,7 +32,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'dumbbell_bench_press': {
     'code': 'db001_bench_press',
-    'name': 'Bench Press',
+    'name': 'Press de banca',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'triceps': 6,
@@ -47,7 +47,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'incline_dumbbell_press': {
     'code': 'db004_incline_bench_press',
-    'name': 'Incline Bench Press',
+    'name': 'Press de banca inclinado',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'triceps': 6,
@@ -63,7 +63,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'push_ups': {
     'code': 'bo233_push_ups',
-    'name': 'Push-Ups',
+    'name': 'Flexiones',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'triceps': 6,
@@ -81,14 +81,14 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'pull_ups': {
     'code': 'pb002_classic_pullup',
-    'name': 'Classic Pull-Ups',
+    'name': 'Dominadas',
     'exerciseType': 'weightAndReps',
     'resistance': {'biceps': 8, 'chest': 1, 'lats': 10, 'rear_delts': 3},
     'stretch': {},
   },
   'chin_ups': {
     'code': 'pb003_supinated_grip_pullup',
-    'name': 'Chin-Ups',
+    'name': 'Dominadas supinas',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'biceps': 9,
@@ -106,7 +106,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'barbell_row': {
     'code': 'bb022_pronated_grip_row',
-    'name': 'Pronated Grip Row',
+    'name': 'Remo con agarre prono',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'biceps': 4,
@@ -121,7 +121,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'dumbbell_row': {
     'code': 'db041_one_arm_row',
-    'name': 'One Arm Row',
+    'name': 'Remo a una mano',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'biceps': 5,
@@ -137,14 +137,14 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'seated_cable_row': {
     'code': 'gm047_cable_seated_row',
-    'name': 'Cable Seated Row',
+    'name': 'Remo sentado en polea',
     'exerciseType': 'weightAndReps',
     'resistance': {'biceps': 5, 'traps': 7, 'lats': 8, 'rear_delts': 4},
     'stretch': {},
   },
   'deadlift': {
     'code': 'bb025_deadlift',
-    'name': 'Deadlift',
+    'name': 'Peso muerto',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'lats': 4,
@@ -160,7 +160,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'overhead_press': {
     'code': 'bb011_shoulder_press',
-    'name': 'Shoulder Press',
+    'name': 'Press de hombros',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'triceps': 6,
@@ -174,14 +174,14 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'lateral_raise': {
     'code': 'db025_lateral_raises',
-    'name': 'Lateral Raises',
+    'name': 'Elevaciones laterales',
     'exerciseType': 'weightAndReps',
     'resistance': {'traps': 2, 'front_delts': 1, 'side_delts': 10},
     'stretch': {},
   },
   'front_raise': {
     'code': 'db031_front_shoulder_raise',
-    'name': 'Front Shoulder Raise',
+    'name': 'Elevación frontal de hombros',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'triceps': 1,
@@ -196,7 +196,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'rear_delt_fly': {
     'code': 'db029_bent_over_reverse_fly',
-    'name': 'Bent Over Reverse Fly',
+    'name': 'Aperturas inversas inclinado',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'forearm_posterior': 1,
@@ -212,7 +212,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'shrugs': {
     'code': 'db034_shoulder_shrug',
-    'name': 'Shoulder Shrug',
+    'name': 'Encogimiento de hombros',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'forearm_anterior': 1,
@@ -227,7 +227,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'squat': {
     'code': 'bb014_back_squat',
-    'name': 'Back Squat',
+    'name': 'Sentadilla trasera',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'glutes': 8,
@@ -242,7 +242,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'leg_press': {
     'code': 'gm069_leg_press',
-    'name': 'Leg Press',
+    'name': 'Prensa de piernas',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'glutes': 8,
@@ -255,14 +255,14 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'leg_extension': {
     'code': 'gm082_seated_leg_extensions',
-    'name': 'Seated Leg Extensions',
+    'name': 'Extensiones de piernas sentado',
     'exerciseType': 'weightAndReps',
     'resistance': {'quads': 10},
     'stretch': {},
   },
   'romanian_deadlift': {
     'code': 'bb028_romanian_deadlift',
-    'name': 'Romanian Deadlift',
+    'name': 'Peso muerto rumano',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'lats': 3,
@@ -277,7 +277,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'lunges': {
     'code': 'bo006_lunges',
-    'name': 'Lunges',
+    'name': 'Zancadas',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'glutes': 6,
@@ -293,7 +293,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'hip_thrust': {
     'code': 'bb002_hip_thrusts',
-    'name': 'Hip Thrusts',
+    'name': 'Empujes de cadera (hip thrust)',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'glutes': 10,
@@ -306,14 +306,14 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'bicep_curl': {
     'code': 'bb012_bicep_curls',
-    'name': 'Bicep Curls',
+    'name': 'Curl de bíceps',
     'exerciseType': 'weightAndReps',
     'resistance': {'biceps': 10, 'front_delts': 1},
     'stretch': {},
   },
   'hammer_curl': {
     'code': 'db047_hammer_grip_curls',
-    'name': 'Hammer Grip Curls',
+    'name': 'Curl martillo',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'biceps': 10,
@@ -326,28 +326,28 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'preacher_curl': {
     'code': 'gm042_barbell_preacher_curl',
-    'name': 'Barbell Preacher Curl',
+    'name': 'Curl predicador con barra',
     'exerciseType': 'weightAndReps',
     'resistance': {'biceps': 10, 'forearm_anterior': 2, 'front_delts': 1},
     'stretch': {},
   },
   'concentration_curl': {
     'code': 'db010_concentration_curls',
-    'name': 'Concentration Curls',
+    'name': 'Curl de concentración',
     'exerciseType': 'weightAndReps',
     'resistance': {'biceps': 10, 'forearm_anterior': 4, 'front_delts': 1},
     'stretch': {},
   },
   'tricep_pushdown': {
     'code': 'gm029_cable_triceps_pushdown',
-    'name': 'Cable Triceps Pushdown',
+    'name': 'Extensión de tríceps en polea',
     'exerciseType': 'weightAndReps',
     'resistance': {'triceps': 10, 'lats': 1, 'front_delts': 1, 'rear_delts': 1},
     'stretch': {},
   },
   'close_grip_bench': {
     'code': 'bb009_close_grip_bench_press',
-    'name': 'Close Grip Bench Press',
+    'name': 'Press de banca con agarre cerrado',
     'exerciseType': 'weightAndReps',
     'resistance': {
       'triceps': 8,
@@ -362,7 +362,7 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'plank': {
     'code': 'bo310_plank',
-    'name': 'Plank',
+    'name': 'Plancha',
     'exerciseType': 'timeBased',
     'resistance': {
       'triceps': 1,
@@ -387,21 +387,21 @@ const fitifyBuiltInProfiles = <String, Map<String, Object>>{
   },
   'crunches': {
     'code': 'bo203_crunches',
-    'name': 'Crunches',
+    'name': 'Abdominales (crunch)',
     'exerciseType': 'weightAndReps',
     'resistance': {'abs': 8, 'obliques': 3, 'lower_back': 2, 'neck_front': 1},
     'stretch': {},
   },
   'russian_twist': {
     'code': 'bo195_russian_twist',
-    'name': 'Russian Twist',
+    'name': 'Giros rusos',
     'exerciseType': 'weightAndReps',
     'resistance': {'abs': 6, 'obliques': 9, 'lower_back': 2},
     'stretch': {},
   },
   'lat_pulldown': {
     'code': 'gm056_lat_pull_down',
-    'name': 'Lat Pull-down',
+    'name': 'Jalón al pecho',
     'exerciseType': 'weightAndReps',
     'resistance': {'biceps': 5, 'lats': 10, 'rear_delts': 3},
     'stretch': {},
