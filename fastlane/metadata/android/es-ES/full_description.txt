@@ -1,0 +1,23 @@
+RepForge es una aplicación de registro de entrenamientos centrada en la privacidad que te permite seguir series, repeticiones y pesos en rutinas personalizadas.
+
+Los datos de entrenamiento se guardan localmente en el dispositivo. No necesitas una cuenta. No se envían datos a ningún servidor, salvo que configures expresamente la función opcional de entrenador con IA usando tu propia clave de API.
+
+FUNCIONES
+
+• Registra entrenamientos con series, repeticiones y pesos.
+• Visualiza tu progreso con gráficos de volumen y fuerza.
+• Recibe recomendaciones de series mediante inteligencia artificial y regresión lineal en el dispositivo.
+• Utiliza una biblioteca de ejercicios personalizable con más de 50 ejercicios integrados.
+• Sigue tus objetivos con fechas de finalización estimadas mediante aprendizaje automático.
+• Crea y reutiliza rutinas de entrenamiento.
+• Integra Health Connect para consultar datos de sueño y frecuencia cardíaca y estimar tu recuperación.
+• Usa el entrenador opcional con IA de Google Gemini (requiere una clave de API proporcionada por el usuario).
+• Exporta e importa todos tus datos para conservar su portabilidad.
+
+PRIVACIDAD
+
+RepForge funciona sin conexión de forma predeterminada. La función opcional de entrenador con IA solo envía datos a la API de Gemini de Google si introduces tu propia clave de API en Ajustes → Funciones de IA. La aplicación funciona perfectamente sin esta función.
+
+LICENCIA
+
+Apache-2.0. Código fuente: https://github.com/Devasy/RepForge
