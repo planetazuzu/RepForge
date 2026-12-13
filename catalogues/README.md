@@ -58,7 +58,7 @@ The unified multi-source import rules, per-record license/attribution requiremen
 
 The first additional source is OpenExerciseDB. Its data is published under CC BY-SA 4.0; the source's build tools are MIT-licensed. Exercise and translation records also retain their original wger license/author lineage, so RepForge preserves both the dataset license and the per-record provenance.
 
-The importer is pinned to content version `202612021235` (stable release dated 2026-12-02). It downloads the published SQLite artifact, validates the content/schema version, and exports the complete source data into the unified JSON contract, including Spanish and original text, instructions, muscle roles, equipment, classification, per-record license metadata and translation status.
+The importer is pinned to content version `202612021235` (stable release dated 2026-12-02: 909 records, 868 active). It validates the SQLite schema, content/schema version, and pinned record counts before exporting the source data into the unified JSON contract, including Spanish and original text, instructions, muscle roles, equipment, classification, per-record license metadata and translation status.
 
 Run from the repository root:
 
@@ -72,6 +72,6 @@ This generates `catalogues/openexercisedb-v1.json`. To inspect an already downlo
 python3 catalogues/import_openexercisedb.py --database /path/to/openexercisedb.db
 ```
 
-The generated records use `openexercisedb:<source-id>` IDs. Spanish text marked `ai_authored` or `ai_raw` is tagged `machine`; absent Spanish text is tagged `pending`; only source text marked `human` or `ai_reviewed` is tagged `reviewed`. The generated translation queue includes pending, machine-generated and review-needed records. Machine translations must not be presented as human-reviewed.
+The generated records use `openexercisedb:<source-id>` IDs. Spanish text marked `ai_authored` or `ai_raw` is tagged `machine`; absent Spanish text is tagged `pending`; only source text marked `human` or `ai_reviewed` is tagged `reviewed`. The generated translation queue includes pending, machine-generated and review-needed records. `human`, `ai_reviewed` and `ai_authored` source statuses are treated as reviewed according to the upstream schema; `ai_raw` remains machine-generated, and `upstream_unreviewed` requires review. Missing record-level or Spanish-translation license metadata is also queued for legal review. Do not present machine-generated text as human-reviewed.
 
 The import is a data-preparation step, not yet a replacement for Fitify's muscle-intensity loader: OpenExerciseDB supplies role-based muscle targets, not 1–10 intensity scores. Do not invent resistance weights to fit the legacy Fitify model. Runtime integration into exercise search/workout logging requires the exercise model to preserve role-based muscle targets, equipment, tracking type, descriptions and translation status directly.
