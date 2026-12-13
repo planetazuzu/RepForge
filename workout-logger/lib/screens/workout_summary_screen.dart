@@ -118,7 +118,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
   }
 
   Widget _buildTrophyHeader(BuildContext context) {
-    final dateStr = DateFormat('EEEE, MMM d').format(session.date);
+    final dateStr = DateFormat('EEEE, d MMM').format(session.date);
     return Column(
       children: [
         // Glowing trophy icon
