@@ -109,7 +109,7 @@ void main() {
     expect(find.text('Confirm Action'), findsOneWidget);
     expect(find.text('Do you want to proceed?'), findsOneWidget);
 
-    await tester.tap(find.text('Cancel'));
+    await tester.tap(find.text('Cancelar'));
     await tester.pumpAndSettle();
     expect(cancelResult, isFalse);
   });
