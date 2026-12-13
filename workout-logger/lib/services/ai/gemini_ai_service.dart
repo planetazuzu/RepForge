@@ -606,7 +606,7 @@ Required JSON schema (follow exactly):
       final data = await _generate(
         _makeBody(
           contents: [Content.text(context).toJson()],
-          system: 'Responde siempre en español, salvo que el usuario pida otro idioma. Conserva los nombres oficiales de ejercicios y los identificadores técnicos.\\n\\n$system',
+          system: 'Responde siempre en español, salvo que el usuario pida otro idioma. Conserva los nombres oficiales de ejercicios y los identificadores técnicos.\n\n$system',
         ),
       );
       _recordRawUsage(data['usageMetadata'] as Map<String, dynamic>?);
