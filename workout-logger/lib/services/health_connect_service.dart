@@ -259,7 +259,7 @@ class HealthConnectService
   ) async {
     try {
       final connector = await _getConnector();
-      if (connector == null) throw StateError('Health Connect unavailable');
+      if (connector == null) throw StateError('Health Connect no está disponible');
       var request = HealthDataType.sleepSession.readInTimeRange(
         startTime: start,
         endTime: end,
@@ -354,7 +354,7 @@ class HealthConnectService
   ) async {
     try {
       final connector = await _getConnector();
-      if (connector == null) throw StateError('Health Connect unavailable');
+      if (connector == null) throw StateError('Health Connect no está disponible');
       var request = HealthDataType.restingHeartRate.readInTimeRange(
         startTime: start,
         endTime: end,
@@ -393,7 +393,7 @@ class HealthConnectService
   Future<List<HealthSample>> readHrvRmssd(DateTime start, DateTime end) async {
     try {
       final connector = await _getConnector();
-      if (connector == null) throw StateError('Health Connect unavailable');
+      if (connector == null) throw StateError('Health Connect no está disponible');
       var request = HealthDataType.heartRateVariabilityRMSSD.readInTimeRange(
         startTime: start,
         endTime: end,
@@ -435,7 +435,7 @@ class HealthConnectService
       // heartRateSeries = Android HeartRateRecord (container with BPM samples).
       // heartRate is iOS-only and throws UNSUPPORTED_OPERATION on Health Connect.
       final connector = await _getConnector();
-      if (connector == null) throw StateError('Health Connect unavailable');
+      if (connector == null) throw StateError('Health Connect no está disponible');
       var request = HealthDataType.heartRateSeries.readInTimeRange(
         startTime: start,
         endTime: end,
