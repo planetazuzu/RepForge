@@ -213,7 +213,7 @@ class _McpPairingSection extends StatelessWidget {
       Text('Vinculación activa', style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: AppSpacing.sm),
       const Text(
-        'Use RepForge in Codex, Claude Code, or Antigravity through '
+        'Usa RepForge en Codex, Claude Code o Antigravity mediante '
         'the desktop MCP companion. Keep RepForge open, the phone '
         'screen awake, and both devices on the same Wi-Fi network.',
       ),
@@ -244,7 +244,7 @@ class _McpPairingSection extends StatelessWidget {
           const Padding(
             padding: EdgeInsets.only(top: AppSpacing.sm),
             child: Text(
-              'On your desktop, set REPFORGE_MCP_PAIRING to the '
+              'En tu ordenador, establece REPFORGE_MCP_PAIRING en el código '
               'copied code before starting the MCP client.',
             ),
           ),
@@ -254,7 +254,7 @@ class _McpPairingSection extends StatelessWidget {
           child: FilledButton.icon(
             onPressed: busy ? null : onStart,
             icon: const Icon(Icons.link),
-            label: Text(busy ? 'Starting pairing…' : 'Start pairing'),
+            label: Text(busy ? 'Iniciando vinculación…' : 'Iniciar vinculación'),
           ),
         ),
     ],
