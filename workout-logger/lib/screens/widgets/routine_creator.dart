@@ -80,7 +80,7 @@ class _CreateRoutineScreenState extends State<CreateRoutineScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.surface,
         title: Text(
-          isEditing ? 'Edit Routine' : 'New Routine',
+          isEditing ? 'Editar rutina' : 'Nueva rutina',
           style: const TextStyle(color: AppColors.textPrimary),
         ),
         iconTheme: const IconThemeData(color: AppColors.textSoft),
@@ -88,7 +88,7 @@ class _CreateRoutineScreenState extends State<CreateRoutineScreen> {
           TextButton(
             onPressed: _save,
             child: const Text(
-              'Save',
+              'Guardar',
               style: TextStyle(
                 color: AppColors.primary,
                 fontWeight: FontWeight.w700,
@@ -125,7 +125,7 @@ class _CreateRoutineScreenState extends State<CreateRoutineScreen> {
                   GestureDetector(
                     onTap: () => setState(() => _selectedIds.clear()),
                     child: const Text(
-                      'Clear All',
+                      'Borrar todo',
                       style: TextStyle(
                         color: AppColors.error,
                         fontSize: 12,
@@ -163,7 +163,7 @@ class _CreateRoutineScreenState extends State<CreateRoutineScreen> {
                     key: const ValueKey('add_btn'),
                     padding: const EdgeInsets.only(top: AppSpacing.sm),
                     child: OutlineGlowButton(
-                      label: 'Add Exercises',
+                      label: 'Añadir ejercicios',
                       onPressed: () =>
                           _showPicker(context, provider.allExercises),
                       fullWidth: true,
@@ -200,7 +200,7 @@ class _CreateRoutineScreenState extends State<CreateRoutineScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              ex?.name ?? 'Unknown',
+                              ex?.name ?? 'Desconocido',
                               style: const TextStyle(
                                 color: AppColors.textPrimary,
                                 fontSize: 14,
@@ -291,7 +291,7 @@ class _CreateRoutineScreenState extends State<CreateRoutineScreen> {
                         children: [
                           const Expanded(
                             child: Text(
-                              'Add Exercises',
+                              'Añadir ejercicios',
                               style: TextStyle(
                                 color: AppColors.textPrimary,
                                 fontSize: 18,
@@ -327,7 +327,7 @@ class _CreateRoutineScreenState extends State<CreateRoutineScreen> {
                             fontSize: 14,
                           ),
                           decoration: const InputDecoration(
-                            hintText: 'Search exercises…',
+                            hintText: 'Buscar ejercicios…',
                             hintStyle: TextStyle(
                               color: AppColors.textMuted,
                               fontSize: 14,
@@ -397,14 +397,14 @@ class _CreateRoutineScreenState extends State<CreateRoutineScreen> {
   Future<void> _save() async {
     if (_nameController.text.trim().isEmpty) {
       context.showRFSnackBar(
-        'Please enter a routine name',
+        'Introduce un nombre para la rutina',
         type: RFSnackBarType.warning,
       );
       return;
     }
     if (_selectedIds.isEmpty) {
       context.showRFSnackBar(
-        'Please add at least one exercise',
+        'Añade al menos un ejercicio',
         type: RFSnackBarType.warning,
       );
       return;
@@ -512,7 +512,7 @@ class RoutineDetailScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        ex?.name ?? 'Unknown',
+                        ex?.name ?? 'Desconocido',
                         style: const TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 14,
@@ -541,7 +541,7 @@ class RoutineDetailScreen extends StatelessWidget {
         elevation: 0,
         icon: const Icon(Icons.play_arrow_rounded, color: Colors.white),
         label: const Text(
-          'Start Workout',
+          'Iniciar entrenamiento',
           style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
         ),
       ),
