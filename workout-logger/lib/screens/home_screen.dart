@@ -465,7 +465,7 @@ class _DashboardTab extends StatelessWidget {
                         Text(
                           streak == 0
                               ? 'Empieza tu racha hoy'
-                              : 'Keep it going — you\'re on a roll',
+                              : 'Sigue así: ¡vas por buen camino!',
                           style: TextStyle(fontFamily: 'Geist', 
                             fontSize: 13,
                             color: AppColors.textMuted,
@@ -1288,7 +1288,7 @@ class _WeeklyInsightsCardState extends State<_WeeklyInsightsCard> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'This Week\'s Insights',
+                  'Estadísticas de esta semana',
                   style: TextStyle(fontFamily: 'Geist', 
                     color: AppColors.textPrimary,
                     fontSize: 14,
