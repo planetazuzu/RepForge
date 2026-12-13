@@ -57,10 +57,10 @@ class _ExtendedLibraryDownloadState extends State<ExtendedLibraryDownload> {
             ),
             label: Text(
               _loading
-                  ? 'Downloading library…'
+                  ? 'Descargando biblioteca…'
                   : loaded
-                  ? 'Extended library available offline'
-                  : 'Download extended library',
+                  ? 'Biblioteca ampliada disponible sin conexión'
+                  : 'Descargar biblioteca ampliada',
             ),
           ),
           if (_error != null)
