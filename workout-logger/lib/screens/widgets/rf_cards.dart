@@ -258,7 +258,7 @@ class RecentSessionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dateStr = DateFormat('MMM d').format(session.date);
-    final timeStr = DateFormat('h:mm a').format(session.date);
+    final timeStr = DateFormat('HH:mm').format(session.date);
     final volume = session.totalVolume;
     final volStr = volume >= 1000
         ? '${(volume / 1000).toStringAsFixed(1)}k kg'
