@@ -369,7 +369,7 @@ class GeminiAiService extends ChangeNotifier
     String? imageMimeType,
   }) => streamCoachReply(
     userMessage: userMessage,
-    systemPrompt: 'Responde siempre en español, con terminología clara y natural. Mantén en inglés únicamente nombres oficiales de ejercicios o identificadores que deban coincidir con el catálogo.\\n\\n$systemPrompt',
+    systemPrompt: 'Responde siempre en español, con terminología clara y natural. Mantén en inglés únicamente nombres oficiales de ejercicios o identificadores que deban coincidir con el catálogo.\n\n$systemPrompt',
     history: history,
     tools: tools,
     onToolCall: onToolCall,
@@ -471,7 +471,7 @@ class GeminiAiService extends ChangeNotifier
       final data = await _generate(
         _makeBody(
           contents: [Content.text(userPrompt).toJson()],
-          system: 'Responde siempre en español. Mantén en inglés únicamente los identificadores técnicos, claves JSON y nombres oficiales de ejercicios cuando deban coincidir con el catálogo. Los valores descriptivos destinados al usuario deben estar en español.\\n\\n$systemPrompt',
+          system: 'Responde siempre en español. Mantén en inglés únicamente los identificadores técnicos, claves JSON y nombres oficiales de ejercicios cuando deban coincidir con el catálogo. Los valores descriptivos destinados al usuario deben estar en español.\n\n$systemPrompt',
           jsonMode: true,
         ),
       );
@@ -604,7 +604,10 @@ Required JSON schema (follow exactly):
     }
     try {
       final data = await _generate(
-        _makeBody(contents: [Content.text(context).toJson()], system: system),
+        _makeBody(
+          contents: [Content.text(context).toJson()],
+          system: 'Responde siempre en español, salvo que el usuario pida otro idioma. Conserva los nombres oficiales de ejercicios y los identificadores técnicos.\\n\\n$system',
+        ),
       );
       _recordRawUsage(data['usageMetadata'] as Map<String, dynamic>?);
       final text = _textFromResponse(data).trim();
