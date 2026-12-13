@@ -76,11 +76,11 @@ class DynamicChartSpec extends A2UiSpec<DynamicChartProps> {
           'component': 'DynamicChart',
           'props': {
             'type': 'line',
-            'title': 'Biceps vs Triceps Volume',
+            'title': 'Volumen de bíceps frente a tríceps',
             'labels': ['07-06', '07-09', '07-12'],
             'series': [
-              {'name': 'Biceps', 'values': [640, 720, 810]},
-              {'name': 'Triceps', 'values': [1200, 1150, 1290]},
+              {'name': 'Bíceps', 'values': [640, 720, 810]},
+              {'name': 'Tríceps', 'values': [1200, 1150, 1290]},
             ],
           },
         },
