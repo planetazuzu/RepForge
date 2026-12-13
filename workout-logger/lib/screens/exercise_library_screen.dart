@@ -49,7 +49,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
     final grouped = <String, List<Exercise>>{};
     for (final ex in filtered) {
       final muscle = ex.muscleActivations.isEmpty
-          ? provider.muscleProfileFor(ex.id,exercise:ex)?.primaryMuscle ?? 'Unknown'
+          ? provider.muscleProfileFor(ex.id,exercise:ex)?.primaryMuscle ?? 'Desconocido'
           : ex.primaryMuscle;
       grouped.putIfAbsent(muscle, () => []).add(ex);
     }
