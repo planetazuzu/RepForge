@@ -290,7 +290,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Could not read file: ${e.toString()}'),
+          content: Text('No se pudo leer el archivo: ${e.toString()}'),
           backgroundColor: AppTheme.error,
         ),
       );
@@ -351,21 +351,21 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
 
   void _requireField(Map<String, dynamic> map, String key, Type type) {
     if (!map.containsKey(key)) {
-      throw FormatException('Missing required field: "$key"');
+      throw FormatException('Falta el campo obligatorio: "$key"');
     }
     if (type == int && map[key] is! int) {
       throw FormatException(
-        '"$key" must be an integer, got ${map[key].runtimeType}',
+        '"$key" debe ser un número entero; se recibió ${map[key].runtimeType}',
       );
     }
     if (type == String && map[key] is! String) {
       throw FormatException(
-        '"$key" must be a string, got ${map[key].runtimeType}',
+        '"$key" debe ser texto; se recibió ${map[key].runtimeType}',
       );
     }
     if (type == List && map[key] is! List) {
       throw FormatException(
-        '"$key" must be an array, got ${map[key].runtimeType}',
+        '"$key" debe ser una lista; se recibió ${map[key].runtimeType}',
       );
     }
   }
@@ -386,7 +386,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Import failed: ${_shortError(e)}'),
+          content: Text('Error al importar: ${_shortError(e)}'),
           backgroundColor: AppTheme.error,
         ),
       );
