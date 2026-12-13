@@ -103,7 +103,7 @@ class ExerciseDetailsSheet extends StatelessWidget {
                         ),
                         if (exercise.isCustom) ...[
                           const RFChip(
-                            label: 'Custom',
+                            label: 'Personalizado',
                             small: true,
                             color: AppColors.warning,
                           ),
@@ -372,7 +372,7 @@ class ExerciseDetailsSheet extends StatelessWidget {
           style: TextStyle(color: AppColors.textPrimary),
         ),
         content: Text(
-          'Delete "${exercise.name}"? This cannot be undone.',
+          '¿Eliminar "${exercise.name}"? Esta acción no se puede deshacer.',
           style: const TextStyle(color: AppColors.textSoft),
         ),
         actions: [
