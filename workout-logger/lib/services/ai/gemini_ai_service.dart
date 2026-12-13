@@ -369,7 +369,7 @@ class GeminiAiService extends ChangeNotifier
     String? imageMimeType,
   }) => streamCoachReply(
     userMessage: userMessage,
-    systemPrompt: systemPrompt,
+    systemPrompt: 'Responde siempre en español, con terminología clara y natural. Mantén en inglés únicamente nombres oficiales de ejercicios o identificadores que deban coincidir con el catálogo.\\n\\n$systemPrompt',
     history: history,
     tools: tools,
     onToolCall: onToolCall,
@@ -471,7 +471,7 @@ class GeminiAiService extends ChangeNotifier
       final data = await _generate(
         _makeBody(
           contents: [Content.text(userPrompt).toJson()],
-          system: systemPrompt,
+          system: 'Responde siempre en español. Mantén en inglés únicamente los identificadores técnicos, claves JSON y nombres oficiales de ejercicios cuando deban coincidir con el catálogo. Los valores descriptivos destinados al usuario deben estar en español.\\n\\n$systemPrompt',
           jsonMode: true,
         ),
       );
@@ -576,11 +576,11 @@ Required JSON schema (follow exactly):
       return 'Add your Gemini API key in Profile → AI Features to unlock insights.';
     }
     const systemPrompt =
-        'You are a performance coach giving weekly training feedback for RepForge users. '
-        'Write 3–4 sentences in a conversational, encouraging tone. '
-        'Be specific — reference actual exercise names and numbers from the data. '
-        'Cover: biggest win, one thing to watch, one tip for next week. '
-        'No bullet points, no headers — natural flowing prose only.';
+        'Eres un entrenador de rendimiento que ofrece comentarios semanales sobre el entrenamiento a los usuarios de RepForge. '
+        'Escribe 3–4 frases en español, con un tono cercano y motivador. '
+        'Sé específico: menciona los nombres reales de los ejercicios y las cifras de los datos. '
+        'Incluye el mayor logro, un aspecto que conviene vigilar y un consejo para la semana siguiente. '
+        'No uses viñetas ni encabezados; escribe en prosa natural.';
     try {
       final data = await _generate(
         _makeBody(
@@ -590,7 +590,7 @@ Required JSON schema (follow exactly):
       );
       _recordRawUsage(data['usageMetadata'] as Map<String, dynamic>?);
       final text = _textFromResponse(data).trim();
-      return text.isNotEmpty ? text : 'No insights generated.';
+      return text.isNotEmpty ? text : 'No se han generado recomendaciones.';
     } catch (e) {
       return (e is AiFailure ? e : AiFailure.from(e)).message;
     }
