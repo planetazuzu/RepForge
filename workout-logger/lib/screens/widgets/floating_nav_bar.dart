@@ -11,9 +11,9 @@
 //
 // ```dart
 // const items = [
-//   FloatingNavItem(icon: Icons.home,   label: 'Home'),
-//   FloatingNavItem(icon: Icons.search, label: 'Search'),
-//   FloatingNavItem(icon: Icons.person, label: 'Profile'),
+//   FloatingNavItem(icon: Icons.home,   label: 'Inicio'),
+//   FloatingNavItem(icon: Icons.search, label: 'Buscar'),
+//   FloatingNavItem(icon: Icons.person, label: 'Perfil'),
 // ];
 //
 // FloatingNavBarScaffold(
