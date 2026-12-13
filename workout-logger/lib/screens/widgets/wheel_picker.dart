@@ -34,7 +34,7 @@ class WheelPickerField extends StatelessWidget {
         Expanded(
           flex: 14,
           child: _SingleWheel<double>(
-            label: 'WEIGHT',
+            label: 'PESO',
             unit: 'kg',
             color: AppColors.primary,
             value: weight,
@@ -52,7 +52,7 @@ class WheelPickerField extends StatelessWidget {
         Expanded(
           flex: 10,
           child: _SingleWheel<int>(
-            label: 'REPS',
+            label: 'REPETICIONES',
             unit: '',
             color: AppColors.secondary,
             value: reps,
