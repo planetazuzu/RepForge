@@ -112,14 +112,14 @@ class SessionDetailsSheet extends StatelessWidget {
               children: [
                 _ActionChip(
                   icon: Icons.edit_outlined,
-                  label: 'Edit',
+                  label: 'Editar',
                   color: AppColors.primary,
                   onTap: onEdit,
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 _ActionChip(
                   icon: Icons.delete_outline,
-                  label: 'Delete',
+                  label: 'Eliminar',
                   color: AppColors.error,
                   onTap: onDelete,
                 ),
@@ -136,7 +136,7 @@ class SessionDetailsSheet extends StatelessWidget {
             Expanded(
               child: _StatBannerBox(
                 value: '${session.exercises.length}',
-                label: 'Exercises',
+                label: 'Ejercicios',
                 color: AppColors.primary,
               ),
             ),
@@ -144,7 +144,7 @@ class SessionDetailsSheet extends StatelessWidget {
             Expanded(
               child: _StatBannerBox(
                 value: '$totalSets',
-                label: 'Sets',
+                label: 'Series',
                 color: AppColors.secondary,
               ),
             ),
@@ -160,7 +160,7 @@ class SessionDetailsSheet extends StatelessWidget {
         ),
 
         const SizedBox(height: AppSpacing.lg),
-        const RFSectionHeader('Exercises'),
+        const RFSectionHeader('Ejercicios'),
         if (session.importSource != null)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 8),
@@ -180,7 +180,7 @@ class SessionDetailsSheet extends StatelessWidget {
 
         if (session.displayNotes != null && session.displayNotes!.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.md),
-          const RFSectionHeader('Notes'),
+          const RFSectionHeader('Notas'),
           const SizedBox(height: AppSpacing.sm),
           Container(
             width: double.infinity,
@@ -311,7 +311,7 @@ class _ExerciseDetailCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsProvider>();
     final exercise = provider.getExercise(log.exerciseId);
-    final name = exercise?.name ?? 'Unknown Exercise';
+    final name = exercise?.name ?? 'Ejercicio desconocido';
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
