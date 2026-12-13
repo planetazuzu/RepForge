@@ -40,8 +40,8 @@ class FilterChipsSpec extends A2UiSpec<FilterChipsProps> {
         example: {
           'component': 'FilterChips',
           'props': {
-            'options': ['7 days', '30 days', '90 days'],
-            'activeOption': '30 days',
+            'options': ['7 días', '30 días', '90 días'],
+            'activeOption': '30 días',
           },
         },
       );
