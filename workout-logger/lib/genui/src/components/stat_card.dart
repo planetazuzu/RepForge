@@ -69,10 +69,10 @@ class StatCardSpec extends A2UiSpec<StatCardProps> {
         example: {
           'component': 'StatCard',
           'props': {
-            'title': 'Weekly Volume',
+            'title': 'Volumen semanal',
             'value': 12400,
             'unit': 'kg',
-            'subtitle': 'Last 7 days',
+            'subtitle': 'Últimos 7 días',
             'trend': 'up',
           },
         },
