@@ -59,17 +59,17 @@ void main() {
     final controller = _Controller();
     addTearDown(controller.dispose);
     await _mount(tester, controller);
-    await tester.tap(find.text('Start pairing'));
+    await tester.tap(find.text('Iniciar vinculación'));
     await tester.pumpAndSettle();
     expect(controller.starts, isEmpty);
     expect(find.textContaining('model provider'), findsOneWidget);
-    await tester.ensureVisible(find.text('Save activity as a chat'));
-    await tester.tap(find.text('Save activity as a chat'));
-    await tester.tap(find.text('Allow and start'));
+    await tester.ensureVisible(find.text('Guardar actividad como chat'));
+    await tester.tap(find.text('Guardar actividad como chat'));
+    await tester.tap(find.text('Permitir e iniciar'));
     await tester.pumpAndSettle();
     expect(controller.starts, [true]);
-    expect(find.text('Copy pairing code'), findsOneWidget);
-    await tester.tap(find.text('Stop pairing'));
+    expect(find.text('Copiar código de vinculación'), findsOneWidget);
+    await tester.tap(find.text('Detener vinculación'));
     await tester.pumpAndSettle();
     expect(controller.isActive, isFalse);
   });
@@ -87,11 +87,11 @@ void main() {
         ];
       addTearDown(controller.dispose);
       await _mount(tester, controller);
-      await tester.tap(find.text('Review change'));
+      await tester.tap(find.text('Revisar cambio'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Pull day'), findsOneWidget);
       expect(controller.decisions, isEmpty);
-      await tester.tap(find.text('Decline change'));
+      await tester.tap(find.text('Rechazar cambio'));
       await tester.pumpAndSettle();
       expect(controller.decisions, [('one', false)]);
     },
@@ -110,7 +110,7 @@ void main() {
     );
     await _mount(tester, controller);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('MCP activity'));
+    await tester.tap(find.text('Actividad MCP'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Summer training'), findsNothing);
     await tester.tap(find.text('Completed'));
@@ -135,10 +135,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('API Key Required'), findsOneWidget);
+      expect(find.text('Se necesita una clave de API'), findsOneWidget);
       await tester.tap(find.byTooltip('Past conversations'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('MCP activity'));
+      await tester.tap(find.text('Actividad MCP'));
       await tester.pumpAndSettle();
 
       await controller.activity.recordReport(
@@ -154,7 +154,7 @@ void main() {
         },
       );
       await tester.pumpAndSettle();
-      expect(find.text('Desktop AI · Read-only'), findsOneWidget);
+      expect(find.text('IA de escritorio · Solo lectura'), findsOneWidget);
       expect(find.text('Pull-up progression'), findsOneWidget);
       expect(find.byType(A2UiRenderer), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
