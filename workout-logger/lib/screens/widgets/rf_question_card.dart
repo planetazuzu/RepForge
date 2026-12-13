@@ -74,7 +74,7 @@ class _RFQuestionCardState extends State<RFQuestionCard> {
                   size: 14, color: AppColors.secondary),
               const SizedBox(width: AppSpacing.xs),
               Text(
-                'QUICK QUESTIONS',
+                'PREGUNTAS RÁPIDAS',
                 style: TextStyle(fontFamily: 'Geist', 
                   fontSize: 10,
                   fontWeight: FontWeight.w700,
@@ -112,7 +112,7 @@ class _RFQuestionCardState extends State<RFQuestionCard> {
           SizedBox(
             width: double.infinity,
             child: GlowButton(
-              label: 'Continue',
+              label: 'Continuar',
               onPressed: _submit,
             ),
           ),
@@ -171,7 +171,7 @@ class _QuestionBlock extends StatelessWidget {
               color: AppColors.textPrimary,
             ),
             decoration: InputDecoration(
-              hintText: 'Or type your own answer…',
+              hintText: 'O escribe tu propia respuesta…',
               hintStyle: TextStyle(fontFamily: 'Geist', 
                 fontSize: 12,
                 color: AppColors.textFaint,
