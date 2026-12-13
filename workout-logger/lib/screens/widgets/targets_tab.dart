@@ -30,8 +30,8 @@ class TargetsTab extends StatelessWidget {
       body: targets.isEmpty
           ? RFEmptyState(
               icon: Icons.flag_rounded,
-              title: 'No Targets Set',
-              subtitle: 'Set a goal to track your progress',
+              title: 'No hay objetivos definidos',
+              subtitle: 'Define una meta para seguir tu progreso',
             )
           : SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
@@ -47,7 +47,7 @@ class TargetsTab extends StatelessWidget {
                   _SummaryHeader(active: active, completed: completed),
                   const SizedBox(height: AppSpacing.md),
                   if (active.isNotEmpty) ...[
-                    const RFSectionHeader('Active'),
+                    const RFSectionHeader('Activo'),
                     ...active.map(
                       (t) => _TargetCardWithAi(
                         target: t,
@@ -59,7 +59,7 @@ class TargetsTab extends StatelessWidget {
                   ],
                   if (completed.isNotEmpty) ...[
                     const SizedBox(height: AppSpacing.md),
-                    const RFSectionHeader('Completed'),
+                    const RFSectionHeader('Completado'),
                     ...completed.map(
                       (t) => TargetCard(
                         target: t,
@@ -79,7 +79,7 @@ class TargetsTab extends StatelessWidget {
           elevation: 0,
           icon: const Icon(Icons.add_rounded, color: Colors.white),
           label: Text(
-            'New Target',
+            'Nuevo objetivo',
             style: TextStyle(fontFamily: 'Geist', 
               color: Colors.white,
               fontWeight: FontWeight.w700,
@@ -210,9 +210,9 @@ class _TargetCardWithAiState extends State<_TargetCardWithAi> {
   }
 
   String get _statusWord {
-    if (widget.target.isCompleted) return 'Done';
-    if (!_isStalled) return 'On track';
-    return 'Stalled';
+    if (widget.target.isCompleted) return 'Hecho';
+    if (!_isStalled) return 'En buen camino';
+    return 'Estancado';
   }
 
   Color get _statusColor {
@@ -372,7 +372,7 @@ class _TargetCardWithAiState extends State<_TargetCardWithAi> {
                 children: [
                   Expanded(
                     child: OutlineGlowButton(
-                      label: 'Why am I stuck?',
+                      label: '¿Por qué no avanzo?',
                       icon: Icons.auto_awesome_rounded,
                       color: AppColors.warning,
                       fullWidth: true,
@@ -382,7 +382,7 @@ class _TargetCardWithAiState extends State<_TargetCardWithAi> {
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   OutlineGlowButton(
-                    label: 'Ask Coach',
+                    label: 'Preguntar al entrenador',
                     icon: Icons.chat_bubble_outline_rounded,
                     color: AppColors.secondary,
                     small: true,
@@ -410,7 +410,7 @@ class _TargetCardWithAiState extends State<_TargetCardWithAi> {
                             size: 12, color: AppColors.warning),
                         const SizedBox(width: 4),
                         Text(
-                          'AI Tip',
+                          'Consejo de IA',
                           style: TextStyle(fontFamily: 'Geist', 
                             color: AppColors.warning,
                             fontSize: 11,
@@ -432,7 +432,7 @@ class _TargetCardWithAiState extends State<_TargetCardWithAi> {
                     GestureDetector(
                       onTap: _openCoach,
                       child: Text(
-                        'Continue in Coach →',
+                        'Continuar con el entrenador →',
                         style: TextStyle(fontFamily: 'Geist', 
                           color: AppColors.secondary,
                           fontSize: 11,
@@ -468,9 +468,9 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
   String? _suggestionText;
 
   static const _types = [
-    ('weight', 'Max Weight'),
-    ('reps', 'Max Reps'),
-    ('volume', 'Volume'),
+    ('weight', 'Peso máximo'),
+    ('reps', 'Repeticiones máximas'),
+    ('volume', 'Volumen'),
   ];
 
   @override
@@ -544,7 +544,7 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
             ),
           ),
           Text(
-            'New Target',
+            'Nuevo objetivo',
             style: TextStyle(fontFamily: 'Geist', 
               color: AppColors.textPrimary,
               fontSize: 20,
@@ -554,7 +554,7 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
           const SizedBox(height: AppSpacing.lg),
 
           Text(
-            'EXERCISE',
+            'EJERCICIO',
             style: TextStyle(fontFamily: 'Geist', 
               color: AppColors.textMuted,
               fontSize: 10,
@@ -576,7 +576,7 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
                 isExpanded: true,
                 dropdownColor: AppColors.cardHigh,
                 hint: Text(
-                  'Select exercise…',
+                  'Seleccionar ejercicio…',
                   style: TextStyle(fontFamily: 'Geist', 
                     color: AppColors.textMuted,
                     fontSize: 14,
@@ -604,7 +604,7 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
 
           const SizedBox(height: AppSpacing.md),
           Text(
-            'TARGET TYPE',
+            'TIPO DE OBJETIVO',
             style: TextStyle(fontFamily: 'Geist', 
               color: AppColors.textMuted,
               fontSize: 10,
@@ -658,7 +658,7 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
 
           const SizedBox(height: AppSpacing.md),
           Text(
-            'TARGET VALUE',
+            'VALOR DEL OBJETIVO',
             style: TextStyle(fontFamily: 'Geist', 
               color: AppColors.textMuted,
               fontSize: 10,
@@ -709,7 +709,7 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
                         size: 13, color: AppColors.primary),
                     const SizedBox(width: 5),
                     Text(
-                      'Suggest a target based on my progress',
+                      'Sugerir un objetivo según mi progreso',
                       style: TextStyle(fontFamily: 'Geist', 
                         color: AppColors.primary,
                         fontSize: 12,
@@ -753,7 +753,7 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
 
           const SizedBox(height: AppSpacing.lg),
           GlowButton(
-            label: 'Create Target',
+            label: 'Crear objetivo',
             icon: Icons.flag_rounded,
             onPressed: _isSubmitting ? null : _submit,
             fullWidth: true,
@@ -768,7 +768,7 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
     if (_selectedExerciseId == null || _valueController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please fill all fields'),
+          content: Text('Completa todos los campos'),
           backgroundColor: AppColors.cardHigh,
         ),
       );
@@ -778,7 +778,7 @@ class _CreateTargetSheetState extends State<_CreateTargetSheet> {
     if (value == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Invalid target value'),
+          content: Text('Valor de objetivo no válido'),
           backgroundColor: AppColors.error,
         ),
       );
