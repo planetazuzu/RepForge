@@ -23,7 +23,7 @@ class AgentChangeDetails extends StatelessWidget {
       final target =
           provider?.programManager.getProgramById(id ?? '')?.name ??
           id ??
-          'Unknown program';
+          'Programa desconocido';
       final prior =
           provider?.programManager.getProgramById(expected ?? '')?.name ??
           expected;
