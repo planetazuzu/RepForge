@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
@@ -102,6 +103,7 @@ void main() async {
   DebugLogBuffer.attach();
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('es');
+  Intl.defaultLocale = 'es';
   final previousErrorHandler = FlutterError.onError;
   FlutterError.onError = (details) {
     DebugLogBuffer.instance.write(
