@@ -33,7 +33,7 @@ class SessionDetailsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsProvider>();
     final dateStr = DateFormat("EEEE, d 'de' MMMM 'de' yyyy").format(session.date);
-    final timeStr = DateFormat('h:mm a').format(session.date);
+    final timeStr = DateFormat('HH:mm').format(session.date);
     final totalSets = session.exercises.fold<int>(
       0,
       (s, e) => s + e.sets.length,
