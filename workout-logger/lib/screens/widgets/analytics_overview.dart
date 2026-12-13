@@ -676,7 +676,7 @@ class _FrequencyGrid extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: weeks.entries.map((e) {
               final count = e.value;
-              final label = e.key == 0 ? 'Esta sem.' : '${e.key} wk';
+              final label = e.key == 0 ? 'Esta sem.' : '${e.key} sem.';
               final active = count > 0;
               return Column(
                 children: [
