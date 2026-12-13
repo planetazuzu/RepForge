@@ -28,7 +28,7 @@ A machine-generated translation is not considered reviewed. Only `reviewed` Span
 - Repository: https://github.com/rfivesix/OpenExerciseDB
 - Data license: CC BY-SA 4.0; build tooling is MIT.
 - Its stable release publishes a SQLite catalogue and manifest. The 2026-12-02 `catalog-stable` release reports 868 active exercises and Spanish text coverage for all active records; Spanish is marked as machine-produced in that release.
-- Import the exercise data only after pinning a release/commit. Preserve upstream IDs, per-record provenance and attribution. Treat Spanish machine translations as `machine`, not `reviewed`.
+- Import the exercise data with `catalogues/import_openexercisedb.py`, pinned to content version `202612021235`. The script downloads the release SQLite artifact, validates the content/schema version, and exports original + Spanish text, instructions, muscle roles, equipment, classification and per-record license metadata into `openexercisedb-v1.json`. Preserve upstream IDs, per-record provenance and attribution. Treat Spanish machine translations as `machine`, not `reviewed`. The generated queue includes `pending`, `machine`, and `needs_review` records.
 - Any adaptations of CC BY-SA data must retain attribution and comply with the share-alike terms. Do not copy images/media unless their individual licenses are verified.
 
 ### wger
@@ -59,7 +59,7 @@ A machine-generated translation is not considered reviewed. Only `reviewed` Span
 
 ## Translation-agent queue
 
-Generate the queue from records where Spanish text is missing or has status `pending`/ `machine`. Include:
+Generate the queue from records where Spanish text is missing or has status `pending`, `machine`, or `needs_review`. Include:
 
 - RepForge ID and source ID;
 - original name, language and source text;
@@ -73,3 +73,8 @@ The agent must translate into natural Spanish used in Spain, preserve meaningful
 ## Release gate
 
 Before publishing an imported source, validate schema, unique namespaced IDs, source version pinning, license/attribution completeness, Spanish status, duplicate aliases and exercise-model compatibility. Run formatter, analyzer and relevant tests. Do not claim the catalogue is ready until those checks have passed.
+
+
+## Integration boundary
+
+OpenExerciseDB's role-based muscle targets are not Fitify's 1–10 resistance/stretch intensity scores. Never coerce primary/secondary roles into invented percentages or intensities. The generated JSON is the canonical import artifact; runtime integration must extend the app exercise model and persistence to retain muscle roles, equipment, tracking type, descriptions, instructions, source identity and translation status. Until that is implemented, do not claim that OpenExerciseDB exercises are already available in workout selection.
