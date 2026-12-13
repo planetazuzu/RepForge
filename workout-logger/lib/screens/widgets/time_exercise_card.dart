@@ -258,7 +258,7 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         title: const Text(
-          'Set Duration (seconds)',
+          'Establecer duración (segundos)',
           style: TextStyle(color: AppColors.textPrimary, fontSize: 18),
         ),
         content: TextField(
@@ -285,7 +285,7 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(null),
-            child: const Text('Cancel', style: TextStyle(color: AppColors.textSoft)),
+            child: const Text('Cancelar', style: TextStyle(color: AppColors.textSoft)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -293,7 +293,7 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
               Navigator.of(ctx).pop(val);
             },
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
-            child: const Text('Set', style: TextStyle(color: Colors.white)),
+            child: const Text('Establecer', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -352,7 +352,7 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
                 child: Row(
                   children: [
                     _ModeChip(
-                      label: 'Stopwatch',
+                      label: 'Cronómetro',
                       icon: Icons.timer_outlined,
                       active: _mode == TimeTrackMode.stopwatch,
                       onTap: () {
@@ -368,7 +368,7 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
                       },
                     ),
                     _ModeChip(
-                      label: 'Countdown',
+                      label: 'Cuenta atrás',
                       icon: Icons.hourglass_bottom_rounded,
                       active: _mode == TimeTrackMode.timer,
                       onTap: () {
@@ -388,7 +388,7 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
               ),
               IconButton(
                 icon: const Icon(Icons.edit_outlined, size: 20, color: AppColors.textMuted),
-                tooltip: 'Set duration manually',
+                tooltip: 'Establecer duración manualmente',
                 onPressed: _isRunning ? null : _editDurationManually,
               ),
             ],
@@ -463,8 +463,8 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
                       ),
                       Text(
                         _mode == TimeTrackMode.stopwatch
-                            ? (_isRunning ? 'HOLDING...' : 'HOLD TIME')
-                            : (_isRunning ? 'COUNTING DOWN' : 'TARGET TIME'),
+                            ? (_isRunning ? 'HOLDING...' : 'TIEMPO DE AGUANTE')
+                            : (_isRunning ? 'CUENTA ATRÁS' : 'TIEMPO OBJETIVO'),
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
@@ -487,14 +487,14 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
             children: [
               RFIconButton(
                 icon: Icons.remove_rounded,
-                tooltip: '-5 seconds',
+                tooltip: '-5 segundos',
                 size: 44,
                 onTap: () => _adjustSeconds(-5),
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: GlowButton(
-                  label: _isRunning ? 'Pause' : 'Start',
+                  label: _isRunning ? 'Pausar' : 'Iniciar',
                   icon: _isRunning ? Icons.pause_rounded : Icons.play_arrow_rounded,
                   onPressed: _mode == TimeTrackMode.stopwatch ? _toggleStopwatch : _toggleTimer,
                 ),
@@ -502,14 +502,14 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
               const SizedBox(width: AppSpacing.md),
               RFIconButton(
                 icon: Icons.add_rounded,
-                tooltip: '+5 seconds',
+                tooltip: '+5 segundos',
                 size: 44,
                 onTap: () => _adjustSeconds(5),
               ),
               const SizedBox(width: AppSpacing.xs),
               RFIconButton(
                 icon: Icons.replay_rounded,
-                tooltip: 'Reset',
+                tooltip: 'Reiniciar',
                 size: 44,
                 onTap: _mode == TimeTrackMode.stopwatch ? _resetStopwatch : _resetTimer,
               ),
@@ -525,7 +525,7 @@ class _TimeExerciseCardState extends State<TimeExerciseCard> {
               const SizedBox(width: AppSpacing.xs),
               const Expanded(
                 child: Text(
-                  'Added Weight (Optional)',
+                  'Peso añadido (opcional)',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12, color: AppColors.textSoft, fontWeight: FontWeight.w500),
                 ),
