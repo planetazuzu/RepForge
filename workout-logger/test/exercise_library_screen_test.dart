@@ -47,7 +47,7 @@ void main() {
 
       // Assert
       expect(find.byIcon(Icons.search_rounded), findsOneWidget);
-      expect(find.text('Search exercises…'), findsOneWidget);
+      expect(find.text('Buscar ejercicios…'), findsOneWidget);
     });
 
     testWidgets('should display FAB to add custom exercise', (tester) async {
@@ -104,7 +104,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert - Should find the Custom tag
-      expect(find.text('Custom'), findsOneWidget);
+      expect(find.text('Personalizado'), findsOneWidget);
     });
 
     testWidgets('should display custom exercise count in header when present', (
@@ -170,7 +170,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert - Should show All filter and some muscle groups
-      expect(find.text('All'), findsOneWidget);
+      expect(find.text('Todos'), findsOneWidget);
     });
 
     testWidgets('should navigate to add screen when FAB is tapped', (
@@ -190,7 +190,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert - Should navigate to AddCustomExerciseScreen
-      expect(find.text('New Exercise'), findsOneWidget);
+      expect(find.text('Nuevo ejercicio'), findsOneWidget);
     });
   });
 
@@ -250,9 +250,9 @@ void main() {
       await tester.pumpAndSettle();
 
       // Assert - Should show confirmation dialog
-      expect(find.text('Delete Exercise?'), findsOneWidget);
-      expect(find.text('Cancel'), findsOneWidget);
-      expect(find.text('Delete'), findsWidgets);
+      expect(find.text('¿Eliminar ejercicio?'), findsOneWidget);
+      expect(find.text('Cancelar'), findsOneWidget);
+      expect(find.text('Eliminar'), findsWidgets);
     });
 
     testWidgets('should delete exercise when Delete is confirmed', (
@@ -275,7 +275,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap Delete in dialog
-      await tester.tap(find.widgetWithText(TextButton, 'Delete'));
+      await tester.tap(find.widgetWithText(TextButton, 'Eliminar'));
       await tester.pumpAndSettle();
 
       // Assert - Exercise should be removed
@@ -302,7 +302,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap Cancel
-      await tester.tap(find.text('Cancel'));
+      await tester.tap(find.text('Cancelar'));
       await tester.pumpAndSettle();
 
       // Assert - Exercise should still exist
