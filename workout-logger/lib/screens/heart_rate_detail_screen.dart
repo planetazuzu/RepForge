@@ -84,7 +84,7 @@ class _HeartRateDetailScreenState extends State<HeartRateDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return HealthDetailShell(
-      title: 'Heart rate',
+      title: 'Frecuencia cardíaca',
       icon: Icons.favorite_rounded,
       iconColor: AppColors.accent,
       dateLabel: _dateLabel,
@@ -123,13 +123,13 @@ class _DayBody extends StatelessWidget {
       children: [
         Row(
           children: [
-            _Pill(label: 'Resting', value: snapshot.restingBpm?.toString() ?? '—', color: AppColors.secondary),
+            _Pill(label: 'En reposo', value: snapshot.restingBpm?.toString() ?? '—', color: AppColors.secondary),
             const SizedBox(width: 6),
-            _Pill(label: 'Min', value: '${snapshot.minBpm}', color: AppColors.textMuted),
+            _Pill(label: 'Mín.', value: '${snapshot.minBpm}', color: AppColors.textMuted),
             const SizedBox(width: 6),
-            _Pill(label: 'Max', value: '${snapshot.maxBpm}', color: AppColors.accent),
+            _Pill(label: 'Máx.', value: '${snapshot.maxBpm}', color: AppColors.accent),
             const SizedBox(width: 6),
-            _Pill(label: 'Avg', value: '${snapshot.avgBpm.round()}', color: AppColors.primary),
+            _Pill(label: 'Media', value: '${snapshot.avgBpm.round()}', color: AppColors.primary),
           ],
         ),
         const SizedBox(height: 12),
@@ -142,7 +142,7 @@ class _DayBody extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'All-day heart rate · 30-min bars',
+                    'Frecuencia cardíaca diaria · intervalos de 30 min',
                     style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 11, letterSpacing: 0.3),
                   ),
                   Text('bpm', style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 11)),
@@ -154,8 +154,8 @@ class _DayBody extends StatelessWidget {
               Wrap(
                 spacing: 12,
                 children: [
-                  _legend('Min–max', AppColors.secondary),
-                  _legendDash('Resting', AppColors.secondary),
+                  _legend('Mín.–máx.', AppColors.secondary),
+                  _legendDash('En reposo', AppColors.secondary),
                 ],
               ),
             ],
@@ -205,11 +205,11 @@ class _AggBody extends StatelessWidget {
       children: [
         Row(
           children: [
-            _Pill(label: 'Avg resting', value: avgRest?.toString() ?? '—', color: AppColors.secondary),
+            _Pill(label: 'Media en reposo', value: avgRest?.toString() ?? '—', color: AppColors.secondary),
             const SizedBox(width: 6),
-            _Pill(label: 'Min', value: mn?.toString() ?? '—', color: AppColors.textMuted),
+            _Pill(label: 'Mín.', value: mn?.toString() ?? '—', color: AppColors.textMuted),
             const SizedBox(width: 6),
-            _Pill(label: 'Max', value: mx?.toString() ?? '—', color: AppColors.accent),
+            _Pill(label: 'Máx.', value: mx?.toString() ?? '—', color: AppColors.accent),
           ],
         ),
         const SizedBox(height: 12),
@@ -228,9 +228,9 @@ class _AggBody extends StatelessWidget {
               Wrap(
                 spacing: 12,
                 children: [
-                  _legend('Min–max', AppColors.primary),
-                  _legend('Resting', AppColors.secondary),
-                  _legend('Workout day', AppColors.accent),
+                  _legend('Mín.–máx.', AppColors.primary),
+                  _legend('En reposo', AppColors.secondary),
+                  _legend('Día de entrenamiento', AppColors.accent),
                 ],
               ),
             ],
