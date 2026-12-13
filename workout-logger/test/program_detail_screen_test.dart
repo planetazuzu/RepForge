@@ -110,8 +110,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(WorkoutFlowScreen), findsOneWidget);
-      expect(find.textContaining('120s rest'), findsOneWidget);
-      expect(find.textContaining('45s rest'), findsNothing);
+      expect(find.textContaining('Descanso: 120 s'), findsOneWidget);
+      expect(find.textContaining('Descanso: 45 s'), findsNothing);
     });
   });
 }
