@@ -232,7 +232,7 @@ class _TargetCardWithAiState extends State<_TargetCardWithAi> {
         'Target: ${t.targetValue} ${settings.unitLabel} (${t.targetType})\n'
         'Current: ${t.currentValue.toStringAsFixed(1)} ${settings.unitLabel} '
         '(${t.progressPercentage.toStringAsFixed(0)}%)\n'
-        'Estimated completion: ${t.estimatedCompletionDate != null ? DateFormat('MMM d, y').format(t.estimatedCompletionDate!) : "unknown — no growth trend"}\n'
+        'Estimated completion: ${t.estimatedCompletionDate != null ? DateFormat('d MMM y').format(t.estimatedCompletionDate!) : "unknown — no growth trend"}\n'
         '${widget.growthModel != null ? "Growth slope: ${widget.growthModel!.slope.toStringAsFixed(2)} per session, R² ${(widget.growthModel!.r2 * 100).toStringAsFixed(0)}%" : "No growth model yet."}';
 
     const system =
@@ -260,7 +260,7 @@ class _TargetCardWithAiState extends State<_TargetCardWithAi> {
     final t = widget.target;
     final pct = t.progressPercentage.clamp(0.0, 100.0);
     final etaStr = t.estimatedCompletionDate != null
-        ? DateFormat('MMM d, y').format(t.estimatedCompletionDate!)
+        ? DateFormat('d MMM y').format(t.estimatedCompletionDate!)
         : null;
 
     return Container(
