@@ -104,7 +104,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
               ),
               RFBottomBar(
                 child: GlowButton(
-                  label: 'Done',
+                  label: 'Listo',
                   icon: Icons.check_rounded,
                   onPressed: () =>
                       Navigator.of(context).popUntil((r) => r.isFirst),
@@ -181,7 +181,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
               child: StatGridCard(
                 icon: Icons.timer_outlined,
                 value: '${duration}m',
-                label: 'Duration',
+                label: 'Duración',
                 color: AppColors.secondary,
               ),
             ),
@@ -226,7 +226,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const RFSectionHeader('New personal records'),
+        const RFSectionHeader('Nuevos récords personales'),
         const SizedBox(height: AppSpacing.sm),
         ...prs.map((pr) {
           final name = provider.getExerciseName(pr.exerciseId);
@@ -234,7 +234,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
             final (label, color) = switch (t) {
               'weight' => ('Mejor peso', AppColors.warning),
               'reps' => ('Mejores repeticiones', AppColors.secondary),
-              'duration' => ('Best Hold', AppColors.cyan),
+              'duration' => ('Mejor tiempo de aguante', AppColors.cyan),
               _ => ('Mejor volumen', AppColors.success),
             };
             return RFChip(label: label, color: color);
@@ -290,7 +290,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const RFSectionHeader('Muscles trained'),
+        const RFSectionHeader('Músculos trabajados'),
         const SizedBox(height: AppSpacing.sm),
         Wrap(
           spacing: 6,
@@ -312,7 +312,7 @@ class WorkoutSummaryScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const RFSectionHeader('Exercise breakdown'),
+        const RFSectionHeader('Desglose de ejercicios'),
         const SizedBox(height: AppSpacing.sm),
         ...session.exercises.map(
           (log) => _ExerciseSummaryRow(
