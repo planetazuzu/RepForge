@@ -91,7 +91,7 @@ class _SleepDetailScreenState extends State<SleepDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return HealthDetailShell(
-      title: 'Sleep',
+      title: 'Sueño',
       icon: Icons.nightlight_round,
       iconColor: kSleepStageColors['rem']!,
       dateLabel: _dateLabel,
@@ -198,11 +198,11 @@ class _AggBody extends StatelessWidget {
             spacing: 12,
             runSpacing: 4,
             children: [
-              _legend('Deep', kSleepStageColors['deep']!),
+              _legend('Profundo', kSleepStageColors['deep']!),
               _legend('REM', kSleepStageColors['rem']!),
-              _legend('Light', kSleepStageColors['light']!),
-              _legendDash('8h goal', kSleepStageColors['awake']!),
-              _legend('Workout day', AppColors.accent),
+              _legend('Ligero', kSleepStageColors['light']!),
+              _legendDash('Objetivo: 8 h', kSleepStageColors['awake']!),
+              _legend('Día de entrenamiento', AppColors.accent),
             ],
           ),
         ],
