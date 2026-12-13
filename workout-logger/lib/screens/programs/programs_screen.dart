@@ -106,7 +106,7 @@ class ProgramsScreen extends StatelessWidget {
           icon: Icons.download_rounded,
         ),
         RFAction(
-          label: 'Generate with AI',
+          label: 'Generar con IA',
           description: 'Optional; requires a configured AI key.',
           value: 'ai',
           icon: Icons.auto_awesome_rounded,
@@ -129,7 +129,7 @@ class ProgramsScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: AppSpacing.xxl),
       child: RFEmptyState(
         icon: Icons.calendar_month_rounded,
-        title: 'No Training Programs',
+        title: 'No hay programas de entrenamiento',
         subtitle: 'Create a plan or import one to get started. AI is optional.',
       ),
     );
@@ -444,7 +444,7 @@ class _NextWorkout extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        resume ? 'Workout in progress' : 'Next workout',
+        resume ? 'Entrenamiento en curso' : 'Próximo entrenamiento',
         style: const TextStyle(color: AppColors.textSoft),
       ),
       const SizedBox(height: AppSpacing.xs),
@@ -476,7 +476,7 @@ class _NextWorkout extends StatelessWidget {
             padding: const EdgeInsets.all(AppSpacing.md),
           ),
           label: Text(
-            resume ? 'Reanudar entrenamiento' : 'Start next workout',
+            resume ? 'Reanudar entrenamiento' : 'Iniciar el próximo entrenamiento',
             textAlign: TextAlign.center,
           ),
           icon: const Icon(Icons.play_arrow_rounded),
