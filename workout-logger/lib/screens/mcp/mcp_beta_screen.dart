@@ -41,7 +41,7 @@ class _McpBetaScreenState extends State<McpBetaScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: const Text('Allow desktop Coach access?'),
+          title: const Text('¿Permitir el acceso del entrenador desde el escritorio?'),
           scrollable: true,
           insetPadding: const EdgeInsets.all(AppSpacing.md),
           constraints: const BoxConstraints(minWidth: 280, maxWidth: 520),
@@ -57,7 +57,7 @@ class _McpBetaScreenState extends State<McpBetaScreen> {
               const SizedBox(height: AppSpacing.sm),
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Save activity as a chat'),
+                title: const Text('Guardar actividad como chat'),
                 subtitle: const Text(
                   'Read desktop reports, charts, and tool activity in AI Coach.',
                 ),
@@ -70,11 +70,11 @@ class _McpBetaScreenState extends State<McpBetaScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: const Text('Cancelar'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, saveActivity),
-              child: const Text('Allow and start'),
+              child: const Text('Permitir e iniciar'),
             ),
           ],
         ),
@@ -130,11 +130,11 @@ class _McpBetaScreenState extends State<McpBetaScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Decline change'),
+              child: const Text('Rechazar cambio'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Approve change'),
+              child: const Text('Aprobar cambio'),
             ),
           ],
         ),
@@ -157,7 +157,7 @@ class _McpBetaScreenState extends State<McpBetaScreen> {
     final controller = context.watch<McpBetaController>();
     final approvals = controller.pendingApprovals;
     return Scaffold(
-      appBar: AppBar(title: const Text('Desktop AI access (beta)')),
+      appBar: AppBar(title: const Text('Acceso a IA de escritorio (beta)')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 680),
@@ -210,7 +210,7 @@ class _McpPairingSection extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text('Live pairing', style: Theme.of(context).textTheme.titleLarge),
+      Text('Vinculación activa', style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: AppSpacing.sm),
       const Text(
         'Use RepForge in Codex, Claude Code, or Antigravity through '
@@ -232,11 +232,11 @@ class _McpPairingSection extends StatelessWidget {
               FilledButton.icon(
                 onPressed: busy ? null : () => onCopy(code!),
                 icon: const Icon(Icons.copy_outlined),
-                label: const Text('Copy pairing code'),
+                label: const Text('Copiar código de vinculación'),
               ),
             OutlinedButton(
               onPressed: busy ? null : onStop,
-              child: const Text('Stop pairing'),
+              child: const Text('Detener vinculación'),
             ),
           ],
         ),
@@ -272,7 +272,7 @@ class _McpApprovalsSection extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       const SizedBox(height: AppSpacing.lg),
-      Text('Changes to review', style: Theme.of(context).textTheme.titleLarge),
+      Text('Cambios pendientes de revisión', style: Theme.of(context).textTheme.titleLarge),
       for (final approval in approvals)
         ListTile(
           leading: const Icon(Icons.fact_check_outlined),
@@ -280,7 +280,7 @@ class _McpApprovalsSection extends StatelessWidget {
           title: Text(agentChangeTitle(approval.tool)),
           trailing: TextButton(
             onPressed: () => onReview(approval),
-            child: const Text('Review change'),
+            child: const Text('Revisar cambio'),
           ),
         ),
     ],
@@ -298,7 +298,7 @@ class _McpActivitySection extends StatelessWidget {
     children: [
       const SizedBox(height: AppSpacing.lg),
       Text(
-        'Saved activity chats',
+        'Chats de actividad guardados',
         style: Theme.of(context).textTheme.titleLarge,
       ),
       ListenableBuilder(
