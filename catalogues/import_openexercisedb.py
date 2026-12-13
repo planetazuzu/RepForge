@@ -83,6 +83,9 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
     connection = sqlite3.connect(f"file:{database.resolve()}?mode=ro", uri=True)
     connection.row_factory = sqlite3.Row
     try:
+        integrity = connection.execute("PRAGMA quick_check").fetchone()[0]
+        if integrity != "ok":
+            raise ValueError(f"SQLite integrity check failed: {integrity}")
         metadata = {
             row["key"]: row["value"]
             for row in rows(connection, "SELECT key, value FROM metadata")
@@ -100,6 +103,8 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
             raise ValueError(f"Unsupported OpenExerciseDB schema version: {schema_version}")
 
         exercises = rows(connection, "SELECT * FROM exercises ORDER BY id")
+        if len(exercises) < 500:
+            raise ValueError(f"Unexpectedly small exercise catalogue: {len(exercises)}")
         records: list[dict] = []
         translation_queue: list[dict] = []
         for exercise in exercises:
@@ -205,6 +210,7 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
                 "muscles": muscles,
                 "equipment": equipment,
                 "license": {
+                    "reviewRequired": not bool(upstream_license),
                     "dataset": LICENSE,
                     "datasetUrl": LICENSE_URL,
                     "recordLicense": upstream_license,
@@ -229,6 +235,7 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
                     "muscles": muscles,
                     "equipment": equipment,
                     "license": record["license"],
+                    "licenseReviewRequired": record["license"]["reviewRequired"],
                 })
 
         catalog = {
@@ -247,6 +254,7 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
                 "pending": sum(1 for item in translation_queue if item["translationStatus"] == "pending"),
                 "needsReview": sum(1 for item in translation_queue if item["translationStatus"] == "needs_review"),
                 "machine": sum(1 for item in translation_queue if item["translationStatus"] == "machine"),
+                "licenseReview": sum(1 for item in records if item["license"]["reviewRequired"]),
                 "items": translation_queue,
             },
         }
@@ -255,7 +263,8 @@ def export_catalog(database: Path, output: Path, allow_version_change: bool = Fa
         print(
             f"Exported {len(records)} records; "
             f"{catalog['translationQueue']['pending']} pending Spanish translations; "
-            f"{catalog['translationQueue']['machine']} machine translations awaiting review."
+            f"{catalog['translationQueue']['machine']} machine translations awaiting review; "
+            f"{catalog['translationQueue']['licenseReview']} records need license review."
         )
         return catalog
     finally:
