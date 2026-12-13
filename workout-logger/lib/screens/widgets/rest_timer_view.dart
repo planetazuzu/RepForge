@@ -32,7 +32,7 @@ class RestTimerView extends StatelessWidget {
             // Top hint
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.lg),
-              child: const RFLabel('Rest'),
+              child: const RFLabel('Descanso'),
             ),
             // Ring + time fills most of the screen
             Expanded(
@@ -59,7 +59,7 @@ class RestTimerView extends StatelessWidget {
                       ),
                       if (nextExerciseName != null) ...[
                         const SizedBox(height: AppSpacing.lg),
-                        const RFLabel('Next up', dim: true),
+                        const RFLabel('A continuación', dim: true),
                         const SizedBox(height: AppSpacing.sm),
                         Text(
                           nextExerciseName!,
@@ -84,7 +84,7 @@ class RestTimerView extends StatelessWidget {
                 AppSpacing.xl,
               ),
               child: OutlineGlowButton(
-                label: 'Skip rest',
+                label: 'Saltar descanso',
                 onPressed: onSkip,
                 color: AppColors.textSoft,
                 fullWidth: true,
