@@ -253,8 +253,8 @@ Future<bool?> showRFConfirmDialog(
   BuildContext context, {
   required String title,
   required String content,
-  String cancelText = 'Cancel',
-  String confirmText = 'Confirm',
+  String cancelText = 'Cancelar',
+  String confirmText = 'Confirmar',
   bool isDanger = false,
 }) {
   return showDialog<bool>(

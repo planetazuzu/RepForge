@@ -1,0 +1,5 @@
+• Pantalla de resumen con detalles de cada entrenamiento
+• Indicadores de recuperación basados en sueño y frecuencia cardíaca mediante Health Connect
+• Optimizador conversacional de rutinas con entrenador IA
+• Fuentes Geist integradas: sin solicitudes de red durante la ejecución
+• Firma de APK de producción para distribución en tiendas de código abierto

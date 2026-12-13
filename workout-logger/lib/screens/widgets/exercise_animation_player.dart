@@ -152,7 +152,7 @@ class _ExerciseAnimationPlayerState extends State<ExerciseAnimationPlayer>
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 const Text(
-                  'Movement illustration',
+                  'Ilustración del movimiento',
                   style: TextStyle(color: AppColors.textSoft),
                 ),
                 const SizedBox(height: AppSpacing.sm),
@@ -176,10 +176,10 @@ class _ExerciseAnimationPlayerState extends State<ExerciseAnimationPlayer>
                 ),
                 Text(
                   animation.isHold
-                      ? 'Hold position'
+                      ? 'Mantener posición'
                       : returning
-                      ? 'Return'
-                      : 'Movement',
+                      ? 'Volver'
+                      : 'Movimiento',
                   style: TextStyle(
                     color: muscleColor,
                     fontWeight: FontWeight.w600,
@@ -213,13 +213,13 @@ class _ExerciseAnimationPlayerState extends State<ExerciseAnimationPlayer>
                               ? Icons.pause_rounded
                               : Icons.play_arrow_rounded,
                         ),
-                        label: Text(_playing ? 'Pause' : 'Play'),
+                        label: Text(_playing ? 'Pausar' : 'Reproducir'),
                         style: FilledButton.styleFrom(
                           minimumSize: const Size(124, 48),
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Restart movement',
+                        tooltip: 'Reiniciar movimiento',
                         onPressed: () {
                           _pause();
                           _controller.value = 0;
@@ -236,7 +236,7 @@ class _ExerciseAnimationPlayerState extends State<ExerciseAnimationPlayer>
                         ),
                       ),
                       PopupMenuButton<double>(
-                        tooltip: 'Playback speed',
+                        tooltip: 'Velocidad de reproducción',
                         initialValue: _speed,
                         onSelected: _changeSpeed,
                         itemBuilder: (_) => [
@@ -296,7 +296,7 @@ class _ExerciseAnimationPlayerState extends State<ExerciseAnimationPlayer>
   }
 }
 
-@Preview(name: 'Squat movement', group: 'Exercise guides', size: Size(360, 600))
+@Preview(name: 'Movimiento de sentadilla', group: 'Guías de ejercicios', size: Size(360, 600))
 Widget squatMovementPreview() => MaterialApp(
   theme: AppTheme.darkTheme,
   home: Scaffold(

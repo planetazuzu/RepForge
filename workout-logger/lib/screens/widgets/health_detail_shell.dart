@@ -77,7 +77,7 @@ class HealthDetailShell extends StatelessWidget {
           IconButton(
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textSoft),
-            tooltip: 'Back',
+            tooltip: 'Volver',
           ),
           Expanded(
             child: Row(

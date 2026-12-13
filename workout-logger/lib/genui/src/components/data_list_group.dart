@@ -50,15 +50,15 @@ class DataListGroupSpec extends A2UiSpec<DataListGroupProps> {
         example: {
           'component': 'DataListGroup',
           'props': {
-            'title': 'Recent Personal Records',
+            'title': 'Récords personales recientes',
             'items': [
               {
-                'primaryText': 'Bench Press',
+                'primaryText': 'Press de banca',
                 'secondaryText': '2026-07-04',
                 'trailingValue': '102.5 kg',
               },
               {
-                'primaryText': 'Back Squat',
+                'primaryText': 'Sentadilla trasera',
                 'secondaryText': '2026-06-28',
                 'trailingValue': '140 kg',
               },

@@ -65,7 +65,7 @@ void main() {
       for (final raw in tester.widgetList<RawImage>(find.byType(RawImage))) {
         expect(raw.image, isNotNull);
       }
-      expect(find.text('Exercise guide'), findsOneWidget);
+      expect(find.text('Guía de ejercicios'), findsOneWidget);
       tester.widget<Slider>(find.byType(Slider)).onChanged!(.4);
       await tester.pump();
       await expectLater(
@@ -74,10 +74,10 @@ void main() {
           'goldens/${Platform.operatingSystem}/exercise_guide_screen.png',
         ),
       );
-      await tester.tap(find.text('Technique instructions'));
+      await tester.tap(find.text('Instrucciones de técnica'));
       await tester.pumpAndSettle();
       expect(
-        find.textContaining('This exercise is best performed'),
+        find.textContaining('Por seguridad, realiza este ejercicio dentro de un soporte para sentadillas.'),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);

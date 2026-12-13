@@ -154,12 +154,12 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
   Future<void> _save() async {
     final duration = int.tryParse(_durationCtrl.text);
     if (duration == null || duration < 0) {
-      _snack('Please enter a valid duration', isError: true);
+      _snack('Introduce una duración válida', isError: true);
       return;
     }
     final withSets = _exercises.where((e) => e.sets.isNotEmpty).toList();
     if (withSets.isEmpty) {
-      _snack('Workout must have at least one exercise with sets', isError: true);
+      _snack('El entrenamiento debe tener al menos un ejercicio con series', isError: true);
       return;
     }
 
@@ -194,7 +194,7 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
       await context.read<WorkoutProvider>().updateWorkoutSession(updated);
 
       if (mounted) {
-        _snack('Workout updated');
+        _snack('Entrenamiento actualizado');
         Navigator.of(context).pop(true);
       }
     } catch (e) {
@@ -209,9 +209,9 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
     if (!_hasChanges) return true;
     final result = await showRFConfirmDialog(
       context,
-      title: 'Discard Changes?',
+      title: '¿Descartar los cambios?',
       content: 'You have unsaved changes. Discard them?',
-      confirmText: 'Discard',
+      confirmText: 'Descartar',
       isDanger: true,
     );
     return result ?? false;
@@ -241,7 +241,7 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
         appBar: AppBar(
           backgroundColor: AppColors.surface,
           title: const Text(
-            'Edit Workout',
+            'Editar entrenamiento',
             style: TextStyle(color: AppColors.textPrimary),
           ),
           iconTheme: const IconThemeData(color: AppColors.textSoft),
@@ -258,7 +258,7 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
                       ),
                     )
                   : const Text(
-                      'Save',
+                      'Guardar',
                       style: TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w700,
@@ -277,22 +277,22 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _sectionLabel(icon: Icons.calendar_today_rounded,
-                      color: AppColors.primary, label: 'Date & Time'),
+                      color: AppColors.primary, label: 'Fecha y hora'),
                   const SizedBox(height: AppSpacing.md),
                   Row(
                     children: [
                       Expanded(
                         child: _TapField(
-                          label: 'Date',
-                          value: DateFormat('EEE, MMM d, yyyy')
+                          label: 'Fecha',
+                          value: DateFormat('EEE, d MMM yyyy')
                               .format(_selectedDate),
                           onTap: _selectDate,
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       _TapField(
-                        label: 'Time',
-                        value: DateFormat('h:mm a').format(_selectedDate),
+                        label: 'Hora',
+                        value: DateFormat('HH:mm').format(_selectedDate),
                         onTap: _selectTime,
                       ),
                     ],
@@ -309,22 +309,22 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _sectionLabel(icon: Icons.timer_outlined,
-                      color: AppColors.secondary, label: 'Duration (minutes)'),
+                      color: AppColors.secondary, label: 'Duración (minutos)'),
                   const SizedBox(height: AppSpacing.sm),
                   _StyledField(
                     controller: _durationCtrl,
                     keyboardType: TextInputType.number,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    hint: 'Minutes',
+                    hint: 'Minutos',
                     onChanged: (_) => _markChanged(),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   _sectionLabel(icon: Icons.notes_rounded,
-                      color: AppColors.warning, label: 'Notes'),
+                      color: AppColors.warning, label: 'Notas'),
                   const SizedBox(height: AppSpacing.sm),
                   _StyledField(
                     controller: _notesCtrl,
-                    hint: 'Optional workout notes…',
+                    hint: 'Notas opcionales del entrenamiento…',
                     maxLines: 3,
                     onChanged: (_) => _markChanged(),
                   ),
@@ -336,7 +336,7 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
 
             Row(
               children: [
-                const RFSectionHeader('Exercises'),
+                const RFSectionHeader('Ejercicios'),
                 const Spacer(),
                 Text(
                   '${_exercises.length} exercises',
@@ -356,7 +356,7 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
               final ex = provider.getExercise(log.exerciseId);
               return EditableExerciseCard(
                 key: ValueKey('exercise_$i'),
-                exerciseName: ex?.name ?? 'Unknown Exercise',
+                exerciseName: ex?.name ?? 'Ejercicio desconocido',
                 editableLog: log,
                 onSetChanged: ({required int setIndex, required double weight, required int reps, required bool isDropset, List<DropsetEntry>? drops}) {
                   setState(() {
@@ -376,8 +376,8 @@ class _EditWorkoutSessionScreenState extends State<EditWorkoutSessionScreen> {
             if (_exercises.isEmpty)
               RFEmptyState(
                 icon: Icons.fitness_center_rounded,
-                title: 'No exercises',
-                subtitle: 'All exercises have been removed',
+                title: 'No hay ejercicios',
+                subtitle: 'Se han eliminado todos los ejercicios',
               ),
 
             const SizedBox(height: 80),

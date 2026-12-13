@@ -162,7 +162,7 @@ class HealthWorkoutImport {
       date: record.start.toLocal(),
       duration: (record.end.difference(record.start).inSeconds / 60).ceil(),
       notes: [
-        'Imported from Health Connect',
+        'Importado desde Health Connect',
         if (unresolved || logs.isEmpty)
           'The source did not provide complete supported exercise details.',
         if (!detailed && record.notes?.trim().isNotEmpty == true)

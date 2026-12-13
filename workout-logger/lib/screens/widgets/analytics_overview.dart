@@ -63,9 +63,9 @@ enum _WorkMetric { volume, time }
 
 extension on _Range {
   String get label => switch (this) {
-        _Range.w4 => '4W',
-        _Range.w12 => '12W',
-        _Range.all => 'All',
+        _Range.w4 => '4S',
+        _Range.w12 => '12S',
+        _Range.all => 'Todos',
       };
   int? get weeks => switch (this) {
         _Range.w4 => 4,
@@ -169,7 +169,7 @@ class _VolumeTrendCardState extends State<_VolumeTrendCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      timed ? 'Timed Work Trend' : 'Volume Trend',
+                      timed ? 'Tendencia del trabajo por tiempo' : 'Tendencia del volumen',
                       style: TextStyle(fontFamily: 'Geist', 
                         color: AppColors.textPrimary,
                         fontSize: 14,
@@ -200,8 +200,8 @@ class _VolumeTrendCardState extends State<_VolumeTrendCard> {
               showSelectedIcon: false,
               style: const ButtonStyle(minimumSize: WidgetStatePropertyAll(Size(0, 44))),
               segments: const [
-                ButtonSegment(value: _WorkMetric.time, label: Text('Timed work')),
-                ButtonSegment(value: _WorkMetric.volume, label: Text('Load volume')),
+                ButtonSegment(value: _WorkMetric.time, label: Text('Trabajo por tiempo')),
+                ButtonSegment(value: _WorkMetric.volume, label: Text('Volumen de carga')),
               ],
               selected: {selectedMetric},
               onSelectionChanged: (selection) => setState(() => _metric = selection.single),
@@ -242,7 +242,7 @@ class _VolumeTrendCardState extends State<_VolumeTrendCard> {
             const SizedBox(height: 24),
             _EmptyChart(subtitle: !timed && hasTimedWork
               ? 'Switch to Timed work to see duration-based training.'
-              : 'Complete workouts to see progress'),
+              : 'Completa entrenamientos para ver tu progreso'),
             const SizedBox(height: 8),
           ] else ...[
             const SizedBox(height: 14),
@@ -483,8 +483,8 @@ class _MuscleFocusCard extends StatelessWidget {
     };
 
     return _ChartCard(
-      title: 'Muscle Focus',
-      subtitle: 'This week · since ${DateFormat('EEE d MMM').format(weekStart)} · ${exposure ? 'weighted sets' : settings.unitLabel}',
+      title: 'Enfoque muscular',
+      subtitle: 'Esta semana · desde ${DateFormat('EEE d MMM').format(weekStart)} · ${exposure ? 'series ponderadas' : settings.unitLabel}',
       child: Column(
         children: [
           MuscleBodyMap(
@@ -667,8 +667,8 @@ class _FrequencyGrid extends StatelessWidget {
     }
 
     return _ChartCard(
-      title: 'Workout Frequency',
-      subtitle: 'Sessions per week',
+      title: 'Frecuencia de entrenamiento',
+      subtitle: 'Sesiones por semana',
       child: LayoutBuilder(
         builder: (context, constraints) {
           final boxSize = ((constraints.maxWidth - 48) / 4).clamp(40.0, 64.0);
@@ -676,7 +676,7 @@ class _FrequencyGrid extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: weeks.entries.map((e) {
               final count = e.value;
-              final label = e.key == 0 ? 'This wk' : '${e.key} wk';
+              final label = e.key == 0 ? 'Esta sem.' : '${e.key} sem.';
               final active = count > 0;
               return Column(
                 children: [
@@ -775,7 +775,7 @@ class _ChartCard extends StatelessWidget {
 }
 
 class _EmptyChart extends StatelessWidget {
-  const _EmptyChart({this.subtitle = 'Complete workouts to see progress'});
+  const _EmptyChart({this.subtitle = 'Completa entrenamientos para ver tu progreso'});
   final String subtitle;
 
   @override
@@ -785,7 +785,7 @@ class _EmptyChart extends StatelessWidget {
         children: [
           const Icon(Icons.show_chart_rounded, size: 32, color: AppColors.textFaint),
           const SizedBox(height: 8),
-          Text('No data yet',
+          Text('Todavía no hay datos',
               style: TextStyle(fontFamily: 'Geist', fontSize: 13, color: AppColors.textMuted)),
           Text(subtitle,
               style: TextStyle(fontFamily: 'Geist', fontSize: 11, color: AppColors.textFaint)),

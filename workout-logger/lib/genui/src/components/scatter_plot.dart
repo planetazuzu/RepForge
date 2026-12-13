@@ -76,9 +76,9 @@ class ScatterPlotSpec extends A2UiSpec<ScatterPlotProps> {
         example: {
           'component': 'ScatterPlot',
           'props': {
-            'title': 'Sleep vs Training Volume',
-            'xLabel': 'Sleep Hours',
-            'yLabel': 'Volume (kg)',
+            'title': 'Sueño frente a volumen de entrenamiento',
+            'xLabel': 'Horas de sueño',
+            'yLabel': 'Volumen (kg)',
             'correlation': 0.62,
             'points': [
               {'x': 6.2, 'y': 8200},
@@ -101,7 +101,7 @@ class ScatterPlotSpec extends A2UiSpec<ScatterPlotProps> {
     }
 
     return ScatterPlotProps(
-      title: p.text('title', or: 'Scatter Plot'),
+      title: p.text('title', or: 'Gráfico de dispersión'),
       xLabel: p.text('xLabel', or: 'X'),
       yLabel: p.text('yLabel', or: 'Y'),
       points: points,

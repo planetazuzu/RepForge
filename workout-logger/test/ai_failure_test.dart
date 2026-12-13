@@ -5,11 +5,11 @@ void main() {
   test('explicit HTTP status takes precedence over unrelated access text', () {
     expect(
       AiFailure.from('api key 403', statusCode: 503).message,
-      contains('busy'),
+      contains('ocupado'),
     );
     expect(
       AiFailure.from('api key 401', statusCode: 429).message,
-      contains('usage limit'),
+      contains('límite de uso'),
     );
     expect(AiFailure.from('Gemini API key not configured').canRetry, isFalse);
     expect(AiFailure.from('model is unavailable').canRetry, isFalse);
@@ -20,17 +20,17 @@ void main() {
       'internal provider diagnostics',
       statusCode: 403,
     );
-    expect(failure.message, contains('Settings'));
+    expect(failure.message, contains('Ajustes'));
     expect(failure.message, isNot(contains('diagnostics')));
     expect(failure.canRetry, isFalse);
   });
   test('busy, quota, timeout and interruption have clear explanations', () {
-    expect(AiFailure.from('high demand').message, contains('busy'));
-    expect(AiFailure.from('quota').message, contains('usage limit'));
-    expect(AiFailure.from('TimeoutException').message, contains('too long'));
+    expect(AiFailure.from('high demand').message, contains('ocupado'));
+    expect(AiFailure.from('quota').message, contains('límite de uso'));
+    expect(AiFailure.from('TimeoutException').message, contains('demasiado'));
     expect(
       AiFailure.from('software caused connection abort').message,
-      contains('internet'),
+      contains('Internet'),
     );
     expect(
       AiFailure.from('unexpected private payload').message,

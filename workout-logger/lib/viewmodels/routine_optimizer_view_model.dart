@@ -75,11 +75,14 @@ class RoutineOptimizerViewModel extends ChangeNotifier {
   Future<void> initializeForRoutine(Routine routine) async {
     await loadConversations();
     if (_disposed) return;
-    final seed =
+    final seed = 'Optimiza mi rutina "${routine.name}" según mi rendimiento anterior.';
+    final legacySeed =
         'Optimize my "${routine.name}" routine based on my past performance.';
     final previous = conversations
         .where(
-          (conversation) => conversation.messages.firstOrNull?.text == seed,
+          (conversation) =>
+              conversation.messages.firstOrNull?.text == seed ||
+              conversation.messages.firstOrNull?.text == legacySeed,
         )
         .firstOrNull;
     if (previous != null) {
@@ -133,7 +136,7 @@ class RoutineOptimizerViewModel extends ChangeNotifier {
     _session = null;
     _conversations.startNewConversation();
     await sendMessage(
-      'Optimize my "${routine.name}" routine based on my past performance.',
+      'Optimiza mi rutina "${routine.name}" según mi rendimiento anterior.',
     );
   }
 
@@ -170,7 +173,7 @@ class RoutineOptimizerViewModel extends ChangeNotifier {
       await _session!.send(text.trim());
     } catch (_) {
       _localFailure = const AiFailure(
-        'Your chat could not be saved. Reopen it before continuing.',
+        'No se pudo guardar la conversación. Vuelve a abrirla antes de continuar.',
         canRetry: false,
       );
     } finally {

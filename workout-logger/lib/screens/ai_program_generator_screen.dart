@@ -28,10 +28,10 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
 
   // Prompt suggestions
   static const _suggestions = [
-    '12-week hypertrophy, 4 days/week, push-pull-legs-upper',
-    '8-week strength focus, 3 days/week, full body',
-    '6-week cut program, 5 days/week, high volume',
-    '16-week powerlifting peaking, 4 days/week',
+    'Hipertrofia de 12 semanas, 4 días/semana, torso-empuje, torso-tirón y piernas',
+    'Fuerza durante 8 semanas, 3 días/semana, cuerpo completo',
+    'Definición durante 6 semanas, 5 días/semana, volumen alto',
+    'Pico de rendimiento en powerlifting durante 16 semanas, 4 días/semana',
   ];
 
   @override
@@ -46,7 +46,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
 
     final gemini = context.read<GeminiAiService>();
     if (!gemini.isConfigured) {
-      setState(() { _error = 'Add your Gemini API key in Profile → AI Features first.'; });
+      setState(() { _error = 'Añade primero tu clave de API de Gemini en Perfil → Funciones de IA.'; });
       return;
     }
 
@@ -56,13 +56,13 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
       _generating = true;
       _preview = null;
       _error = null;
-      _statusText = 'Designing your program…';
+      _statusText = 'Diseñando tu programa…';
     });
 
     try {
       final wp = context.read<WorkoutProvider>();
 
-      setState(() => _statusText = 'Building workout structure…');
+      setState(() => _statusText = 'Preparando la estructura del entrenamiento…');
       final program = await gemini.generateProgram(
         userPrompt: prompt,
         allExercises: wp.allExercises,
@@ -97,7 +97,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to save program: $e')),
+          SnackBar(content: Text('No se ha podido guardar el programa: $e')),
         );
       }
     }
@@ -194,7 +194,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'AI Program Generator',
+                  'Generador de programas con IA',
                   style: TextStyle(fontFamily: 'Geist', 
                     color: AppColors.textPrimary,
                     fontSize: 16,
@@ -203,7 +203,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
                   ),
                 ),
                 Text(
-                  'Powered by Gemini',
+                  'Con tecnología de Gemini',
                   style: TextStyle(fontFamily: 'Geist', 
                     color: AppColors.textMuted,
                     fontSize: 11,
@@ -231,7 +231,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
               ),
               const SizedBox(width: 8),
               Text(
-                'Describe your program',
+                'Describe tu programa',
                 style: TextStyle(fontFamily: 'Geist', 
                   color: AppColors.textPrimary,
                   fontSize: 14,
@@ -259,7 +259,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
                 hintText:
-                    'e.g. "12-week hypertrophy program, 4 days/week, push-pull split, intermediate level"',
+                    'Ej.: «Programa de hipertrofia de 12 semanas, 4 días/semana, división empuje-tirón, nivel intermedio»',
                 hintStyle: TextStyle(fontFamily: 'Geist', 
                   color: AppColors.textFaint,
                   fontSize: 13,
@@ -272,7 +272,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
-            'QUICK PROMPTS',
+            'SUGERENCIAS RÁPIDAS',
             style: TextStyle(fontFamily: 'GeistMono', 
               color: AppColors.textFaint,
               fontSize: 9,
@@ -310,7 +310,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
           ),
           const SizedBox(height: AppSpacing.lg),
           GlowButton(
-            label: _generating ? 'Generating…' : 'Generate Program',
+            label: _generating ? 'Generando…' : 'Generar programa',
             icon: Icons.auto_awesome_rounded,
             onPressed: _generating ? null : _generate,
           ),
@@ -344,7 +344,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            'Gemini is designing your training block…',
+            'Gemini está diseñando tu bloque de entrenamiento…',
             style: TextStyle(fontFamily: 'Geist', 
               color: AppColors.textMuted,
               fontSize: 12,
@@ -384,7 +384,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        RFSectionHeader('Generated Program'),
+        RFSectionHeader('Programa generado'),
         GlassCard(
           glowColor: AppColors.success,
           child: Column(
@@ -439,14 +439,14 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
                 spacing: AppSpacing.sm,
                 runSpacing: AppSpacing.sm,
                 children: [
-                  RFChip(label: '${p.totalWeeks} weeks', color: AppColors.primary),
-                  RFChip(label: '${p.phases.length} phases', color: AppColors.secondary),
+                  RFChip(label: '${p.totalWeeks} semanas', color: AppColors.primary),
+                  RFChip(label: '${p.phases.length} fases', color: AppColors.secondary),
                   RFChip(
-                    label: '${p.weeks.fold(0, (s, w) => s + w.days.length)} training days',
+                    label: '${p.weeks.fold(0, (s, w) => s + w.days.length)} días de entrenamiento',
                     color: AppColors.textSoft,
                   ),
                   if (deloads > 0)
-                    RFChip(label: '$deloads deload', color: AppColors.warning),
+                    RFChip(label: '$deloads semanas de descarga', color: AppColors.warning),
                 ],
               ),
               if (p.phases.isNotEmpty) ...[
@@ -454,7 +454,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
                 const Divider(color: AppColors.glassBorder, height: 1),
                 const SizedBox(height: AppSpacing.md),
                 Text(
-                  'PHASES',
+                  'FASES',
                   style: TextStyle(fontFamily: 'GeistMono', 
                     color: AppColors.textFaint,
                     fontSize: 9,
@@ -487,7 +487,7 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
                         ),
                         const Spacer(),
                         Text(
-                          'Wk ${phase.startWeek}–${phase.endWeek}',
+                          'Sem. ${phase.startWeek}–${phase.endWeek}',
                           style: TextStyle(fontFamily: 'GeistMono', 
                             color: AppColors.textMuted,
                             fontSize: 11,
@@ -503,13 +503,13 @@ class _AiProgramGeneratorScreenState extends State<AiProgramGeneratorScreen> {
         ),
         const SizedBox(height: AppSpacing.lg),
         GlowButton(
-          label: 'Add to My Programs',
+          label: 'Añadir a mis programas',
           icon: Icons.add_rounded,
           onPressed: _saveProgram,
         ),
         const SizedBox(height: AppSpacing.sm),
         OutlineGlowButton(
-          label: 'Regenerate',
+          label: 'Volver a generar',
           icon: Icons.refresh_rounded,
           onPressed: _generate,
         ),

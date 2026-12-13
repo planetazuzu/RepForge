@@ -6,14 +6,14 @@ import '../../theme/app_theme.dart';
 import 'agent_change_details.dart';
 
 String agentChangeTitle(String tool) => switch (tool) {
-  'create_training_program' => 'Create training program',
-  'update_training_program' => 'Update training program',
-  'follow_training_program' => 'Follow training program',
-  'create_routine' => 'Create routine',
-  'update_routine' => 'Update routine',
-  'add_custom_exercise' => 'Create exercise',
-  'update_exercise' => 'Update exercise',
-  _ => 'Apply proposed change',
+  'create_training_program' => 'Crear programa de entrenamiento',
+  'update_training_program' => 'Actualizar programa de entrenamiento',
+  'follow_training_program' => 'Seguir programa de entrenamiento',
+  'create_routine' => 'Crear rutina',
+  'update_routine' => 'Actualizar rutina',
+  'add_custom_exercise' => 'Crear ejercicio',
+  'update_exercise' => 'Actualizar ejercicio',
+  _ => 'Aplicar cambio propuesto',
 };
 
 class AgentChangeQueue extends StatelessWidget {
@@ -125,14 +125,14 @@ class _ChangeRow extends StatelessWidget {
               liveRegion: true,
               child: Text(switch (change.status) {
                 AgentChangeStatus.waiting ||
-                AgentChangeStatus.review => 'Waiting for review',
-                AgentChangeStatus.applying => 'Applying…',
-                AgentChangeStatus.applied => 'Applied',
-                AgentChangeStatus.declined => 'Declined',
+                AgentChangeStatus.review => 'Pendiente de revisión',
+                AgentChangeStatus.applying => 'Aplicando…',
+                AgentChangeStatus.applied => 'Aplicado',
+                AgentChangeStatus.declined => 'Rechazado',
                 AgentChangeStatus.failed =>
-                  'Needs checking — the action did not finish normally',
+                  'Requiere revisión: la acción no terminó con normalidad',
                 AgentChangeStatus.interrupted =>
-                  'Stopped — check any changes already made',
+                  'Detenido: revisa los cambios que ya se hayan aplicado',
               }),
             ),
           ],

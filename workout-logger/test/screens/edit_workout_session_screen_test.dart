@@ -54,7 +54,7 @@ void main() {
     // Count set-delete icons before adding (fixture has 3 sets total = 3 close icons).
     final initialCount = find.byIcon(Icons.close_rounded).evaluate().length;
 
-    await robot.tap(find.text('Add Set').first);
+    await robot.tap(find.text('Añadir serie').first);
 
     // After adding a set, there should be one more close icon.
     final updatedCount = find.byIcon(Icons.close_rounded).evaluate().length;

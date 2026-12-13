@@ -46,11 +46,11 @@ class RadarChartSpec extends A2UiSpec<RadarChartProps> {
         example: {
           'component': 'RadarChart',
           'props': {
-            'title': 'Recovery Balance',
-            'labels': ['Readiness', 'Sleep', 'Volume', 'Intensity'],
+            'title': 'Equilibrio de recuperación',
+            'labels': ['Recuperación', 'Sueño', 'Volumen', 'Intensidad'],
             'series': [
-              {'name': 'This week', 'values': [85, 90, 75, 80]},
-              {'name': 'Baseline', 'values': [70, 70, 70, 70]},
+              {'name': 'Esta semana', 'values': [85, 90, 75, 80]},
+              {'name': 'Referencia', 'values': [70, 70, 70, 70]},
             ],
           },
         },
@@ -76,7 +76,7 @@ class RadarChartSpec extends A2UiSpec<RadarChartProps> {
     ];
 
     return RadarChartProps(
-      title: p.text('title', or: 'Radar Chart'),
+      title: p.text('title', or: 'Gráfico de radar'),
       labels: labels,
       series: normalized,
     );

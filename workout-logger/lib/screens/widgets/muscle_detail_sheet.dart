@@ -138,10 +138,10 @@ class MuscleDetailSheet extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               recovery.isRecovered
-                  ? 'Ready to train'
+                  ? 'Listo para entrenar'
                   : recovery.isUnderRecovered
-                      ? 'Still fatigued — consider rest'
-                      : 'Recovering',
+                      ? 'Aún fatigado: considera descansar'
+                      : 'En recuperación',
               style: TextStyle(fontFamily: 'Geist', 
                 color: AppColors.textMuted,
                 fontSize: 12,
@@ -150,7 +150,7 @@ class MuscleDetailSheet extends StatelessWidget {
           ],
 
           const SizedBox(height: AppSpacing.lg),
-          RFSectionHeader('Contributing this week', bottomPad: false),
+          RFSectionHeader('Participación esta semana', bottomPad: false),
           const SizedBox(height: AppSpacing.sm),
 
           if (exercises.isEmpty)
@@ -213,7 +213,7 @@ class MuscleDetailSheet extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '$volStr ${exposure ? 'weighted sets' : settings.unitLabel}',
+                      '$volStr ${exposure ? 'series con peso' : settings.unitLabel}',
                       style: TextStyle(fontFamily: 'GeistMono', 
                         color: AppColors.textPrimary,
                         fontSize: 12,
@@ -275,7 +275,7 @@ class _MuscleVolumeTrendChart extends StatelessWidget {
       muscleId: muscleId,
       series: provider.getMuscleWeeklyVolumeSeries(muscleId, weeks: 8, exposure:exposure),
       toDisplay: exposure ? (value)=>value : settings.toDisplay,
-      unitLabel: exposure ? 'weighted sets' : settings.unitLabel,
+      unitLabel: exposure ? 'series con peso' : settings.unitLabel,
     );
   }
 }
@@ -302,7 +302,7 @@ class _VolumeTrendChartView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        RFSectionHeader(unitLabel == 'weighted sets' ? 'Exposure trend (8 wk)' : 'Volume trend (8 wk)', bottomPad: false),
+        RFSectionHeader(unitLabel == 'series con peso' ? 'Tendencia de estímulo (8 sem.)' : 'Tendencia del volumen (8 sem.)', bottomPad: false),
         const SizedBox(height: AppSpacing.sm),
         if (!hasData)
           Padding(
@@ -393,7 +393,7 @@ class _RecentMuscleSessionsSection extends StatelessWidget {
     return _RecentSessionsView(
       sessions: provider.getRecentMuscleSessionSummaries(muscleId,exposure:exposure),
       toDisplay: exposure ? (value)=>value : settings.toDisplay,
-      unitLabel: exposure ? 'weighted sets' : settings.unitLabel,
+      unitLabel: exposure ? 'series con peso' : settings.unitLabel,
     );
   }
 }
@@ -412,10 +412,10 @@ class _RecentSessionsView extends StatelessWidget {
 
   String _relativeDate(DateTime date) {
     final diff = DateTime.now().difference(date).inDays;
-    if (diff == 0) return 'Today';
-    if (diff == 1) return 'Yesterday';
+    if (diff == 0) return 'Hoy';
+    if (diff == 1) return 'Ayer';
     if (diff < 7) return '$diff days ago';
-    if (diff < 14) return '1 week ago';
+    if (diff < 14) return 'Hace 1 semana';
     return DateFormat('MMM d').format(date);
   }
 
@@ -424,7 +424,7 @@ class _RecentSessionsView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        RFSectionHeader('Recent sessions', bottomPad: false),
+        RFSectionHeader('Sesiones recientes', bottomPad: false),
         const SizedBox(height: AppSpacing.sm),
         if (sessions.isEmpty)
           Padding(
@@ -442,7 +442,7 @@ class _RecentSessionsView extends StatelessWidget {
             final displayVol = toDisplay(s.volume);
             final volStr = displayVol >= 1000
                 ? '${(displayVol / 1000).toStringAsFixed(1)}k'
-                : displayVol.toStringAsFixed(unitLabel == 'weighted sets' ? 1 : 0);
+                : displayVol.toStringAsFixed(unitLabel == 'series con peso' ? 1 : 0);
             return Container(
               margin: const EdgeInsets.only(bottom: AppSpacing.sm),
               padding: const EdgeInsets.symmetric(
@@ -529,14 +529,14 @@ List<({DateTime date, List<String> exerciseNames, double volume})>
     _stubSessions() {
   final now = DateTime.now();
   return [
-    (date: now, exerciseNames: ['Bench Press', 'Incline Dumbbell Press'], volume: 4200),
-    (date: now.subtract(const Duration(days: 3)), exerciseNames: ['Cable Fly'], volume: 1800),
-    (date: now.subtract(const Duration(days: 7)), exerciseNames: ['Bench Press', 'Push-Up'], volume: 3900),
-    (date: now.subtract(const Duration(days: 14)), exerciseNames: ['Bench Press'], volume: 3600),
+    (date: now, exerciseNames: ['Press de banca', 'Press inclinado con mancuernas'], volume: 4200),
+    (date: now.subtract(const Duration(days: 3)), exerciseNames: ['Aperturas en polea'], volume: 1800),
+    (date: now.subtract(const Duration(days: 7)), exerciseNames: ['Press de banca', 'Flexiones'], volume: 3900),
+    (date: now.subtract(const Duration(days: 14)), exerciseNames: ['Press de banca'], volume: 3600),
   ];
 }
 
-@Preview(name: 'Volume Trend – growing', group: 'MuscleDetailSheet')
+@Preview(name: 'Tendencia del volumen: en aumento', group: 'MuscleDetailSheet')
 Widget previewVolumeTrend() => _previewScaffold(
       _VolumeTrendChartView(
         muscleId: 'chest',
@@ -546,7 +546,7 @@ Widget previewVolumeTrend() => _previewScaffold(
       ),
     );
 
-@Preview(name: 'Volume Trend – empty', group: 'MuscleDetailSheet')
+@Preview(name: 'Tendencia del volumen: sin datos', group: 'MuscleDetailSheet')
 Widget previewVolumeTrendEmpty() => _previewScaffold(
       _VolumeTrendChartView(
         muscleId: 'chest',
@@ -559,7 +559,7 @@ Widget previewVolumeTrendEmpty() => _previewScaffold(
       ),
     );
 
-@Preview(name: 'Recent Sessions – with data', group: 'MuscleDetailSheet')
+@Preview(name: 'Sesiones recientes: con datos', group: 'MuscleDetailSheet')
 Widget previewRecentSessions() => _previewScaffold(
       _RecentSessionsView(
         sessions: _stubSessions(),
@@ -568,7 +568,7 @@ Widget previewRecentSessions() => _previewScaffold(
       ),
     );
 
-@Preview(name: 'Recent Sessions – empty', group: 'MuscleDetailSheet')
+@Preview(name: 'Sesiones recientes: sin datos', group: 'MuscleDetailSheet')
 Widget previewRecentSessionsEmpty() => _previewScaffold(
       _RecentSessionsView(
         sessions: const [],
@@ -619,7 +619,7 @@ class _AiInsightSectionState extends State<_AiInsightSection> {
       ..writeln('Muscle: ${widget.muscleName}')
       ..writeln(
           'Recovery: ${recoveryScore != null ? "${recoveryScore.recoveryPercent}% (${recoveryScore.isRecovered ? "ready" : recoveryScore.isUnderRecovered ? "fatigued" : "recovering"})" : "no data"}')
-      ..writeln('Weekly contributing exercises:');
+      ..writeln('Ejercicios que contribuyen esta semana:');
     for (final ex in exercises) {
       final vol = widget.exposure ? ex.volume : settings.toDisplay(ex.volume);
       contextText.writeln(
@@ -637,7 +637,7 @@ class _AiInsightSectionState extends State<_AiInsightSection> {
   void _openCoach(BuildContext context) {
     final seed =
         'Give me advice on training my ${widget.muscleName}. '
-        'What should I focus on in my next session?';
+        '¿En qué debería centrarme en mi próxima sesión?';
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -659,7 +659,7 @@ class _AiInsightSectionState extends State<_AiInsightSection> {
             children: [
               Expanded(
                 child: OutlineGlowButton(
-                  label: 'Get AI Insight',
+                  label: 'Obtener análisis de IA',
                   icon: Icons.auto_awesome_rounded,
                   color: AppColors.primary,
                   fullWidth: true,
@@ -669,7 +669,7 @@ class _AiInsightSectionState extends State<_AiInsightSection> {
               ),
               const SizedBox(width: AppSpacing.sm),
               OutlineGlowButton(
-                label: 'Ask Coach',
+                label: 'Preguntar al entrenador',
                 icon: Icons.chat_bubble_outline_rounded,
                 color: AppColors.secondary,
                 small: true,
@@ -697,7 +697,7 @@ class _AiInsightSectionState extends State<_AiInsightSection> {
                         size: 13, color: AppColors.primary),
                     const SizedBox(width: 5),
                     Text(
-                      'AI Insight',
+                      'Análisis de IA',
                       style: TextStyle(fontFamily: 'Geist', 
                         color: AppColors.primary,
                         fontSize: 11,
@@ -720,7 +720,7 @@ class _AiInsightSectionState extends State<_AiInsightSection> {
                 GestureDetector(
                   onTap: () => _openCoach(context),
                   child: Text(
-                    'Continue in Coach →',
+                    'Continuar con el entrenador →',
                     style: TextStyle(fontFamily: 'Geist', 
                       color: AppColors.secondary,
                       fontSize: 12,

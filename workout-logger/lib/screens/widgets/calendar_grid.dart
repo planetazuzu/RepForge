@@ -105,7 +105,7 @@ class CalendarMonthGrid extends StatelessWidget {
             ),
             Row(
               children: [
-                const Text('Less',
+                const Text('Menos',
                     style: TextStyle(fontSize: 10, color: AppColors.textFaint)),
                 const SizedBox(width: 6),
                 ...List.generate(4, (i) {
@@ -133,7 +133,7 @@ class CalendarMonthGrid extends StatelessWidget {
                   );
                 }),
                 const SizedBox(width: 6),
-                const Text('More',
+                const Text('Más',
                     style: TextStyle(fontSize: 10, color: AppColors.textFaint)),
               ],
             ),

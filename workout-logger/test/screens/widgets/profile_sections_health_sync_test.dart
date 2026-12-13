@@ -29,10 +29,10 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('Sync coach data now'), findsOneWidget);
+    expect(find.text('Sincronizar datos del entrenador'), findsOneWidget);
     expect(find.textContaining('skin temperature'), findsNothing);
-    expect(find.textContaining('sleep & heart data'), findsNWidgets(2));
-    await tester.tap(find.text('Sync coach data now'));
+    expect(find.textContaining('sueño y frecuencia cardíaca'), findsNWidgets(2));
+    await tester.tap(find.text('Sincronizar datos del entrenador'));
     await tester.pump();
 
     expect(tapped, isTrue);
@@ -57,6 +57,6 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('Sync coach data now'), findsNothing);
+    expect(find.text('Sincronizar datos del entrenador'), findsNothing);
   });
 }

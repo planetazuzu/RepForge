@@ -31,9 +31,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
-    expect(find.text('New Program'), findsOneWidget);
-    expect(find.text('PROGRAM DETAILS'), findsOneWidget);
-    expect(find.text('Step 1 of 3'), findsOneWidget);
+    expect(find.text('Nuevo programa'), findsOneWidget);
+    expect(find.text('Detalles del programa'), findsOneWidget);
+    expect(find.text('Paso 1 de 3'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
   });
 
@@ -55,9 +55,9 @@ void main() {
     expect(tester.takeException(), isNull);
 
     // Step 1 stays active because name is empty
-    expect(find.text('Step 1 of 3'), findsOneWidget);
+    expect(find.text('Paso 1 de 3'), findsOneWidget);
     // The validation SnackBar is shown
-    expect(find.text('Enter a program name to continue'), findsOneWidget);
+    expect(find.text('Introduce un nombre para continuar'), findsOneWidget);
   });
 
   testWidgets('Enters program name and navigates to Step 2', (WidgetTester tester) async {
@@ -82,7 +82,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
-    expect(find.text('Step 2 of 3'), findsOneWidget);
-    expect(find.text('WEEKS & DAYS'), findsOneWidget);
+    expect(find.text('Paso 2 de 3'), findsOneWidget);
+    expect(find.text('Semanas y días'), findsOneWidget);
   });
 }

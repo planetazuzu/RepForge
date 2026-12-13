@@ -41,7 +41,7 @@ class _HealthWorkoutImportCardState extends State<HealthWorkoutImportCard> {
       firstDate: DateTime(2010),
       lastDate: DateTime.now(),
       initialDateRange: _range,
-      helpText: 'Workout dates',
+      helpText: 'Fechas de entrenamiento',
     );
     if (range != null && mounted) {
       setState(() {
@@ -116,7 +116,7 @@ class _HealthWorkoutImportCardState extends State<HealthWorkoutImportCard> {
           report.current++;
         } else {
           report.issues.add(
-            '${entry.record.title ?? 'Saved workout'}: ${entry.message}',
+            '${entry.record.title ?? 'Entrenamiento guardado'}: ${entry.message}',
           );
         }
       }
@@ -172,7 +172,7 @@ class _HealthWorkoutImportCardState extends State<HealthWorkoutImportCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Import saved workouts from Health Connect',
+            'Importar entrenamientos guardados desde Health Connect',
             style: TextStyle(
               fontFamily: 'Geist',
               fontWeight: FontWeight.w700,
@@ -202,7 +202,7 @@ class _HealthWorkoutImportCardState extends State<HealthWorkoutImportCard> {
           OutlinedButton.icon(
             onPressed: _busy ? null : _preview,
             icon: const Icon(Icons.preview_outlined),
-            label: Text(_busy ? 'Working…' : 'Read workouts'),
+            label: Text(_busy ? 'Procesando…' : 'Leer entrenamientos'),
           ),
           if (_busy)
             const Padding(
@@ -212,7 +212,7 @@ class _HealthWorkoutImportCardState extends State<HealthWorkoutImportCard> {
           if (context.read<WorkoutProvider>().hasPendingImportRefresh)
             OutlinedButton(
               onPressed: _busy ? null : _retryRefresh,
-              child: const Text('Refresh imported workouts'),
+              child: const Text('Actualizar entrenamientos importados'),
             ),
           if (_error != null)
             Padding(
@@ -240,18 +240,18 @@ class _HealthWorkoutImportCardState extends State<HealthWorkoutImportCard> {
             if (entries.isNotEmpty)
               ExpansionTile(
                 tilePadding: EdgeInsets.zero,
-                title: const Text('Review workouts'),
+                title: const Text('Revisar entrenamientos'),
                 children: [
                   for (final entry in entries.take(100))
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text(entry.record.title ?? 'Saved workout'),
+                      title: Text(entry.record.title ?? 'Entrenamiento guardado'),
                       subtitle: Text(
                         '${format.format(entry.record.start.toLocal())} · ${switch (entry.action) {
-                          WorkoutImportAction.add => entry.message ?? 'New workout',
-                          WorkoutImportAction.update => entry.message ?? 'Source update',
-                          WorkoutImportAction.current => 'Already current',
-                          _ => entry.message ?? 'Needs attention',
+                          WorkoutImportAction.add => entry.message ?? 'Nuevo entrenamiento',
+                          WorkoutImportAction.update => entry.message ?? 'Actualización de origen',
+                          WorkoutImportAction.current => 'Ya actualizado',
+                          _ => entry.message ?? 'Requiere atención',
                         }}',
                       ),
                       leading: Icon(
@@ -275,7 +275,7 @@ class _HealthWorkoutImportCardState extends State<HealthWorkoutImportCard> {
             if (report.issues.isNotEmpty)
               ExpansionTile(
                 tilePadding: EdgeInsets.zero,
-                title: const Text('Workouts needing attention'),
+                title: const Text('Entrenamientos que requieren atención'),
                 children: [
                   for (final issue in report.issues)
                     Padding(

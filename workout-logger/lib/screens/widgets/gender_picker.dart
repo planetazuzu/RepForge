@@ -9,7 +9,7 @@ class GenderPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) => InputDecorator(
     decoration: InputDecoration(
-      labelText: 'Gender (optional)',
+      labelText: 'Género (opcional)',
       enabled: onChanged != null,
     ),
     child: DropdownButtonHideUnderline(
@@ -17,11 +17,11 @@ class GenderPicker extends StatelessWidget {
         value: value,
         isExpanded: true,
         items: const [
-          DropdownMenuItem(value: UserGender.male, child: Text('Male')),
-          DropdownMenuItem(value: UserGender.female, child: Text('Female')),
+          DropdownMenuItem(value: UserGender.male, child: Text('Hombre')),
+          DropdownMenuItem(value: UserGender.female, child: Text('Mujer')),
           DropdownMenuItem(
             value: UserGender.preferNotToSay,
-            child: Text('Prefer not to say'),
+            child: Text('Prefiero no decirlo'),
           ),
         ],
         onChanged: onChanged == null

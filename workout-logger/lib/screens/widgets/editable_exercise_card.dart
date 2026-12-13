@@ -97,7 +97,7 @@ class EditableExerciseCard extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Remove exercise',
+                  tooltip: 'Quitar ejercicio',
                   onPressed: () => _confirmDelete(context),
                   style: IconButton.styleFrom(
                     backgroundColor: AppColors.error.withValues(alpha: 0.1),
@@ -175,7 +175,7 @@ class EditableExerciseCard extends StatelessWidget {
                     Icon(Icons.add_rounded, size: 14, color: AppColors.primary),
                     SizedBox(width: 4),
                     Text(
-                      'Add Set',
+                      'Añadir serie',
                       style: TextStyle(
                         color: AppColors.primary,
                         fontSize: 12,
@@ -201,7 +201,7 @@ class EditableExerciseCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         title: const Text(
-          'Remove Exercise?',
+          '¿Quitar ejercicio?',
           style: TextStyle(color: AppColors.textPrimary),
         ),
         content: Text(
@@ -212,7 +212,7 @@ class EditableExerciseCard extends StatelessWidget {
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
             child: const Text(
-              'Cancel',
+              'Cancelar',
               style: TextStyle(color: AppColors.textSoft),
             ),
           ),
@@ -222,7 +222,7 @@ class EditableExerciseCard extends StatelessWidget {
               onDeleteExercise();
             },
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: const Text('Remove'),
+            child: const Text('Quitar'),
           ),
         ],
       ),
@@ -433,7 +433,7 @@ class _EditableSetRowState extends State<EditableSetRow> {
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'Add Drop',
+                      'Añadir serie descendente',
                       style: TextStyle(
                         color: AppColors.primary.withValues(alpha: 0.7),
                         fontSize: 11,

@@ -24,7 +24,7 @@ class AnalyticsScreen extends StatefulWidget {
 class _AnalyticsScreenState extends State<AnalyticsScreen> {
   int _tab = 0;
 
-  static const _tabs = ['Overview', 'Exercises', 'Targets', 'Records'];
+  static const _tabs = ['Resumen', 'Ejercicios', 'Objetivos', 'Récords'];
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +56,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'INSIGHTS',
+                  'ESTADÍSTICAS',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     fontSize: 11,
@@ -67,7 +67,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Analytics',
+                  'Análisis',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     fontSize: 28,
@@ -186,7 +186,7 @@ class _RecordsTabState extends State<_RecordsTab> {
             ),
             const SizedBox(height: 12),
             Text(
-              'No records yet',
+              'Todavía no hay récords',
               style: TextStyle(
                 fontFamily: 'Geist',
                 color: AppColors.textMuted,
@@ -196,7 +196,7 @@ class _RecordsTabState extends State<_RecordsTab> {
             ),
             const SizedBox(height: 4),
             Text(
-              'Finish a workout to set your first PRs',
+              'Completa un entrenamiento para conseguir tus primeros récords personales',
               style: TextStyle(
                 fontFamily: 'Geist',
                 color: AppColors.textFaint,
@@ -258,7 +258,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                 Row(
                   children: [
                     Text(
-                      '${allRecords.length} PRs',
+                      allRecords.length == 1 ? '1 récord' : '${allRecords.length} récords',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textPrimary,
@@ -281,7 +281,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                           ),
                         ),
                         child: Text(
-                          '$thisMonthCount this month',
+                          '$thisMonthCount este mes',
                           style: TextStyle(
                             fontFamily: 'GeistMono',
                             color: AppColors.warning,
@@ -314,14 +314,14 @@ class _RecordsTabState extends State<_RecordsTab> {
                         child: Row(
                           children: [
                             _FilterChip(
-                              label: 'All',
+                              label: 'Todos',
                               selected: _filter == _RecordsFilter.all,
                               onTap: () =>
                                   setState(() => _filter = _RecordsFilter.all),
                             ),
                             const SizedBox(width: 6),
                             _FilterChip(
-                              label: 'This month',
+                              label: 'Este mes',
                               selected: _filter == _RecordsFilter.thisMonth,
                               onTap: () => setState(
                                 () => _filter = _RecordsFilter.thisMonth,
@@ -329,7 +329,7 @@ class _RecordsTabState extends State<_RecordsTab> {
                             ),
                             const SizedBox(width: 6),
                             _FilterChip(
-                              label: 'By exercise',
+                              label: 'Por ejercicio',
                               selected: _filter == _RecordsFilter.byExercise,
                               onTap: () => setState(
                                 () => _filter = _RecordsFilter.byExercise,
@@ -368,8 +368,8 @@ class _RecordsTabState extends State<_RecordsTab> {
                             const SizedBox(width: 4),
                             Text(
                               _sort == _RecordsSort.recent
-                                  ? 'Recent'
-                                  : 'Heaviest',
+                                  ? 'Recientes'
+                                  : 'Mayor peso',
                               style: TextStyle(
                                 fontFamily: 'GeistMono',
                                 color: AppColors.textMuted,
@@ -430,7 +430,7 @@ class _NewestPRHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsProvider>();
-    final dateStr = DateFormat('MMM d, yyyy').format(record.achievedAt);
+    final dateStr = DateFormat('d MMM yyyy').format(record.achievedAt);
     final w = settings.toDisplay(record.bestWeight);
     final isTimeBased = record.bestDuration != null && record.bestDuration! > 0;
 
@@ -464,7 +464,7 @@ class _NewestPRHero extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Latest PR',
+                  'Último récord personal',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: isTimeBased ? AppColors.cyan : AppColors.warning,
@@ -512,7 +512,7 @@ class _NewestPRHero extends StatelessWidget {
                 isTimeBased
                     ? (record.bestWeight > 0
                           ? '+${w % 1 == 0 ? w.toStringAsFixed(0) : w.toStringAsFixed(1)} ${settings.unitLabel}'
-                          : 'Best Hold')
+                          : 'Mejor aguante')
                     : '${record.bestReps} reps',
                 style: TextStyle(
                   fontFamily: 'GeistMono',
@@ -617,7 +617,7 @@ class _PRCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsProvider>();
-    final dateStr = DateFormat('MMM d, yyyy').format(record.achievedAt);
+    final dateStr = DateFormat('d MMM yyyy').format(record.achievedAt);
     final displayWeight = settings.toDisplay(record.bestWeight);
     final displayVol = settings.toDisplay(record.bestVolume);
     final unit = settings.unitLabel;
@@ -678,7 +678,7 @@ class _PRCard extends StatelessWidget {
           Row(
             children: [
               _PRStat(
-                label: isTimeBased ? 'Best Hold' : 'Best Weight',
+                label: isTimeBased ? 'Mejor aguante' : 'Mejor peso',
                 value: isTimeBased
                     ? formatHoldDuration(record.bestDuration ?? 0)
                     : '${displayWeight.toStringAsFixed(displayWeight % 1 == 0 ? 0 : 1)} $unit',
@@ -686,7 +686,7 @@ class _PRCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               _PRStat(
-                label: isTimeBased ? 'Added Load' : 'Best Reps',
+                label: isTimeBased ? 'Carga añadida' : 'Mejores repeticiones',
                 value: isTimeBased
                     ? (record.bestWeight > 0
                           ? '${displayWeight.toStringAsFixed(displayWeight % 1 == 0 ? 0 : 1)} $unit'
@@ -696,9 +696,9 @@ class _PRCard extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.sm),
               _PRStat(
-                label: isTimeBased ? 'Hold Type' : 'Best Vol.',
+                label: isTimeBased ? 'Tipo de aguante' : 'Best Vol.',
                 value: isTimeBased
-                    ? 'Timed'
+                    ? 'Por tiempo'
                     : '${displayVol.toStringAsFixed(0)} $unit',
                 color: AppColors.success,
               ),

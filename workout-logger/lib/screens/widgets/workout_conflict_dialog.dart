@@ -26,25 +26,25 @@ class WorkoutConflictDialog extends StatelessWidget {
     final formattedStart = _formatStartTime();
 
     return AlertDialog(
-      title: const Text('Workout already in progress'),
+      title: const Text('Ya hay un entrenamiento en curso'),
       content: Text('You have an unfinished workout from $formattedStart.'),
       actions: [
         TextButton(
           onPressed: () =>
               Navigator.of(context).pop(StartWorkoutConflictAction.resume),
-          child: const Text('Resume'),
+          child: const Text('Reanudar'),
         ),
         TextButton(
           onPressed: () => Navigator.of(
             context,
           ).pop(StartWorkoutConflictAction.discardAndStart),
           style: TextButton.styleFrom(foregroundColor: AppTheme.error),
-          child: const Text('Discard & start new'),
+          child: const Text('Descartar e iniciar uno nuevo'),
         ),
         TextButton(
           onPressed: () =>
               Navigator.of(context).pop(StartWorkoutConflictAction.cancel),
-          child: const Text('Cancel'),
+          child: const Text('Cancelar'),
         ),
       ],
     );

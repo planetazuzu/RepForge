@@ -109,7 +109,7 @@ class MuscleBodyMap extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            view == BodyView.front ? 'Front' : 'Back',
+                            view == BodyView.front ? 'Frontal' : 'Posterior',
                             style: const TextStyle(
                               color: AppColors.textMuted,
                               fontSize: 12,
@@ -136,7 +136,7 @@ class MuscleBodyMap extends StatelessWidget {
           if (showControls) ...[
             const SizedBox(height: 12),
             const Text(
-              'Weekly volume relative to your most trained muscle',
+              'Volumen semanal relativo al músculo más entrenado',
               textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.textMuted, fontSize: 11),
             ),
@@ -145,7 +145,7 @@ class MuscleBodyMap extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Text(
-                  'None',
+                  'Ninguno',
                   style: TextStyle(color: AppColors.textMuted, fontSize: 11),
                 ),
                 for (final level in [0.0, 0.25, 0.5, 0.75, 1.0])
@@ -159,7 +159,7 @@ class MuscleBodyMap extends StatelessWidget {
                     ),
                   ),
                 const Text(
-                  'More',
+                  'Más',
                   style: TextStyle(color: AppColors.textMuted, fontSize: 11),
                 ),
               ],
@@ -167,7 +167,7 @@ class MuscleBodyMap extends StatelessWidget {
             if (onMuscleTap != null) ...[
               const SizedBox(height: 10),
               const Text(
-                'Tap a region or choose a muscle for details',
+                'Toca una zona o elige un músculo para ver los detalles',
                 style: TextStyle(color: AppColors.textMuted, fontSize: 12),
               ),
               const SizedBox(height: 6),

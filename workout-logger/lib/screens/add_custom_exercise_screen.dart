@@ -73,7 +73,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
     if (_muscleId == null && !_canKeepEmptyMuscles) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please select a primary muscle group'),
+          content: Text('Selecciona un grupo muscular principal'),
           backgroundColor: AppColors.error,
         ),
       );
@@ -144,7 +144,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.surface,
         title: Text(
-          _isEditing ? 'Edit Exercise' : 'New Exercise',
+          _isEditing ? 'Editar ejercicio' : 'Nuevo ejercicio',
           style: const TextStyle(color: AppColors.textPrimary),
         ),
         iconTheme: const IconThemeData(color: AppColors.textSoft),
@@ -161,7 +161,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
                     ),
                   )
                 : const Text(
-                    'Save',
+                    'Guardar',
                     style: TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w700,
@@ -214,7 +214,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
               const SizedBox(height: AppSpacing.lg),
 
               // Name
-              _label('EXERCISE NAME'),
+              _label('NOMBRE DEL EJERCICIO'),
               const SizedBox(height: AppSpacing.sm),
               Container(
                 decoration: BoxDecoration(
@@ -231,7 +231,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
                   textCapitalization: TextCapitalization.words,
                   inputFormatters: [LengthLimitingTextInputFormatter(50)],
                   decoration: const InputDecoration(
-                    hintText: 'e.g., Cable Lateral Raise',
+                    hintText: 'p. ej., elevación lateral en polea',
                     hintStyle: TextStyle(color: AppColors.textMuted),
                     prefixIcon: Icon(
                       Icons.fitness_center_rounded,
@@ -246,10 +246,10 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
                   ),
                   validator: (v) {
                     if (v == null || v.trim().isEmpty) {
-                      return 'Please enter an exercise name';
+                      return 'Introduce el nombre del ejercicio';
                     }
                     if (v.trim().length < 3) {
-                      return 'Name must be at least 3 characters';
+                      return 'El nombre debe tener al menos 3 caracteres';
                     }
                     return null;
                   },
@@ -259,14 +259,14 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
               const SizedBox(height: AppSpacing.lg),
 
               // Tracking Mode
-              _label('TRACKING TYPE'),
+              _label('TIPO DE SEGUIMIENTO'),
               const SizedBox(height: AppSpacing.sm),
               Row(
                 children: [
                   _CategoryTile(
-                    label: 'Reps & Weight',
+                    label: 'Repeticiones y peso',
                     icon: Icons.repeat_rounded,
-                    description: 'Sets & repetitions',
+                    description: 'Series y repeticiones',
                     selected: _exerciseType == ExerciseType.weightAndReps,
                     onTap: () => setState(
                       () => _exerciseType = ExerciseType.weightAndReps,
@@ -274,9 +274,9 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   _CategoryTile(
-                    label: 'Time-Based',
+                    label: 'Por tiempo',
                     icon: Icons.timer_rounded,
-                    description: 'Holds & duration (s)',
+                    description: 'Aguantes y duración (s)',
                     selected: _exerciseType == ExerciseType.timeBased,
                     onTap: () =>
                         setState(() => _exerciseType = ExerciseType.timeBased),
@@ -287,7 +287,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
               const SizedBox(height: AppSpacing.lg),
 
               // Category toggle
-              _label('EXERCISE CATEGORY'),
+              _label('CATEGORÍA DEL EJERCICIO'),
               if (_category == 'other')
                 const Text(
                   'Not classified by the source. You can choose a category below.',
@@ -296,17 +296,17 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
               Row(
                 children: [
                   _CategoryTile(
-                    label: 'Compound',
+                    label: 'Compuesto',
                     icon: Icons.fitness_center_rounded,
-                    description: 'Multiple muscle groups',
+                    description: 'Varios grupos musculares',
                     selected: _category == 'compound',
                     onTap: () => setState(() => _category = 'compound'),
                   ),
                   const SizedBox(width: AppSpacing.sm),
                   _CategoryTile(
-                    label: 'Isolation',
+                    label: 'Aislamiento',
                     icon: Icons.accessibility_new_rounded,
-                    description: 'Single muscle group',
+                    description: 'Un solo grupo muscular',
                     selected: _category == 'isolation',
                     onTap: () => setState(() => _category = 'isolation'),
                   ),
@@ -316,7 +316,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
               const SizedBox(height: AppSpacing.lg),
 
               // Attachments & Handles section
-              _label('ATTACHMENTS / HANDLES (OPTIONAL)'),
+              _label('ACCESORIOS / AGARRES (OPCIONAL)'),
               const SizedBox(height: AppSpacing.sm),
               Container(
                 decoration: BoxDecoration(
@@ -335,7 +335,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
                           fontSize: 14,
                         ),
                         decoration: const InputDecoration(
-                          hintText: 'e.g. Rope, V-Bar, Straight Bar',
+                          hintText: 'p. ej., cuerda, barra en V, barra recta',
                           hintStyle: TextStyle(
                             color: AppColors.textMuted,
                             fontSize: 13,
@@ -355,7 +355,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
                         color: AppColors.primary,
                         size: 22,
                       ),
-                      tooltip: 'Add attachment',
+                      tooltip: 'Añadir accesorio',
                       onPressed: _addHandle,
                     ),
                   ],
@@ -409,7 +409,7 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
               const SizedBox(height: AppSpacing.lg),
 
               // Muscle group grid
-              _label('PRIMARY MUSCLE GROUP'),
+              _label('GRUPO MUSCULAR PRINCIPAL'),
               const SizedBox(height: AppSpacing.sm),
               _MuscleGrid(
                 selected: _muscleId,
@@ -464,8 +464,8 @@ class _AddCustomExerciseScreenState extends State<AddCustomExerciseScreen> {
 
               GlowButton(
                 label: _isSubmitting
-                    ? 'Saving…'
-                    : (_isEditing ? 'Save Changes' : 'Add Exercise'),
+                    ? 'Guardando…'
+                    : (_isEditing ? 'Guardar cambios' : 'Añadir ejercicio'),
                 icon: _isEditing ? Icons.check_rounded : Icons.add_rounded,
                 onPressed: _isSubmitting ? null : _save,
                 fullWidth: true,

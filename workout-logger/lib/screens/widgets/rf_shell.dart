@@ -147,7 +147,7 @@ class RFScreenHeader extends StatelessWidget {
     this.badgeIcon,
     this.onBack,
     this.leadingIcon = Icons.arrow_back_rounded,
-    this.leadingTooltip = 'Back',
+    this.leadingTooltip = 'Volver',
     this.actions = const [],
     this.centreTitle = false,
     this.bottom,

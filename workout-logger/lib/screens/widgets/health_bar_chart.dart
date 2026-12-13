@@ -157,7 +157,7 @@ class HrRangeChart extends StatelessWidget {
                 '${b.minBpm}–${b.maxBpm} bpm',
                 if (b.restingBpm != null) 'resting ${b.restingBpm}',
               ]
-            : [b.label, 'no data'],
+            : [b.label, 'sin datos'],
       );
     }).toList();
 
@@ -309,7 +309,7 @@ class _HrDayPainter extends CustomPainter {
       final t = b.windowStart.toUtc().add(const Duration(hours: 5, minutes: 30));
       final h12 = t.hour == 0 ? 12 : (t.hour > 12 ? t.hour - 12 : t.hour);
       final mm = t.minute.toString().padLeft(2, '0');
-      final ap = t.hour < 12 ? 'AM' : 'PM';
+      final ap = t.hour < 12 ? 'a. m.' : 'p. m.';
       final lines = ['$h12:$mm $ap', '${b.minBpm}–${b.maxBpm} bpm', 'avg ${b.avgBpm.round()}'];
       final lineStyle = TextStyle(fontFamily: 'GeistMono', color: Colors.white, fontSize: 9.5);
       final painters = lines

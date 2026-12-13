@@ -59,7 +59,7 @@ class _WorkoutHrSectionState extends State<WorkoutHrSection> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: AppSpacing.md),
-            const RFSectionHeader('Heart rate'),
+            const RFSectionHeader('Frecuencia cardíaca'),
             const SizedBox(height: AppSpacing.sm),
             GlassCard(
               padding: const EdgeInsets.all(14),
@@ -69,11 +69,11 @@ class _WorkoutHrSectionState extends State<WorkoutHrSection> {
                 children: [
                   Row(
                     children: [
-                      _Pill(label: 'Avg', value: '${a.avgBpm}', color: AppColors.primary),
+                      _Pill(label: 'Media', value: '${a.avgBpm}', color: AppColors.primary),
                       const SizedBox(width: 6),
-                      _Pill(label: 'Peak', value: '${a.peakBpm}', color: AppColors.accent),
+                      _Pill(label: 'Máxima', value: '${a.peakBpm}', color: AppColors.accent),
                       const SizedBox(width: 6),
-                      _Pill(label: 'Min', value: '${a.minBpm}', color: AppColors.secondary),
+                      _Pill(label: 'Mín.', value: '${a.minBpm}', color: AppColors.secondary),
                     ],
                   ),
                   const SizedBox(height: 14),
@@ -81,7 +81,7 @@ class _WorkoutHrSectionState extends State<WorkoutHrSection> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'HR across the session · ⚑ = exercise',
+                        'Frecuencia cardíaca durante la sesión · ⚑ = ejercicio',
                         style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 11),
                       ),
                       Text('bpm', style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 11)),
@@ -111,7 +111,7 @@ class _WorkoutHrSectionState extends State<WorkoutHrSection> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          _expanded ? 'Hide per-rest breakdown ▴' : 'Show per-rest breakdown ▾',
+                          _expanded ? 'Ocultar desglose por descanso ▴' : 'Mostrar desglose por descanso ▾',
                           style: TextStyle(fontFamily: 'Geist', 
                             color: AppColors.textMuted,
                             fontSize: 12,
@@ -127,7 +127,7 @@ class _WorkoutHrSectionState extends State<WorkoutHrSection> {
                   ] else if (!a.hasRestAnalysis) ...[
                     const SizedBox(height: 10),
                     Text(
-                      'Per-rest recovery needs per-set timing, which this workout '
+                      'La recuperación entre descansos requiere tiempos por serie, que este entrenamiento '
                       'didn\'t record.',
                       style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 11, height: 1.4),
                     ),
@@ -189,16 +189,16 @@ class _RecoverySummary extends StatelessWidget {
                 style: TextStyle(fontFamily: 'Geist', color: AppColors.textMuted, fontSize: 11, height: 1.4),
                 children: [
                   const TextSpan(
-                    text: 'rests brought your HR down\n',
+                    text: 'los descansos redujeron tu FC en\n',
                     style: TextStyle(color: AppColors.textSoft, fontWeight: FontWeight.w600),
                   ),
-                  TextSpan(text: 'avg '),
+                  TextSpan(text: 'media '),
                   TextSpan(
                     text: '−${analysis.avgRecoveryBpm} bpm',
                     style: const TextStyle(color: AppColors.success, fontWeight: FontWeight.w700),
                   ),
-                  TextSpan(text: ' per rest'),
-                  if (tooShort > 0) TextSpan(text: ' · $tooShort too short to drop'),
+                  TextSpan(text: ' por descanso'),
+                  if (tooShort > 0) TextSpan(text: ' · $tooShort descansos demasiado cortos para bajar la frecuencia cardíaca'),
                 ],
               ),
             ),

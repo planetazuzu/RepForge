@@ -40,10 +40,10 @@ class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
 
   static const _navItems = [
-    FloatingNavItem(icon: Icons.home_rounded,      label: 'Home'),
-    FloatingNavItem(icon: Icons.layers_rounded,    label: 'Training'),
-    FloatingNavItem(icon: Icons.history_rounded,   label: 'History'),
-    FloatingNavItem(icon: Icons.bar_chart_rounded, label: 'Stats'),
+    FloatingNavItem(icon: Icons.home_rounded,      label: 'label: 'Inicio''),
+    FloatingNavItem(icon: Icons.layers_rounded,    label: 'label: 'Entrenamiento''),
+    FloatingNavItem(icon: Icons.history_rounded,   label: 'label: 'Historial''),
+    FloatingNavItem(icon: Icons.bar_chart_rounded, label: 'label: 'Estadísticas''),
   ];
 
   void switchTab(int index) => setState(() => _currentIndex = index);
@@ -163,9 +163,9 @@ class _DashboardTab extends StatelessWidget {
 
   String _greeting() {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Good morning,';
-    if (h < 17) return 'Good afternoon,';
-    return 'Good evening,';
+    if (h < 12) return 'Buenos días,';
+    if (h < 17) return 'Buenas tardes,';
+    return 'Buenas noches,';
   }
 
   // Generate deterministic 14-week heatmap (98 cells, col-major)
@@ -248,7 +248,7 @@ class _DashboardTab extends StatelessWidget {
 
   Widget _buildHeader(BuildContext context, _HomeScreenState? homeState) {
     final now = DateTime.now();
-    final dateStr = DateFormat('EEEE · MMM d').format(now);
+    final dateStr = DateFormat('EEEE · d MMM', 'es').format(now);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -425,7 +425,7 @@ class _DashboardTab extends StatelessWidget {
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              'STREAK',
+                              'RACHA',
                               style: TextStyle(fontFamily: 'Geist', 
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
@@ -452,7 +452,7 @@ class _DashboardTab extends StatelessWidget {
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              'days',
+                              'días',
                               style: TextStyle(fontFamily: 'Geist', 
                                 fontSize: 16,
                                 color: AppColors.textMuted,
@@ -464,8 +464,8 @@ class _DashboardTab extends StatelessWidget {
                         const SizedBox(height: 6),
                         Text(
                           streak == 0
-                              ? 'Start your streak today'
-                              : 'Keep it going — you\'re on a roll',
+                              ? 'Empieza tu racha hoy'
+                              : 'Sigue así: ¡vas por buen camino!',
                           style: TextStyle(fontFamily: 'Geist', 
                             fontSize: 13,
                             color: AppColors.textMuted,
@@ -508,7 +508,7 @@ class _DashboardTab extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            isActive ? 'Resume' : 'Start',
+                            isActive ? 'Continuar' : 'Empezar',
                             style: TextStyle(fontFamily: 'Geist', 
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -637,14 +637,14 @@ class _DashboardTab extends StatelessWidget {
 
     final stats = [
       _StatItem(
-        label: 'This week',
+        label: 'Esta semana',
         value: '${weekSessions.length}',
         unit: '/ 5 goal',
         color: AppColors.primary,
         spark: weeklyWorkouts,
       ),
       _StatItem(
-        label: timed ? 'Timed work' : 'Volume',
+        label: timed ? 'Tiempo de entrenamiento' : 'Volumen',
         value: displayVol >= 1000
             ? '${(displayVol / 1000).toStringAsFixed(1)}k'
             : displayVol.toStringAsFixed(0),
@@ -653,14 +653,14 @@ class _DashboardTab extends StatelessWidget {
         spark: weeklyVolumes,
       ),
       _StatItem(
-        label: 'Sets',
+        label: 'Series',
         value: '$weekSets',
-        unit: 'this week',
+        unit: 'esta semana',
         color: AppColors.success,
         spark: weeklySets,
       ),
       _StatItem(
-        label: 'Avg time',
+        label: 'Tiempo medio',
         value: '$avgDuration',
         unit: 'min',
         color: AppColors.warning,
@@ -700,7 +700,7 @@ class _DashboardTab extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Activity',
+                'Actividad',
                 style: TextStyle(fontFamily: 'Geist', 
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -708,7 +708,7 @@ class _DashboardTab extends StatelessWidget {
                 ),
               ),
               Text(
-                'Last 14 weeks',
+                'Últimas 14 semanas',
                 style: TextStyle(fontFamily: 'Geist', 
                   fontSize: 11,
                   color: AppColors.textMuted,
@@ -751,7 +751,7 @@ class _DashboardTab extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                exposure ? 'Weekly muscle exposure' : 'Weekly muscle volume',
+                exposure ? 'Estimulación muscular semanal' : 'Volumen muscular semanal',
                 style: TextStyle(fontFamily: 'Geist', 
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -759,7 +759,7 @@ class _DashboardTab extends StatelessWidget {
                 ),
               ),
               Text(
-                exposure ? 'weighted sets' : settings.unitLabel,
+                exposure ? 'series ponderadas' : settings.unitLabel,
                 style: TextStyle(fontFamily: 'Geist', 
                   fontSize: 11,
                   color: AppColors.textMuted,
@@ -779,7 +779,7 @@ class _DashboardTab extends StatelessWidget {
                   children: topMuscles.isEmpty
                       ? [
                           Text(
-                            'No training logged this week',
+                            'No hay entrenamientos registrados esta semana',
                             style: TextStyle(fontFamily: 'Geist', 
                               fontSize: 12,
                               color: AppColors.textMuted,
@@ -869,7 +869,7 @@ class _DashboardTab extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Recent workouts',
+                'Entrenamientos recientes',
                 style: TextStyle(fontFamily: 'Geist', 
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -879,7 +879,7 @@ class _DashboardTab extends StatelessWidget {
               GestureDetector(
                 onTap: () => homeState?.switchTab(2),
                 child: Text(
-                  'See all',
+                  'Ver todo',
                   style: TextStyle(fontFamily: 'Geist', 
                     fontSize: 12,
                     color: AppColors.primary,
@@ -895,7 +895,7 @@ class _DashboardTab extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Center(
               child: Text(
-                'No workouts yet — start one!',
+                'Todavía no hay entrenamientos. ¡Empieza uno!',
                 style: TextStyle(fontFamily: 'Geist', 
                   fontSize: 13,
                   color: AppColors.textMuted,
@@ -939,8 +939,8 @@ class _DashboardTab extends StatelessWidget {
                         children: [
                           Text(
                             s.routineId != null
-                                ? (provider.routines.cast<Routine?>().firstWhere((r) => r?.id == s.routineId, orElse: () => null)?.name ?? 'Workout')
-                                : 'Quick Workout',
+                                ? (provider.routines.cast<Routine?>().firstWhere((r) => r?.id == s.routineId, orElse: () => null)?.name ?? 'Entrenamiento')
+                                : 'Entrenamiento rápido',
                             style: TextStyle(fontFamily: 'Geist', 
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
@@ -990,10 +990,10 @@ class _DashboardTab extends StatelessWidget {
   String _formatSessionDate(DateTime d) {
     final now = DateTime.now();
     final diff = now.difference(d).inDays;
-    if (diff == 0) return 'Today';
-    if (diff == 1) return 'Yesterday';
+    if (diff == 0) return 'Hoy';
+    if (diff == 1) return 'Ayer';
     if (diff < 7) return '${diff}d ago';
-    return DateFormat('MMM d').format(d);
+    return DateFormat('d MMM', 'es').format(d);
   }
 
   String _capitalize(String s) =>
@@ -1107,7 +1107,7 @@ class _RoutineSelectorSheet extends StatelessWidget {
         ),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-          child: RFSectionHeader('Select Routine'),
+          child: RFSectionHeader('Seleccionar rutina'),
         ),
         Flexible(
           child: ListView(
@@ -1131,14 +1131,14 @@ class _RoutineSelectorSheet extends StatelessWidget {
                   ),
                 ),
                 title: Text(
-                  'Quick Start',
+                  'Inicio rápido',
                   style: TextStyle(fontFamily: 'Geist', 
                     color: AppColors.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 subtitle: Text(
-                  'Empty workout, no routine',
+                  'Entrenamiento vacío, sin rutina',
                   style: TextStyle(fontFamily: 'Geist', color: AppColors.textMuted),
                 ),
                 trailing: const Icon(Icons.play_arrow_rounded, color: AppColors.primary),
@@ -1288,7 +1288,7 @@ class _WeeklyInsightsCardState extends State<_WeeklyInsightsCard> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'This Week\'s Insights',
+                  'Estadísticas de esta semana',
                   style: TextStyle(fontFamily: 'Geist', 
                     color: AppColors.textPrimary,
                     fontSize: 14,
@@ -1319,7 +1319,7 @@ class _WeeklyInsightsCardState extends State<_WeeklyInsightsCard> {
                           ),
                         )
                       : Text(
-                          hasInsights ? 'Refresh' : 'Generate',
+                          hasInsights ? 'Actualizar' : 'Generar',
                           style: TextStyle(fontFamily: 'Geist', 
                             color: AppColors.primary,
                             fontSize: 11,
@@ -1361,7 +1361,7 @@ class _WeeklyInsightsCardState extends State<_WeeklyInsightsCard> {
           ] else ...[
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Tap Generate to get a personalised coaching summary for this week.',
+              'Pulsa Generar para obtener un resumen personalizado de tu entrenamiento de esta semana.',
               style: TextStyle(fontFamily: 'Geist', 
                 color: AppColors.textMuted,
                 fontSize: 13,

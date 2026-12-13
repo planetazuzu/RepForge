@@ -258,7 +258,7 @@ class RecentSessionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dateStr = DateFormat('MMM d').format(session.date);
-    final timeStr = DateFormat('h:mm a').format(session.date);
+    final timeStr = DateFormat('HH:mm').format(session.date);
     final volume = session.totalVolume;
     final volStr = volume >= 1000
         ? '${(volume / 1000).toStringAsFixed(1)}k kg'
@@ -409,13 +409,13 @@ class RoutineCard extends StatelessWidget {
                       if (onEdit != null)
                         const PopupMenuItem(
                           value: 'edit',
-                          child: Text('Edit'),
+                          child: Text('Editar'),
                         ),
                       if (onDelete != null)
                         const PopupMenuItem(
                           value: 'delete',
                           child: Text(
-                            'Delete',
+                            'Eliminar',
                             style: TextStyle(color: AppColors.error),
                           ),
                         ),
@@ -659,7 +659,7 @@ class ExerciseCard extends StatelessWidget {
               children: [
                 if (exercise.isCustom)
                   const RFChip(
-                    label: 'Custom',
+                    label: 'Personalizado',
                     small: true,
                     color: AppColors.accent,
                   ),

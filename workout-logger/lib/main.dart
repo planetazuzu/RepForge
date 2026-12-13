@@ -6,7 +6,10 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -99,6 +102,8 @@ Future<void> _resolveStorageBackend() async {
 void main() async {
   DebugLogBuffer.attach();
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('es');
+  Intl.defaultLocale = 'es';
   final previousErrorHandler = FlutterError.onError;
   FlutterError.onError = (details) {
     DebugLogBuffer.instance.write(
@@ -288,6 +293,9 @@ class WorkoutLoggerApp extends StatelessWidget {
         theme: repforgeA2UiTheme,
         child: MaterialApp(
           title: 'RepForge',
+          locale: const Locale('es'),
+          supportedLocales: const [Locale('es')],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.darkTheme,
           // Above the Navigator, so every route feeds the ambient glow.

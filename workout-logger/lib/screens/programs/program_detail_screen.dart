@@ -49,18 +49,18 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
               color: AppColors.cardHigh,
               onSelected: _handleMenuAction,
               itemBuilder: (_) => [
-                const PopupMenuItem(value: 'edit', child: Text('Edit program')),
+                const PopupMenuItem(value: 'edit', child: Text('Editar programa')),
                 const PopupMenuItem(
                   value: 'export',
                   child: Text(
-                    'Export JSON',
+                    'Exportar JSON',
                     style: TextStyle(color: AppColors.textPrimary),
                   ),
                 ),
                 const PopupMenuItem(
                   value: 'delete',
                   child: Text(
-                    'Delete',
+                    'Eliminar',
                     style: TextStyle(color: AppColors.error),
                   ),
                 ),
@@ -202,7 +202,7 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
                 ),
                 SizedBox(width: 4),
                 Text(
-                  'Imported',
+                  'Importado',
                   style: TextStyle(color: AppColors.textMuted, fontSize: 12),
                 ),
               ],
@@ -262,7 +262,7 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'PHASES',
+            'FASES',
             style: TextStyle(
               color: AppColors.textMuted,
               fontSize: 11,
@@ -356,7 +356,7 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         title: const Text(
-          'Export Program',
+          'Exportar programa',
           style: TextStyle(color: AppColors.textPrimary),
         ),
         content: SizedBox(
@@ -380,7 +380,7 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: const Text(
-                    'JSON copied to clipboard',
+                    'JSON copiado al portapapeles',
                     style: TextStyle(color: AppColors.textPrimary),
                   ),
                   backgroundColor: AppColors.cardHigh,
@@ -392,14 +392,14 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
               );
             },
             child: const Text(
-              'Copy',
+              'Copiar',
               style: TextStyle(color: AppColors.primary),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text(
-              'Close',
+              'Cerrar',
               style: TextStyle(color: AppColors.textSoft),
             ),
           ),
@@ -417,7 +417,7 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         title: const Text(
-          'Delete Program?',
+          '¿Eliminar programa?',
           style: TextStyle(color: AppColors.textPrimary),
         ),
         content: Text(
@@ -428,7 +428,7 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text(
-              'Cancel',
+              'Cancelar',
               style: TextStyle(color: AppColors.textSoft),
             ),
           ),
@@ -442,7 +442,7 @@ class _ProgramDetailScreenState extends State<ProgramDetailScreen> {
               }
             },
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: const Text('Delete'),
+            child: const Text('Eliminar'),
           ),
         ],
       ),
@@ -460,7 +460,7 @@ class _FollowButton extends StatelessWidget {
     child: FilledButton.icon(
       onPressed: onFollow,
       icon: const Icon(Icons.play_arrow_rounded),
-      label: const Text('Follow program'),
+      label: const Text('Seguir programa'),
     ),
   );
 }
@@ -477,7 +477,7 @@ class _WeeksHeading extends StatelessWidget {
       AppSpacing.sm,
     ),
     child: Text(
-      'WEEKS',
+      'SEMANAS',
       style: TextStyle(
         color: AppColors.textMuted,
         fontSize: 11,

@@ -49,7 +49,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
     final grouped = <String, List<Exercise>>{};
     for (final ex in filtered) {
       final muscle = ex.muscleActivations.isEmpty
-          ? provider.muscleProfileFor(ex.id,exercise:ex)?.primaryMuscle ?? 'Unknown'
+          ? provider.muscleProfileFor(ex.id,exercise:ex)?.primaryMuscle ?? 'Desconocido'
           : ex.primaryMuscle;
       grouped.putIfAbsent(muscle, () => []).add(ex);
     }
@@ -73,8 +73,8 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
               child: grouped.isEmpty
                   ? RFEmptyState(
                       icon: Icons.search_off_rounded,
-                      title: 'No exercises found',
-                      subtitle: 'Try a different search or filter',
+                      title: 'No se encontraron ejercicios',
+                      subtitle: 'Prueba con otra búsqueda o filtro',
                     )
                   : ListView.builder(
                       physics: const BouncingScrollPhysics(),
@@ -148,7 +148,7 @@ class _Header extends StatelessWidget {
       child: Row(
         children: [
           const Text(
-            'Exercises',
+            'Ejercicios',
             style: TextStyle(
               color: AppColors.textPrimary,
               fontSize: 28,
@@ -208,7 +208,7 @@ class _SearchBar extends StatelessWidget {
           onChanged: onChanged,
           style: const TextStyle(color: AppColors.textPrimary, fontSize: 14),
           decoration: InputDecoration(
-            hintText: 'Search exercises…',
+            hintText: 'Buscar ejercicios…',
             hintStyle: const TextStyle(
               color: AppColors.textMuted,
               fontSize: 14,
@@ -252,7 +252,7 @@ class _MuscleFilterChips extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
         children: [
           _Chip(
-            label: 'All',
+            label: 'Todos',
             isSelected: selected == null,
             color: AppColors.primary,
             onTap: () => onSelected(null),
@@ -432,7 +432,7 @@ class _ExerciseSelectorScreenState extends State<ExerciseSelectorScreen> {
                 fontSize: 14,
               ),
               decoration: const InputDecoration(
-                hintText: 'Search exercises…',
+                hintText: 'Buscar ejercicios…',
                 hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 14),
                 prefixIcon: Icon(
                   Icons.search_rounded,
@@ -462,7 +462,7 @@ class _ExerciseSelectorScreenState extends State<ExerciseSelectorScreen> {
                 GestureDetector(
                   onTap: () => setState(() => _selectedIds.clear()),
                   child: const Text(
-                    'Clear',
+                    'Limpiar',
                     style: TextStyle(color: AppColors.error, fontSize: 12),
                   ),
                 ),

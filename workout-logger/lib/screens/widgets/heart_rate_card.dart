@@ -45,7 +45,7 @@ class HeartRateCard extends StatelessWidget {
                         const Icon(Icons.favorite_rounded, size: 13, color: AppColors.accent),
                         const SizedBox(width: 5),
                         Text(
-                          'Heart rate',
+                          'Frecuencia cardíaca',
                           style: TextStyle(fontFamily: 'Geist', 
                             color: AppColors.textPrimary,
                             fontSize: 13,
@@ -57,7 +57,7 @@ class HeartRateCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Today · all-day',
+                      'Hoy · todo el día',
                       style: TextStyle(fontFamily: 'Geist', color: AppColors.textFaint, fontSize: 11),
                     ),
                   ],
@@ -69,14 +69,14 @@ class HeartRateCard extends StatelessWidget {
             Row(
               children: [
                 _MiniStat(
-                  label: 'Resting',
+                  label: 'En reposo',
                   value: snap.restingBpm?.toString() ?? '—',
                   unit: 'bpm',
                   color: AppColors.secondary,
                 ),
-                _MiniStat(label: 'Min', value: '${snap.minBpm}', unit: 'bpm', color: AppColors.textMuted),
-                _MiniStat(label: 'Max', value: '${snap.maxBpm}', unit: 'bpm', color: AppColors.accent),
-                _MiniStat(label: 'Avg', value: '${snap.avgBpm.round()}', unit: 'bpm', color: AppColors.primary),
+                _MiniStat(label: 'Mín.', value: '${snap.minBpm}', unit: 'bpm', color: AppColors.textMuted),
+                _MiniStat(label: 'Máx.', value: '${snap.maxBpm}', unit: 'bpm', color: AppColors.accent),
+                _MiniStat(label: 'Media', value: '${snap.avgBpm.round()}', unit: 'bpm', color: AppColors.primary),
               ],
             ),
             const SizedBox(height: 8),

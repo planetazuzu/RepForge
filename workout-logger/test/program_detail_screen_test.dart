@@ -104,14 +104,14 @@ void main() {
       await tester.tap(startButton);
       await tester.pumpAndSettle();
 
-      expect(find.text('Workout already in progress'), findsOneWidget);
+      expect(find.text('Ya hay un entrenamiento en curso'), findsOneWidget);
 
-      await tester.tap(find.text('Resume'));
+      await tester.tap(find.text('Reanudar'));
       await tester.pumpAndSettle();
 
       expect(find.byType(WorkoutFlowScreen), findsOneWidget);
-      expect(find.textContaining('120s rest'), findsOneWidget);
-      expect(find.textContaining('45s rest'), findsNothing);
+      expect(find.textContaining('Descanso: 120 s'), findsOneWidget);
+      expect(find.textContaining('Descanso: 45 s'), findsNothing);
     });
   });
 }

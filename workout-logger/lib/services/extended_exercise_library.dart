@@ -28,8 +28,8 @@ class MuscleIntensityProfile {
   final String? _resistanceAttribution;
   final String? _stretchAttribution;
   String get resistanceAttribution =>
-      _resistanceAttribution ?? 'Library reference';
-  String get stretchAttribution => _stretchAttribution ?? 'Library reference';
+      _resistanceAttribution ?? 'Referencia de la biblioteca';
+  String get stretchAttribution => _stretchAttribution ?? 'Referencia de la biblioteca';
 
   String? get primaryMuscle {
     final scores = resistance.isNotEmpty ? resistance : stretch;

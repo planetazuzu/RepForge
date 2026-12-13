@@ -58,14 +58,14 @@ class _ProfileScreenState extends State<ProfileScreen>
       );
       if (mounted) {
         _showSnack(
-          'All exercise photo guides are available offline.',
+          'Todas las guías fotográficas de ejercicios están disponibles sin conexión.',
           AppColors.success,
         );
       }
     } catch (_) {
       if (mounted) {
         _showSnack(
-          'Download stopped. $_guidesDownloaded guides saved; tap to retry.',
+          'Descarga interrumpida. Se han guardado $_guidesDownloaded guías; toca para reintentar.',
           AppColors.error,
         );
       }
@@ -164,7 +164,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       if (granted) {
         final settings = context.read<SettingsProvider>();
         await settings.setHealthConnectEnabled(true);
-        _showSnack('Health Connect connected!', AppColors.success);
+        _showSnack('¡Health Connect conectado!', AppColors.success);
       } else {
         _showSnack(
           'Open Health Connect → App permissions → RepForge and enable Exercise.',
@@ -220,7 +220,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         if (!mounted) return;
         // Compute the first snapshot right away so the home card appears.
         unawaited(context.read<ReadinessManager>().refresh(force: true));
-        _showSnack('Readiness insights enabled!', AppColors.success);
+        _showSnack('¡Información de recuperación activada!', AppColors.success);
       } else {
         debugPrint(
           '[Readiness] still no granted types — showing manual instructions',
@@ -251,7 +251,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         return;
       }
       await sync.sync(force: true);
-      if (mounted) _showSnack('Coach data synced!', AppColors.success);
+      if (mounted) _showSnack('¡Datos del entrenador sincronizados!', AppColors.success);
     } catch (e) {
       if (mounted) _showSnack('Sync failed. Try again later.', AppColors.error);
     } finally {
@@ -281,13 +281,13 @@ class _ProfileScreenState extends State<ProfileScreen>
       // ignore: deprecated_member_use
       final result = await Share.shareXFiles([
         XFile(file.path),
-      ], subject: 'RepForge Backup');
+      ], subject: 'Copia de seguridad de RepForge');
       debugPrint(
         '[Backup] share finished: status=${result.status.name} elapsedMs=${watch.elapsedMilliseconds}',
       );
       if (!mounted) return;
       if (result.status == ShareResultStatus.success) {
-        _showSnack('Backup exported successfully!', AppColors.success);
+        _showSnack('¡Copia de seguridad exportada correctamente!', AppColors.success);
       }
     } catch (e, stack) {
       debugPrint(
@@ -311,7 +311,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
         title: Text(
-          'Import Backup',
+          'Importar copia de seguridad',
           style: TextStyle(
             fontFamily: 'Geist',
             color: AppColors.textPrimary,
@@ -327,7 +327,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
-              'Cancel',
+              'Cancelar',
               style: TextStyle(fontFamily: 'Geist', color: AppColors.textMuted),
             ),
           ),
@@ -335,7 +335,7 @@ class _ProfileScreenState extends State<ProfileScreen>
             onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(foregroundColor: AppColors.primary),
             child: Text(
-              'Choose File',
+              'Elegir archivo',
               style: TextStyle(
                 fontFamily: 'Geist',
                 fontWeight: FontWeight.w600,
@@ -487,11 +487,11 @@ class _ProfileScreenState extends State<ProfileScreen>
                 Card(
                   child: ListTile(
                     leading: const Icon(Icons.download_for_offline_outlined),
-                    title: const Text('Download all exercise guides'),
+                    title: const Text('Descargar todas las guías de ejercicios'),
                     subtitle: Text(
                       _isDownloadingGuides
                           ? 'Downloading guide ${_guidesDownloaded + 1} of 6…'
-                          : 'Save 12 curated photos for offline viewing',
+                          : 'Guardar 12 imágenes seleccionadas para verlas sin conexión',
                     ),
                     trailing: _isDownloadingGuides
                         ? const CircularProgressIndicator()
@@ -506,13 +506,13 @@ class _ProfileScreenState extends State<ProfileScreen>
                   Card(
                     child: ListTile(
                       leading: const Icon(Icons.link),
-                      title: const Text('Desktop AI access (beta)'),
+                      title: const Text('Acceso a IA de escritorio (beta)'),
                       subtitle: Text(
                         mcp.pendingApprovals.isNotEmpty
-                            ? 'A desktop change is ready for review'
+                            ? 'Hay un cambio de escritorio listo para revisar'
                             : mcp.isActive
-                            ? 'Pairing is active'
-                            : 'Pair with an MCP client',
+                            ? 'La vinculación está activa'
+                            : 'Vincular con un cliente MCP',
                       ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => Navigator.of(context).push(
@@ -645,7 +645,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Settings & preferences',
+                    'Ajustes y preferencias',
                     style: TextStyle(
                       fontFamily: 'Geist',
                       color: AppColors.textMuted,

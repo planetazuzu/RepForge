@@ -82,7 +82,7 @@ class _WorkoutHeaderState extends State<WorkoutHeader> {
           'Exercise ${widget.currentExerciseIndex + 1} of ${widget.totalExercises} · Set ${widget.setNumber}',
       onBack: widget.onClose,
       leadingIcon: Icons.close_rounded,
-      leadingTooltip: 'Cancel workout',
+      leadingTooltip: 'Cancelar entrenamiento',
       actions: [
         _ElapsedChip(label: _elapsedLabel),
         _OptionsMenu(
@@ -110,7 +110,7 @@ class _ElapsedChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Elapsed time',
+      label: 'Tiempo transcurrido',
       value: label,
       child: Container(
         // A floor, not a fixed height: a large text scale needs more than 38pt.
@@ -177,7 +177,7 @@ class _OptionsMenu extends StatelessWidget {
         }
       },
       itemBuilder: (_) => [
-        const PopupMenuItem(value: 'remove', child: Text('Remove Last Set')),
+        const PopupMenuItem(value: 'remove', child: Text('Eliminar última serie')),
         const PopupMenuDivider(),
         for (final s in [30, 60, 90, 120, 180])
           PopupMenuItem(
@@ -197,7 +197,7 @@ class _OptionsMenu extends StatelessWidget {
         const PopupMenuDivider(),
         const PopupMenuItem(
           value: 'finish',
-          child: Text('Finish Workout',
+          child: Text('Finalizar entrenamiento',
               style: TextStyle(color: AppColors.success)),
         ),
       ],

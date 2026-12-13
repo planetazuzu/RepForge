@@ -41,12 +41,12 @@ void main() {
       settingsProvider: settings,
       workoutProvider: workout,
     );
-    await tester.ensureVisible(find.text('Download all exercise guides'));
-    await tester.tap(find.text('Download all exercise guides'));
+    await tester.ensureVisible(find.text('Descargar todas las guías de ejercicios'));
+    await tester.tap(find.text('Descargar todas las guías de ejercicios'));
     await tester.pumpAndSettle();
     expect(cache.calls, 1);
     expect(
-      find.text('All exercise photo guides are available offline.'),
+      find.text('Todas las guías fotográficas de ejercicios están disponibles sin conexión.'),
       findsOneWidget,
     );
   });

@@ -590,7 +590,7 @@ class _NumberPickerSheetState extends State<NumberPickerSheet> {
             ),
             const SizedBox(height: AppSpacing.xl),
             GlowButton(
-              label: 'Confirm',
+              label: 'Confirmar',
               onPressed: () => Navigator.pop(context, _value),
             ),
             const SizedBox(height: AppSpacing.sm),

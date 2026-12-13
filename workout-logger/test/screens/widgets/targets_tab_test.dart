@@ -22,7 +22,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('No Targets Set'), findsOneWidget);
+    expect(find.text('No hay objetivos definidos'), findsOneWidget);
   });
 
   testWidgets('Renders TargetsTab with active targets list', (WidgetTester tester) async {
@@ -48,10 +48,10 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('No Targets Set'), findsNothing);
+    expect(find.text('No hay objetivos definidos'), findsNothing);
     // The target for bench_press should render its exercise name or value.
     expect(
-      find.textContaining('Bench Press').evaluate().isNotEmpty ||
+      find.textContaining('Press de banca').evaluate().isNotEmpty ||
           find.textContaining('bench').evaluate().isNotEmpty ||
           find.textContaining('80').evaluate().isNotEmpty ||
           find.textContaining('100').evaluate().isNotEmpty,

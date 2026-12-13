@@ -53,7 +53,7 @@ class _WelcomePageState extends State<WelcomePage> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not save your profile. Try again.')));
+          const SnackBar(content: Text('No se ha podido guardar tu perfil. Inténtalo de nuevo.')));
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -104,7 +104,7 @@ class _WelcomePageState extends State<WelcomePage> {
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   Text(
-                    'Welcome to\nRepForge',
+                    'Te damos la bienvenida a\nRepForge',
                     style: TextStyle(
                       fontFamily: 'Geist',
                       fontSize: 36,
@@ -116,7 +116,7 @@ class _WelcomePageState extends State<WelcomePage> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Track every rep. Beat every record.\nForge your best self.',
+                    'Registra cada repetición. Supera tus marcas.\nConstruye tu mejor versión.',
                     style: TextStyle(
                       fontFamily: 'Geist',
                       fontSize: 15,
@@ -126,7 +126,7 @@ class _WelcomePageState extends State<WelcomePage> {
                   ),
                   const SizedBox(height: 36),
                   Text(
-                    'WHAT SHOULD WE CALL YOU?',
+                    '¿CÓMO TE LLAMAMOS?',
                     style: TextStyle(
                       fontFamily: 'Geist',
                       fontSize: 11,
@@ -147,7 +147,7 @@ class _WelcomePageState extends State<WelcomePage> {
                       fontWeight: FontWeight.w500,
                     ),
                     decoration: InputDecoration(
-                      hintText: 'Your name',
+                      hintText: 'Tu nombre',
                       hintStyle: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textFaint,
@@ -180,13 +180,13 @@ class _WelcomePageState extends State<WelcomePage> {
                   GenderPicker(value: _gender, onChanged: _saving ? null :
                     (value) => setState(() => _gender = value)),
                   const SizedBox(height: 8),
-                  const Text('Chooses muscle diagrams throughout the app. Change your gender in Profile.',
+                  const Text('Esta opción determina los diagramas musculares de la aplicación. Puedes cambiarla en Perfil.',
                     style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
                   const SizedBox(height: AppSpacing.md),
                   SizedBox(
                     width: double.infinity,
                     child: GlowButton(
-                      label: _saving ? 'Setting up…' : "Let's Go!",
+                      label: _saving ? 'Preparando…' : "Let's Go!",
                       icon: Icons.arrow_forward_rounded,
                       onPressed: _saving ? null : _submit,
                     ),
@@ -223,7 +223,7 @@ class _GenderSetupPageState extends State<GenderSetupPage> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Could not save your gender. Please try again.')));
+          content: Text('No se ha podido guardar el género. Inténtalo de nuevo.')));
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -236,15 +236,15 @@ class _GenderSetupPageState extends State<GenderSetupPage> {
     body: SafeArea(child: Center(child: SingleChildScrollView(
       padding: const EdgeInsets.all(AppSpacing.xl),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const Text('Choose your gender', style: TextStyle(
+        const Text('Selecciona tu género', style: TextStyle(
           color: AppColors.textPrimary, fontSize: 28, fontWeight: FontWeight.w700)),
         const SizedBox(height: AppSpacing.md),
         const Text('This selects the muscle diagrams used throughout RepForge. You can change your gender later in Profile.',
           style: TextStyle(color: AppColors.textMuted, fontSize: 14)),
         const SizedBox(height: AppSpacing.xl),
         for (final entry in const {
-          UserGender.male: 'Male', UserGender.female: 'Female',
-          UserGender.preferNotToSay: 'Prefer not to say',
+          UserGender.male: 'Hombre', UserGender.female: 'Mujer',
+          UserGender.preferNotToSay: 'Prefiero no decirlo',
         }.entries) Padding(padding: const EdgeInsets.only(bottom: AppSpacing.md),
           child: OutlinedButton(onPressed: _saving ? null : () => _select(entry.key),
             child: Text(entry.value))),
@@ -340,7 +340,7 @@ class _VersionUpdateSheet extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'RepForge is better than ever',
+                        'RepForge es mejor que nunca',
                         style: TextStyle(
                           fontFamily: 'Geist',
                           color: AppColors.textMuted,

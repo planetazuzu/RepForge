@@ -61,12 +61,12 @@ class MetricGaugeSpec extends A2UiSpec<MetricGaugeProps> {
         example: {
           'component': 'MetricGauge',
           'props': {
-            'title': 'Readiness',
+            'title': 'Recuperación',
             'value': 82,
             'min': 0,
             'max': 100,
             'unit': 'pts',
-            'status': 'Optimal',
+            'status': 'Óptimo',
           },
         },
       );

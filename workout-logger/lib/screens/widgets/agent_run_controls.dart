@@ -57,7 +57,7 @@ class AgentRunControls extends StatelessWidget {
         if (needsRecovery)
           TextButton(
             onPressed: onStop,
-            child: const Text('Stop interrupted reply'),
+            child: const Text('Detener respuesta interrumpida'),
           )
         else if (isRunning)
           Padding(
@@ -67,10 +67,10 @@ class AgentRunControls extends StatelessWidget {
                 Expanded(
                   child: Semantics(
                     liveRegion: true,
-                    child: Text(statusText.isEmpty ? 'Working…' : statusText),
+                    child: Text(statusText.isEmpty ? 'Procesando…' : statusText),
                   ),
                 ),
-                TextButton(onPressed: onStop, child: const Text('Stop')),
+                TextButton(onPressed: onStop, child: const Text('Detener')),
               ],
             ),
           ),

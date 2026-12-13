@@ -108,48 +108,48 @@ void main() {
     final start = painter(tester).amount;
     await tester.pump(const Duration(seconds: 1));
     expect(painter(tester).amount, start);
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Reproducir'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(painter(tester).amount, greaterThan(start));
-    await tester.tap(find.text('Pause'));
+    await tester.tap(find.text('Pausar'));
     await tester.pump();
     final paused = painter(tester).amount;
     await tester.pump(const Duration(seconds: 1));
     expect(painter(tester).amount, paused);
-    await tester.tap(find.byTooltip('Restart movement'));
+    await tester.tap(find.byTooltip('Reiniciar movimiento'));
     await tester.pump();
     expect(painter(tester).amount, 0);
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
   });
 
   testWidgets('scrubbing pauses playback and exposes the return cue', (
     tester,
   ) async {
     await tester.pumpWidget(player('bicep_curl'));
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Reproducir'));
     await tester.pump();
     final slider = tester.widget<Slider>(find.byType(Slider));
     slider.onChangeStart!(.75);
     slider.onChanged!(.75);
     await tester.pump();
-    expect(find.text('Play'), findsOneWidget);
-    expect(find.text('Return'), findsOneWidget);
-    expect(find.text('Lower with control'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
+    expect(find.text('Volver'), findsOneWidget);
+    expect(find.text('Baja de forma controlada'), findsOneWidget);
     expect(painter(tester).amount, closeTo(.5, .001));
   });
 
   testWidgets('speed changes affect playback duration', (tester) async {
     await tester.pumpWidget(player('squat'));
-    await tester.tap(find.byTooltip('Playback speed'));
+    await tester.tap(find.byTooltip('Velocidad de reproducción'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('0.5× speed'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Reproducir'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     expect(tester.widget<Slider>(find.byType(Slider)).value, closeTo(.25, .02));
-    await tester.tap(find.text('Pause'));
+    await tester.tap(find.text('Pausar'));
     await tester.pump();
   });
 
@@ -157,14 +157,14 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(player('bench_press'));
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Reproducir'));
     await tester.pump();
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
     await tester.pump();
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
   });
 
   testWidgets('scrolling the guide out of view pauses playback', (
@@ -184,14 +184,14 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Reproducir'));
     await tester.pump();
     tester
         .state<ScrollableState>(find.byType(Scrollable).first)
         .position
         .jumpTo(800);
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
     final position = painter(tester).amount;
     await tester.pump(const Duration(seconds: 1));
     expect(painter(tester).amount, position);
@@ -201,7 +201,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(player('squat'));
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Reproducir'));
     await tester.pump();
     final navigator = Navigator.of(
       tester.element(find.byType(ExerciseAnimationPlayer)),
@@ -214,7 +214,7 @@ void main() {
     await tester.pumpAndSettle();
     navigator.pop();
     await tester.pumpAndSettle();
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
   });
 
   testWidgets(
@@ -252,7 +252,7 @@ void main() {
         tester.getBottomLeft(find.byType(ExerciseAnimationPlayer)).dy,
         greaterThan(0),
       );
-      expect(find.text('Play'), findsOneWidget);
+      expect(find.text('Reproducir'), findsOneWidget);
     },
   );
 
@@ -275,21 +275,21 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(player('squat'));
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Reproducir'));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpWidget(player('bench_press'));
     expect(painter(tester).amount, 0);
     expect(painter(tester).animation.movement, ExerciseMovement.benchPress);
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Reproducir'), findsOneWidget);
   });
 
   testWidgets(
     'plank is a static hold; unsupported exercises have no inferred animation',
     (tester) async {
       await tester.pumpWidget(player('plank'));
-      expect(find.text('Hold position'), findsOneWidget);
+      expect(find.text('Mantener posición'), findsOneWidget);
       expect(find.byType(Slider), findsNothing);
-      expect(find.text('Play'), findsNothing);
+      expect(find.text('Reproducir'), findsNothing);
       await tester.pumpWidget(
         MaterialApp(
           home: ExerciseAnimationPlayer(
@@ -312,11 +312,11 @@ void main() {
     await tester.pumpWidget(
       player('overhead_tricep_extension', textScale: 1.6),
     );
-    await tester.ensureVisible(find.text('Play'));
-    await tester.tap(find.text('Play'));
+    await tester.ensureVisible(find.text('Reproducir'));
+    await tester.tap(find.text('Reproducir'));
     await tester.pump();
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('Pause'));
+    await tester.tap(find.text('Pausar'));
     await tester.pump();
   });
 

@@ -51,17 +51,17 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
     return Scaffold(
       backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
-        title: const Text('Import Program'),
+        title: const Text('Importar programa'),
         actions: [
           IconButton(
             icon: const Icon(Icons.folder_open),
-            tooltip: 'Pick JSON file',
+            tooltip: 'Seleccionar archivo JSON',
             onPressed: _pickFile,
           ),
           if (_ctrl.text.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.clear),
-              tooltip: 'Clear',
+              tooltip: 'Limpiar',
               onPressed: _clearField,
             ),
         ],
@@ -198,7 +198,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
                 Icon(Icons.check_circle, size: 14, color: AppTheme.success),
                 SizedBox(width: 4),
                 Text(
-                  'Valid JSON',
+                  'JSON válido',
                   style: TextStyle(
                     fontSize: 11,
                     color: AppTheme.success,
@@ -245,7 +245,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
             Expanded(
               child: OutlinedButton(
                 onPressed: canValidate ? _validate : null,
-                child: const Text('Validate'),
+                child: const Text('Validar'),
               ),
             ),
             const SizedBox(width: AppSpacing.md),
@@ -257,7 +257,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
                     : ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.surfaceColor,
                       ),
-                child: const Text('Import'),
+                child: const Text('Importar'),
               ),
             ),
           ],
@@ -290,7 +290,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Could not read file: ${e.toString()}'),
+          content: Text('No se pudo leer el archivo: ${e.toString()}'),
           backgroundColor: AppTheme.error,
         ),
       );
@@ -313,7 +313,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
     try {
       final decoded = jsonDecode(text);
       if (decoded is! Map<String, dynamic>) {
-        throw const FormatException('Top-level value must be a JSON object {}');
+        throw const FormatException('El valor principal debe ser un objeto JSON {}');
       }
 
       // Required field checks
@@ -351,21 +351,21 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
 
   void _requireField(Map<String, dynamic> map, String key, Type type) {
     if (!map.containsKey(key)) {
-      throw FormatException('Missing required field: "$key"');
+      throw FormatException('Falta el campo obligatorio: "$key"');
     }
     if (type == int && map[key] is! int) {
       throw FormatException(
-        '"$key" must be an integer, got ${map[key].runtimeType}',
+        '"$key" debe ser un número entero; se recibió ${map[key].runtimeType}',
       );
     }
     if (type == String && map[key] is! String) {
       throw FormatException(
-        '"$key" must be a string, got ${map[key].runtimeType}',
+        '"$key" debe ser texto; se recibió ${map[key].runtimeType}',
       );
     }
     if (type == List && map[key] is! List) {
       throw FormatException(
-        '"$key" must be an array, got ${map[key].runtimeType}',
+        '"$key" debe ser una lista; se recibió ${map[key].runtimeType}',
       );
     }
   }
@@ -386,7 +386,7 @@ class _ImportProgramScreenState extends State<ImportProgramScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Import failed: ${_shortError(e)}'),
+          content: Text('Error al importar: ${_shortError(e)}'),
           backgroundColor: AppTheme.error,
         ),
       );

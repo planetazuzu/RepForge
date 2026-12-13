@@ -29,7 +29,7 @@ class _DebugLogSheetState extends State<DebugLogSheet> {
     final report =
         'RepForge ${widget.appVersion} (${kDebugMode ? 'debug' : 'release'})\n'
         'Captured: ${DateTime.now().toIso8601String()}\n${lines.join('\n')}';
-    var message = 'Logs copied';
+    var message = 'Registros copiados';
     try {
       await Clipboard.setData(ClipboardData(text: report));
     } catch (_) {
@@ -70,12 +70,12 @@ class _DebugLogSheetState extends State<DebugLogSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    'Debug Logs',
+                    'Registros de depuración',
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Close logs',
+                  tooltip: 'Cerrar registros',
                   onPressed: () => Navigator.pop(context),
                   icon: const Icon(Icons.close),
                 ),
@@ -151,7 +151,7 @@ class _LogToolbar extends StatelessWidget {
           children: [
             FilterChip(
               label: const Text(
-                'AI only',
+                'Solo IA',
                 style: TextStyle(
                   fontFamily: 'Geist',
                   fontSize: 12,
@@ -163,13 +163,13 @@ class _LogToolbar extends StatelessWidget {
             ),
             TextButton(
               onPressed: onPause,
-              child: Text(paused ? 'Resume' : 'Pause'),
+              child: Text(paused ? 'Reanudar' : 'Pausar'),
             ),
             TextButton(
               onPressed: onCopy,
-              child: Text(aiOnly ? 'Copy AI logs' : 'Copy All'),
+              child: Text(aiOnly ? 'Copiar registros de IA' : 'Copiar todo'),
             ),
-            TextButton(onPressed: onClear, child: const Text('Clear')),
+            TextButton(onPressed: onClear, child: const Text('Limpiar')),
           ],
         ),
         Semantics(

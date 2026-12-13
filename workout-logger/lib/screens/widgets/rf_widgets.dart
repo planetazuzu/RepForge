@@ -1100,7 +1100,7 @@ class RestTimerRing extends StatelessWidget {
                 ),
               ),
               Text(
-                'REST',
+                'DESCANSO',
                 style: TextStyle(
                   color: AppColors.textMuted,
                   fontSize: size * 0.08,

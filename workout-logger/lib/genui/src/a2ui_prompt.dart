@@ -18,6 +18,8 @@ String buildA2UiPromptSection(A2UiRegistry registry, {String? envelopeNote}) {
       'after. Wrap multiple components in a GridContainer.',
     )
     ..writeln()
+    ..writeln('LANGUAGE: Write every user-visible title, label, description, status, and chart series name in Spanish. Keep component names, property names, IDs, and JSON structure exactly as specified.')
+    ..writeln()
     ..writeln('Envelope: {"component": "<Name>", "props": { ... }}')
     ..writeln();
 

@@ -18,7 +18,7 @@ Future<void> openSearchLink(BuildContext context, String value) async {
   }
   if (context.mounted) {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      const SnackBar(content: Text('Could not open this source')),
+      const SnackBar(content: Text('No se pudo abrir esta fuente')),
     );
   }
 }
@@ -45,7 +45,7 @@ class WebSearchResultCard extends StatelessWidget {
               SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Web evidence',
+                  'Información de la web',
                   style: TextStyle(color: AppColors.textPrimary),
                 ),
               ),
@@ -88,7 +88,7 @@ class _SearchSources extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       const Text(
-        'Sources',
+        'Fuentes',
         style: TextStyle(color: AppColors.textSoft, fontSize: 12),
       ),
       for (final source in sources)
@@ -182,12 +182,12 @@ class _GoogleSearchSuggestionsState extends State<GoogleSearchSuggestions> {
     final controller = _controller;
     if (controller == null) {
       return const Text(
-        'Google Search suggestions require the mobile app',
+        'Las sugerencias de Google Search requieren la aplicación móvil',
         style: TextStyle(color: AppColors.textMuted, fontSize: 12),
       );
     }
     return Semantics(
-      label: 'Google Search suggestions',
+      label: 'Sugerencias de Google Search',
       child: SizedBox(
         height: _height,
         child: WebViewWidget(controller: controller),

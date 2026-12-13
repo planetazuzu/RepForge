@@ -121,7 +121,7 @@ class _OptimizerViewState extends State<_OptimizerView> {
                         if (vm.canRetry)
                           TextButton(
                             onPressed: vm.retry,
-                            child: const Text('Retry'),
+                            child: const Text('Reintentar'),
                           ),
                       ],
                     ),
@@ -202,7 +202,7 @@ class _OptimizerViewState extends State<_OptimizerView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Optimize Routine',
+                  'Optimizar rutina',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: AppColors.textPrimary,
@@ -319,7 +319,7 @@ class _OptimizerViewState extends State<_OptimizerView> {
             ),
             const SizedBox(height: AppSpacing.lg),
             Text(
-              'Analyzing your routine…',
+              'Analizando tu rutina…',
               style: TextStyle(
                 fontFamily: 'Geist',
                 color: AppColors.textPrimary,
@@ -558,7 +558,7 @@ class _ConversationsSheet extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Optimization History',
+                  'Historial de optimizaciones',
                   style: TextStyle(
                     fontFamily: 'Geist',
                     color: AppColors.textPrimary,
@@ -573,7 +573,7 @@ class _ConversationsSheet extends StatelessWidget {
                       vertical: AppSpacing.lg,
                     ),
                     child: Text(
-                      'No saved optimization sessions yet.',
+                      'Todavía no hay sesiones de optimización guardadas.',
                       style: TextStyle(
                         fontFamily: 'Geist',
                         color: AppColors.textMuted,
@@ -662,7 +662,7 @@ class _ConversationTile extends StatelessWidget {
                 children: [
                   Text(
                     conversation.title.isEmpty
-                        ? 'Optimization session'
+                        ? 'Sesión de optimización'
                         : conversation.title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
